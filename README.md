@@ -44,7 +44,7 @@ To add a doc to the corpus:
     python src/mutatis_mutandis/ingest/ingest.py --file temp/enoch_charles_1917.xml --corpus misc
 
     # Create a package from which Colab can create embeddings of whole documents:
-    python src/mutatis_mutandis/embed[ass/passages_1_export_full.py
+    python src/mutatis_mutandis/embed/passages_1_export_full.py
     # Create a package from which Colab can create embeddings of document fragments that match predefined seed terms:
     python src/mutatis_mutandis/embed/passages_1_export_windows.py
 
