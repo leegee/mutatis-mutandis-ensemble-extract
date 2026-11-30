@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "b20c123d3d2c23e3",
+        "id": "f99f0abbdf1b2ce5",
         "type": "tabs",
         "children": [
           {
-            "id": "6e3cd382d8a094eb",
+            "id": "d3dff0a69d7c07cc",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "05 - Interpretations and Hypotheses/Scholastic Readings - Revelations.md",
+                "file": "Essay on Lamentations.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Scholastic Readings - Revelations"
+              "title": "Essay on Lamentations"
             }
           }
         ]
@@ -99,8 +99,8 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "05 - Interpretations and Hypotheses/Scholastic Readings - Revelations.md",
-                "collapseAll": false,
+                "file": "Essay on Lamentations.md",
+                "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
                 "showSearch": false,
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Words For White.md",
+                "file": "Essay on Lamentations.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -170,17 +170,16 @@
               "title": "Outline"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
       "switcher:Open quick switcher": false,
-      "graph:Open graph view": false,
       "canvas:Create new canvas": false,
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
@@ -189,10 +188,25 @@
       "citation-extended:Show references for current note": false
     }
   },
-  "active": "6e3cd382d8a094eb",
+  "active": "d3dff0a69d7c07cc",
   "lastOpenFiles": [
-    "02 - Primary Texts/Revelation/Revelation 1 - Son of Man vision.md",
+    "Cheyne_25_lamentations_pulpit-commentary_cheyne.pdf",
+    "Unconfirmed 699950.crdownload",
+    "Nickelsburg_Vanderkam_THE HERMENEIA TRANSLATION 1 Enoch A fresh translation of an important ancient text{Nickelsburg, George W E (author)_Vanderkam, James C (author)}{109613568} libgen.li.pdf",
+    "Nickelsburg_1 Enoch_ A New Translation_ Based on the Hermeneia Commentary{George W.E. Nickelsburg}(2004, Fortress Press){92251460} libgen.li.pdf",
+    "Unconfirmed 665031.crdownload",
+    "Unconfirmed 814929.crdownload",
+    "Old Essay on Lamentations.md",
+    "02 - Primary Texts/Exodus - Moses shining face.md",
+    "Essay on Lamentations.md",
+    "Unconfirmed 895712.crdownload",
+    "Salters on Lamentations 4.7.md",
+    "Jonathan Kaplan - My Perfect One_ Typology and Early Rabbinic Interpretation of Song of Songs (2015, Oxford University Press) - libgen.li (1).pdf",
+    "Unconfirmed 712247.crdownload",
+    "Jonathan Kaplan - My Perfect One_ Typology and Early Rabbinic Interpretation of Song of Songs (2015, Oxford University Press) - libgen.li.pdf",
+    "Unconfirmed 511833.crdownload",
     "05 - Interpretations and Hypotheses/Scholastic Readings - Revelations.md",
+    "02 - Primary Texts/Revelation/Revelation 1 - Son of Man vision.md",
     "02 - Primary Texts/Revelation/Revelation - Bibliography.md",
     "20 - Proposal/Research proposal, Faculty of Media, Arts and Humanities, University of Sussex.md",
     "20 - Proposal/04 - 2,000 words for Sussex.md",
@@ -208,25 +222,10 @@
     "20 - Proposal 1/05 - 2,000 words for Sussex.md",
     "20 - Proposal 1/02.md",
     "20 - Proposal 1/01.md",
-    "20 - Proposal 1",
-    "20 - Proposal/Unconfirmed 846805.crdownload",
     "02 - Primary Texts/Genesis 49 - Wine-red eyes and milk-white teeth.md",
-    "Essay on Lamentations.md",
     "02 - Primary Texts/Isaiah 1 - Scarlet made white.md",
     "02 - Primary Texts/Codex Sinaiticus - Shepherd of Hermas.md",
     "02 - Primary Texts/Proverbs/Proverbs 31 - red-white.md",
-    "02 - Primary Texts/10 Lamentations/Lamentations 4 - Nazirites like snow.md",
-    "02 - Primary Texts/10 Song of Songs/Song of Songs 5 - Bright and ruddy.md",
-    "20 - Proposal/Unconfirmed 635285.crdownload",
-    "Essay on Lamentations.pdf",
-    "Essay on Lamentations_tmp.html",
-    "20 - Proposal/01.md",
-    "20 - Proposal/02.md",
-    "20 - Proposal/Unconfirmed 931747.crdownload",
-    "20 - Proposal/Unconfirmed 375793.crdownload",
-    "20 - Proposal/Unconfirmed 621577.crdownload",
-    "20 - Proposal",
-    "New folder",
     "Pasted image 20261119091953.png",
     "Pasted image 20261119091932.png",
     "05 - Interpretations and Hypotheses/Pasted image 20261119091901.png"

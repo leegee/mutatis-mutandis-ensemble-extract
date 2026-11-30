@@ -36,19 +36,29 @@ Zotero has the full bibliography.
 | Kotzé, Gideon R. *The Qumran Manuscripts of Lamentations: A Text-Critical Study*. Studia Semitica Neerlandica 61. Leiden: Brill, 2013. | Qumran Lamentations manuscripts; detailed analysis of 4:7 | Check the 2013 edition pagination against the 2011 dissertation |
 |                                                                                                                                        |                                                           |                                                                 |
 
- [[Salters - Lamentations ICC]] - Philological commentary on Lam 4:7-8, including adamu and etsem | 2010; pp. 301-303 in consulted edition 
+ [[Salters - Lamentations ICC]] - Philological commentary on Lam 4:7-8, including adamu and etsem | 2010; pp. 301-303 in consulted edition
 
 Blayney, Benjamin: *Jeremiah, and Lamentations: A New Translation; with Notes Critical, Philological, and Explanatory* (Oxford: Clarendon Press, 1784)  in ECCO https://wellcomecollection.org/works/b4h4c97g
-    
+   
 Clarke, Adam (1836):  https://en.wikisource.org/wiki/Commentary_and_critical_notes_on_the_Bible/Lamentations
  
+Lourdes García Ureña (2015), 'Colour Adjectives in the New Testament'
+New Testament Studies 61.2 (2015), pp. 219–238.
+
+Lourdes García Ureña (2013), El Apocalipsis: pautas literarias de lectura
+Madrid: Consejo Superior de Investigaciones Científicas.
+
+Konrad Huber (2007), Einer gleich einem Menschensohn: Die Christusvisionen in Offb 1,9–20 und Offb 14,14–20 und die Christologie der Johannesoffenbarung.
+Huber is also the author of the chapter on imagery in the 2020 Oxford Handbook of the Book of Revelation:
+- Konrad Huber, 'Imagery in the Book of Revelation', pp. 53–67.
+- Oxford Handbook chapter.
 
 # Find TEI
 
 1. **Luke 2:9** — the angel appears and the glory of the Lord shines around the shepherds.
-    
+
 2. **Matthew 28:2–3** — the angel's appearance is like lightning and his clothing white as snow.
-    
+
 3. **Acts 12:7** — an angel appears and light shines in the prison.
-    
+
 4. **2 Thessalonians 2:8** — the brightness/manifestation of Christ's coming, a related but distinct tradition.
