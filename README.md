@@ -56,11 +56,13 @@ To add a doc to the corpus:
 
 ## API/GUI
 
-Run the search servers from the root:
+Both the FastAPI backend dev server and the frontend Vite dev server can be stated from the project root:
 
     ./start-servers.sh
 
-## Agents
+## Experimental Agents
+
+Free LLM show some promise but realistically, decent progress will only be made with a higher token budget.
 
 ### [`src/diachronic_agents/experiments/reverse_albinism.py`](backend/src/diachronic_agents/experiments/reverse_albinism.py)
 
@@ -74,7 +76,7 @@ Run the search servers from the root:
 
 Copyright (C) Lee Goddard 2024-26. All rights reserved.
 
-## Earlier Versions
+## History
 
 > [!NOTE]
 > This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract)
