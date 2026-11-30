@@ -1,8 +1,8 @@
 
 [project]
 name = "mutatis-mutandis-ensemble-extract"
-version = "0.3.0"
-description = "Passage search for historical texts"
+version = "3.0.0"
+description = "Semantic search in historical texts"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.162.0",
