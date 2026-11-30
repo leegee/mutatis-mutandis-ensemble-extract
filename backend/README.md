@@ -56,4 +56,4 @@ Skipped negatives are reported in the `warnings` array of a `200` response.
 
 ## Frontend
 
-See [`../backend/README.md`](../backend/README.md).
+See [`../frontend/README.md`](../frontend/README.md).
