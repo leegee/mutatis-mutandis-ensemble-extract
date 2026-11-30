@@ -54,3 +54,6 @@ Skipped negatives are reported in the `warnings` array of a `200` response.
 
     pytest ./src/mutatis_mutandis/*test*
 
+## Frontend
+
+See [`../backend/README.md`](../backend/README.md).
