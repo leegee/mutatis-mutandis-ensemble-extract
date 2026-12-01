@@ -32,7 +32,7 @@ I selected the system’s <i>Find similar</i> function that uses the stored vect
 
 The search was restricted to the period of interest, 0-1400 AD (where dates are those specified during ingestion, so not necessarily reflective of the dates of composition). The system returned 21 results from the available corpus and date range.
 
-Among the highest-ranked results were passages from two very different literary and religious sources.
+Among the highest-ranked results were passages from very different literary and religious sources.
 
 ![Adjust the date range to find historical matches, 0 AD to 1400, and scroll to view references from (translated) Welsh and Judeo-Christian mythology.](./albino_0-1400AD.png)
 
@@ -40,11 +40,9 @@ Among the highest-ranked results were passages from two very different literary 
 
 **The English Apocalypse (approximately 1350 in the dataset)**
 
-One result, from *The English Apocalypse*, describes the Son of Man:
+On result, from the later Wycliffite edition of the Bible, describes the Son of Man, a combination of extraordinary paleness with a striking description of the eyes:
 
-> and the heed of hym and his heeris weren whyte as whyte wolle and as snow, and the iyen of hym as flawme of fier
-
-This is a Middle English rendering of the vision in Revelation 1:14, in which the figure's head and hair are described as white like wool and snow. The passage combines extraordinary paleness with a striking description of the eyes.
+> ... and the heed of hym and hise heeris weren whiyte as whyt wolle and as snow , and the iyen of him as a flawme of fyr ...
 
 For a study of the cultural representation of extreme bodily paleness this is a promising lead. It provides an opportunity to investigate how paleness functions in a theological vision and how such descriptions relate to broader traditions of divine appearance, majesty and otherness.
 
@@ -52,7 +50,7 @@ It is of course not presented as evidence that the figure has albinism in a mode
 
 **The Mabinogi: *Pwyll, Prince of Dyfed* (dated approximately 1100 in the dataset)**
 
-Some other highly ranked passages come from Will Parker's translations of the Welsh *Mabinogi*:
+Other highly ranked passages come from Will Parker's translations of the Welsh *Mabinogi*:
 
 > The colouring they had was a dazzling bright white and with red ears. As bright was the...
 
