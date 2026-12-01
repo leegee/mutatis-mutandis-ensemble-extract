@@ -13,10 +13,10 @@ export function Pane(props) {
 	const id = props.id;
 	return (
 		<section class="pane">
-			<div class="pane-head">
-				<span class="badge">{pane(id)?.label}</span>
-				<span class="spacer" />
-				<Show when={store.panes.length > 1}>
+			<Show when={store.panes.length > 1}>
+				<div class="pane-head">
+					<span class="badge">{pane(id)?.label}</span>
+					<span class="spacer" />
 					<button
 						class="btn small ghost"
 						type="button"
@@ -24,8 +24,8 @@ export function Pane(props) {
 					>
 						Remove
 					</button>
-				</Show>
-			</div>
+				</div>
+			</Show>
 			<SearchForm id={id} />
 			<Negatives id={id} />
 			<StatusBar id={id} />
