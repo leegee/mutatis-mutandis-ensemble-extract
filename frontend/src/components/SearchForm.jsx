@@ -161,7 +161,7 @@ export function SearchForm(props) {
 			</div>
 
 			<details class="adv">
-				<summary>Re-ranking</summary>
+				<summary>Re-ranking Options</summary>
 				<div class="row">
 					<label class="field num">
 						<span>Beta</span>
