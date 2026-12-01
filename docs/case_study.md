@@ -22,15 +22,15 @@ The objective is not to diagnose historical figures described as exceptionally p
 
 I used the system to search passages from the period 1900-2000 using the query `albino` and the `l8` representation (the eighth layer of the MacBERTh model). The system returned 30 results.
 
-![From an initial search for the term 'albino', find the top result, a 1972 medical text, and select 'find similar'](./albino_1970-2000AD.png)
-
 I selected the highest-ranked passage, one from A. J. Psaila’s *Albinism - A Case Report* (1972) that discusses forms of albinism, including a description of partial albinism in which hair is yellow or light brown. This provides a modern medical context from which to explore historical descriptions.
+
+![From an initial search for the term 'albino', find the top result, a 1972 medical text, and select 'find similar'](./albino_1970-2000AD.png)
 
 #### Step 2: Use the passage as a semantic query.
 
-Rather than searching for the word *albino* again in an earlier time frame, I selected the system’s "find similar” function that uses the stored vector representation of the selected passage to retrieve other passages with similar representations.
+I selected the system’s <i>Find similar</i> function that uses the stored vector representation of the selected passage to retrieve other passages with similar representations.
 
-The search was restricted to the period of interest, 0-1500, where dates are those specified during ingestion, so not necessarily reflective of the dates of composition. The system returned 21 results from the available corpus and date range.
+The search was restricted to the period of interest, 0-1500 (where dates are those specified during ingestion, so not necessarily reflective of the dates of composition). The system returned 21 results from the available corpus and date range.
 
 Among the highest-ranked results were passages from two very different literary and religious sources.
 
@@ -52,7 +52,7 @@ It is of course not presented as evidence that the figure has albinism in a mode
 
 Some other highly ranked passages come from Will Parker's translations of the Welsh *Mabinogi*:
 
-> The colouring they had was a dazzling bright white and with red ears. As bright was the dazzling whiteness as the brightness of the red.
+> The colouring they had was a dazzling bright white and with red ears. As bright was the...
 
 Further results from the same text describe a shining white boar and a woman riding a pale white horse.
 
