@@ -1393,7 +1393,7 @@ wheels = [
 
 [[package]]
 name = "mutatis-mutandis-ensemble-extract"
-version = "0.3.0"
+version = "3.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
