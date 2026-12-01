@@ -10,7 +10,7 @@ import {
 } from "../actions";
 
 import { CONFIG } from "../config.jsx";
-import { store } from "../store.js";
+import { store } from "../store";
 import { runTextSearch } from "../textactions";
 import { toast } from "../toast.js";
 

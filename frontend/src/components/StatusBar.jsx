@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 
 import { exportPane } from "../actions";
-import { pane } from "../store.js";
+import { pane } from "../store";
 
 export function StatusBar(props) {
 	const id = props.id;

@@ -7,7 +7,7 @@ import {
 	toInt,
 	toNum,
 } from "./helpers.js";
-import { newPane, pane, setStore, store, update } from "./store.js";
+import { newPane, pane, setStore, store, update } from "./store";
 import { download } from "./toast.js";
 import {
 	canonicalParams,

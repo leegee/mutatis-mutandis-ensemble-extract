@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 
 import { removePane } from "../actions";
-import { pane, store } from "../store.js";
+import { pane, store } from "../store";
 
 import { Histogram } from "./Histogram.jsx";
 import { Negatives } from "./Negatives.jsx";

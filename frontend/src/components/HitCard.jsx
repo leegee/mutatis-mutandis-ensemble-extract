@@ -2,7 +2,7 @@ import { Show } from "solid-js";
 import { findSimilar, toggleNegative } from "../actions";
 import { scoreLabel, scoreTitle, shortId } from "../helpers.js";
 import { overlaps } from "../overlaps.js";
-import { pane } from "../store.js";
+import { pane } from "../store";
 import { copyText } from "../toast.js";
 import { FilterMark } from "./FilterMark.jsx";
 import { Highlight } from "./Highlight.jsx";

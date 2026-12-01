@@ -1,6 +1,6 @@
 import { For } from "solid-js";
 
-import { store } from "../store.js";
+import { store } from "../store";
 import { Pane } from "./Pane.jsx";
 
 /**

@@ -2,7 +2,7 @@ import { For, Show } from "solid-js";
 
 import { clearNegatives, removeNegative } from "../actions";
 import { snippet } from "../helpers.js";
-import { pane } from "../store.js";
+import { pane } from "../store";
 
 export function Negatives(props) {
 	const id = props.id;

@@ -2,7 +2,7 @@ import { createEffect, createMemo, For, Show } from "solid-js";
 
 import { filterHits } from "../helpers.js";
 import { exportTextResults, runTextSearch } from "../textactions";
-import { setTextStore, textStore } from "../textStore.js";
+import { setTextStore, textStore } from "../textstore";
 
 import { FilterBar } from "./FilterBar.jsx";
 import { TextHitCard } from "./TextHitCard.jsx";

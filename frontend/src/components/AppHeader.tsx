@@ -2,10 +2,14 @@ import { useLocation, useNavigate } from "@solidjs/router";
 import { Show } from "solid-js";
 import { addPane } from "../actions";
 import { CONFIG } from "../config.jsx";
-import { store } from "../store.js";
+import { store } from "../store";
 import { navigateMode } from "../urlState";
 
-export function AppHeader(props) {
+interface AppHeaderProps {
+	mode: "semantic" | "text" | "cluster" | undefined;
+}
+
+export function AppHeader(props: AppHeaderProps) {
 	const location = useLocation();
 	const navigate = useNavigate();
 
@@ -15,7 +19,7 @@ export function AppHeader(props) {
 			<nav class="nav">
 				<button
 					type="button"
-					class={`btn small ${props.mode === "semantic" ? "on" : "ghost"}`}
+					class={`btn small ${!props.mode || props.mode === "semantic" ? "on" : "ghost"}`}
 					onClick={() => navigateMode("semantic", location.pathname, navigate)}
 				>
 					Semantic

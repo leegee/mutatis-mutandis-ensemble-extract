@@ -21,8 +21,8 @@
  */
 
 import { DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config.jsx";
-import { pane, store, update } from "./store.js";
-import { setTextStore, textStore } from "./textStore.js";
+import { pane, store, update } from "./store";
+import { setTextStore, textStore } from "./textstore";
 
 /** When true, App should not re-apply route params (we just wrote them). */
 export const routeSync = { suppressApply: false };
