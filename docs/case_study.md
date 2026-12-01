@@ -30,11 +30,13 @@ I selected the highest-ranked passage, one from A. J. Psaila’s *Albinism - A C
 
 I selected the system’s <i>Find similar</i> function that uses the stored vector representation of the selected passage to retrieve other passages with similar representations.
 
-The search was restricted to the period of interest, 0-1500 (where dates are those specified during ingestion, so not necessarily reflective of the dates of composition). The system returned 21 results from the available corpus and date range.
+The search was restricted to the period of interest, 0-1400 AD (where dates are those specified during ingestion, so not necessarily reflective of the dates of composition). The system returned 21 results from the available corpus and date range.
 
 Among the highest-ranked results were passages from two very different literary and religious sources.
 
-![Adjust the date range to find historical matches, 0 AD to 1500, and scroll to view references from (translated) Welsh and Judeo-Christian mythology.](./albino_0-1400AD.png)
+![Adjust the date range to find historical matches, 0 AD to 1400, and scroll to view references from (translated) Welsh and Judeo-Christian mythology.](./albino_0-1400AD.png)
+
+![Adjust the date range to find historical matches, 0 AD to 1400, and scroll to view references from (translated) Welsh and Judeo-Christian mythology.](./albino_0-1400AD_b.png)
 
 **The English Apocalypse (approximately 1350 in the dataset)**
 
