@@ -1,6 +1,6 @@
 # Semantic Passage Search Across Historical Texts
 
-**How can historical references be found to the people - like yours truly - who modern clinicians refer to as albinos, when the term was not coined until at earliest the 1650s?**
+**How can historical references be found to the people - like yours truly - who modern clinicians refer to as "albinos", when the term was not coined until at earliest the 1600s?**[^1]
 
 ## A research demonstration using contextual embeddings
 
@@ -71,7 +71,7 @@ The demonstration combines established language-modelling and vector-search comp
 
 - **Corpus and metadata:** Texts are represented in a PostgreSQL database, with document metadata and token-level information extracted from TEI XML and plain-text sources.
 - **Passage construction:** Text is divided into overlapping windows of 40 words, with a 20-word hop. Token offsets and document metadata are retained so retrieved passages can be traced back to their sources.
-- **Embeddings:** Passages are encoded using [MacBERTh](https://search.brave.com/go/v1#AQC_IKPXnKN6awGdUAH8vqNxitsUWUS-sE4VKgjHgRViI3szX9BLfqAgP0RTYT6f3vgU-MQzL1BNnUtlCUypTfC8PH5ee0fXFNAFoTnj3rNkZqovw5Fyf_UdSmfIwcPQTUxsnV1YsYHpGfR9JKIt64zbb9mF3AkZ0-YGl5PqcVYiXxHLV5x5Xh-Nx55GF-nyOIFZ7hWr4UqVHs37zgE), a BERT model developed for historical language. The current demonstration uses 768-dimensional representations derived from the model's eighth hidden layer.
+- **Embeddings:** Passages are encoded using [MacBERTh](https://aclanthology.org/2021.nlp4dh-1.4/), a BERT model developed by Enrique Manjavacas Arevalo and Lauren Fonteyn for historical language. The current demonstration uses 768-dimensional representations derived from the model's eighth hidden layer.
 - **Indexing and retrieval:** Passage vectors are stored in Lance, supporting vector search alongside chronological filtering and retrieval by an existing passage vector.
 - **Application:** A Python retrieval layer is exposed through FastAPI and a command-line interface, with a SolidJS search interface for interactive exploration.
 
@@ -107,3 +107,6 @@ This project demonstrates an end-to-end research tool for exploring historical t
 The wider methodological question is how computational retrieval can help researchers find evidence when terminology changes, concepts are expressed indirectly, or relevant passages do not share obvious keywords. Answering that question requires both technical evaluation and substantive interpretation of the retrieved texts.
 
 
+## Notes
+
+[^1]: "The term itself was only invented in modern languages by the Spanish explorer, De Argensola in 1609 in his account of Molucca and the Philippines, although it may ultimately go back as far as Pliny's description of albinos in Albania13." - John L. Hilton, 2021: Study Relig. 34 (1) [doi.org/10.17159/2413-3027/2021/v34n1a1](https://doi.org/10.17159/2413-3027/2021/v34n1a1)
