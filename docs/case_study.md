@@ -8,11 +8,11 @@
 
 How can researchers find historically significant passages when the language used to describe a subject changes over time?
 
-A search for a modern term can be effective when that term was also used in the period of study. It is much less effective when the terminology is recent, when earlier writers described the same phenomena in different language, or when a concept appears indirectly through metaphor, religious imagery or narrative.
+A search for a modern term can be effective when that term was also used in the period of study. It is much less effective when the terminology is recent, when earlier writers described the same phenomena in different language, or when a concept appears indirectly through metaphor, religious imagery or narrative. A lexical search for 'albino' in Medieval English is as unlikely to retrieve as much of use as a lexical search of modern medical literature using imagery from scripture, though both can be read to describe remarkably similar phenonmena.
 
 This project explores whether contextual language models can help researchers discover such material. The demonstration uses representations of extreme bodily paleness in literary and religious texts, with the modern term *albino* providing a starting point for investigating earlier descriptions. Disclosure: the author has Oculocutaneous albinism.
 
-The objective is not to establish that historical figures described as exceptionalily pale had albinism but to develop a research instrument that can retrieve potentially relevant passages beyond the limits of exact-word search, while preserving enough textual and bibliographic information for researchers to assess the evidence.
+The objective is not to diagnose historical figures described as exceptionally pale with albinism but to develop a research instrument that can retrieve potentially relevant passages beyond the limits of exact-word search, while preserving enough textual and bibliographic information for researchers to assess the evidence.
 
 ### Worked reverse diachronic example: from a modern medical text to medieval literature
 
@@ -28,11 +28,11 @@ I selected the highest-ranked passage, one from A. J. Psaila’s *Albinism – A
 
 Rather than searching for the word *albino* again in an earlier time frame, I selected the system’s "find similar” function that uses the stored vector representation of the selected passage to retrieve other passages with similar representations.
 
-The search was restricted to the period of interest, 1000–1500. The system returned 21 results from the available corpus and date range.
+The search was restricted to the period of interest, 1000–1500, where dates are those specified during ingestion, so not necessarily reflective of the dates of composition. The system returned 21 results from the available corpus and date range.
 
 Among the highest-ranked results were passages from two very different literary and religious sources.
 
-![Adjust the date range to find historical matches, 0 AD to 1400, and scroll to view references from (translated) Welsh and Judeo-Christian mythology:](./albino_0-1400AD.png)
+![Adjust the date range to find historical matches, 0 AD to 1500, and scroll to view references from (translated) Welsh and Judeo-Christian mythology.](./albino_0-1400AD.png)
 
 **The English Apocalypse (approximately 1350 in the dataset)**
 
@@ -44,11 +44,11 @@ This is a Middle English rendering of the vision in Revelation 1:14, in which th
 
 For a study of the cultural representation of extreme bodily paleness this is a promising lead. It provides an opportunity to investigate how paleness functions in a theological vision and how such descriptions relate to broader traditions of divine appearance, majesty and otherness.
 
-It is of course not presented as evidence that the figure has albinism in a modern clinical sense - the value of the retrieval is that it identifies a historically situated representation worth investigating.
+It is of course not presented as evidence that the figure has albinism in a modern clinical sense - the value of the retrieval lies in its identification of a historically situated representation worth investigating.
 
 **The Mabinogi: *Pwyll, Prince of Dyfed* (dated approximately 1100 in the dataset)**
 
-Some other highly ranked passages come from translations of the Weslh *Mabinogi*, and describe hunting dogs of dazzling palidity, including dogs with red ears. Further results from the same text  describe a shining white boar and a woman riding a pale white horse.
+Some other highly ranked passages come from translations of the Welsh *Mabinogi*, and describe hunting dogs of dazzling pallidity, including dogs with red ears. Further results from the same text describe a shining white boar and a woman riding a pale white horse.
 
 These passages are not equivalent to the source vector that describes people with albinism, nor equivalent to the description in *The English Apocalypse*, but they do provide evidence of literary use of conspicuous paleness including its association with unusual or significant beings.
 
@@ -83,7 +83,7 @@ The implementation is designed to retain source identity, dates and passage offs
 
 The semantic proximity observed by the model does not establish historical equivalence, and as with all texts, results must be evaluated in their textual and historical contexts. Yet unexpected matches are not merely false positives. A search initiated with a modern clinical term can retrieve medieval theological descriptions, mythological narratives and literary representations of extraordinary paleness. These may not describe the same phenomenon, but their proximity can expose connections between bodies of material that are conventionally studied separately.
 
-*\[TODO Thomas White?]* To answer whether images of The Son of Man or magical creatures in Welsh myth are relevant to clinical descriptions of people with albinism, one might best first address the definition of the albinism itself. Is it merely a term to identify a visible difference, or does that constrain both those observed as well as awareness of historical observations?
+The question of whether these representations are relevant to the historical study of albinism raises a prior problem: how should we define the phenomenon we are trying to find? Modern clinical terminology provides a useful starting point, but it also risks imposing contemporary distinctions and discriminations upon historical observations. Thomas White's[^2] study of the medicalisation of albinism between 1650 and 1914 provides one starting point for investigating this transition. The present demonstration approaches the problem from the other direction: beginning with modern terminology, it uses semantic retrieval to discover earlier descriptions that might otherwise remain outside the scope of a search based on historical terminology. The question is not whether these descriptions constitute retrospective diagnoses, but what they reveal about the historical representation and interpretation of unusual bodily appearance.
 
 The value of the system lies largely in this capacity to generate research leads beyond the vocabulary of the original query. Rather than simply locating known instances of a concept, it can help researchers discover unfamiliar representations, formulate new comparative questions and follow connections across disciplinary boundaries. The resulting hypotheses naturally require close reading and historical verification.
 
@@ -93,12 +93,12 @@ This is a working proof of concept, not a validated claim that semantic retrieva
 
 Several issues require further investigation:
 
-- **Retrieval design:** Different passage lengths, embedding representations and ranking strategies produce materially different results. This can be tested using the three representational forms provided (last eight layers, mean of the last four layers, and the final layer alone). The [follow-up project](mutatis-mutandis-ensemble-extract) revives the use of single word dynamic embeddings explored in the [parent project](https://github.com/leegee/mutatis-mutandis).
+- **Retrieval design:** Different passage lengths, embedding representations and ranking strategies produce materially different results. This can be tested using the three representational forms available (last eight layers, mean of the last four layers, and the final layer alone). The [follow-up project](mutatis-mutandis-ensemble-extract) revives the use of single-word dynamic embeddings explored in the [parent project](https://github.com/leegee/mutatis-mutandis).
 - **Evaluation:** The method needs systematic comparison with keyword-based retrieval and assessment of results by a human researcher.
 
 The next stage would be to construct a curated set of relevant and irrelevant passages, compare retrieval methods, and examine how results vary across periods and genres, and compare against simple lexical/lemma search. The broader research objective is to use computational diachronic semantic search to support rather than replace close reading and historically grounded interpretation.
 
-To that end, the system can be extended to add further models trained on further periods and languages to support a much wider corpus, so that for example the above query could discover John of Patmos' original language, or Snorri's depiction of Baldr.
+To that end, the system could also be extended with models trained on additional historical periods and languages. This would make it possible to investigate related descriptions across linguistic traditions, potentially extending searches from the Middle English Apocalypse to the Greek textual tradition of Revelation, or from Welsh accounts of extraordinary animals to Snorri Sturluson's depiction of Baldr.
 
 ### Summary
 
@@ -109,4 +109,6 @@ The wider methodological question is how computational retrieval can help resear
 
 ## Notes
 
-[^1]: "The term itself was only invented in modern languages by the Spanish explorer, De Argensola in 1609 in his account of Molucca and the Philippines, although it may ultimately go back as far as Pliny's description of albinos in Albania13." - John L. Hilton, 2021: Study Relig. 34 (1) [doi.org/10.17159/2413-3027/2021/v34n1a1](https://doi.org/10.17159/2413-3027/2021/v34n1a1)
+[^1]: "The term itself was only invented in modern languages by the Spanish explorer, De Argensola in 1609 in his account of Molucca and the Philippines, although it may ultimately go back as far as Pliny's description of albinos in Albania13." - John L. Hilton. Study Relig. 34 (1) 2021 [doi.org/10.17159/2413-3027/2021/v34n1a1](https://doi.org/10.17159/2413-3027/2021/v34n1a1)
+
+[^2]: Thomas White. _"Their Whiteness Is Not Like Ours": A Social and Cultural History of Albinism and Albino Identities, 1650-1914_. PhD thesis, University of Manchester, 2011.
