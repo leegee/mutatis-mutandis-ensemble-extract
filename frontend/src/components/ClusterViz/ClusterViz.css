@@ -1,16 +1,9 @@
-html,
-body {
-	height: 100%;
-	margin: 0;
-	background: #111318;
-	color: #e2e5eb;
-	font-family: "Segoe UI", Arial, sans-serif;
-}
 body {
 	display: flex;
 	flex-direction: column;
-	overflow: hidden;
+	/* overflow: hidden; */
 }
+
 #bar {
 	flex: 0 0 auto;
 	display: flex;

@@ -54,6 +54,7 @@ body {
 		"Segoe UI",
 		Roboto,
 		sans-serif;
+	overflow-x: hidden;
 }
 
 .corpus-text {
