@@ -1,5 +1,7 @@
 # Semantic Passage Search Across Historical Texts
 
+<sup>github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md</sup>
+
 **How can historical references be found to the people - like yours truly - who modern clinicians refer to as "albinos", when the term was not coined until at earliest the 1600s?**[^1]
 
 ## A research demonstration using contextual embeddings
