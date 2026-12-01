@@ -95,12 +95,6 @@ body {
 	gap: 4pt;
 	align-items: center;
 }
-.nav .btn.on {
-	background: var(--accent-soft);
-	border-color: var(--accent);
-	color: var(--accent);
-	font-weight: 600;
-}
 .linkbtn {
 	font: inherit;
 	font-size: 11pt;
@@ -263,6 +257,12 @@ details.adv .row {
 	background: var(--neg-soft);
 	border-color: var(--neg);
 	color: var(--neg);
+}
+.nav .btn.on {
+	background: var(--accent-soft);
+	border-color: var(--accent);
+	color: var(--accent);
+	font-weight: 600;
 }
 .vecchip {
 	display: flex;
