@@ -70,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "14,00",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -94,8 +94,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -204,7 +203,7 @@
       "citation-extended:Show references for current note": false
     }
   },
-  "active": "491a3e19871e8e41",
+  "active": "6a6a516b5665c6a0",
   "lastOpenFiles": [
     "90 - Outputs/Essay on Lamentations.md",
     "Personal-Academic Interests Statement.md",
