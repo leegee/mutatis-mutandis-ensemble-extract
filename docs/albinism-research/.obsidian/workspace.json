@@ -20,8 +20,23 @@
               "icon": "lucide-file",
               "title": "Essay on Lamentations"
             }
+          },
+          {
+            "id": "697370a0161e9d37",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Personal-Academic Interests Statement.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Personal-Academic Interests Statement"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -55,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "words for white",
+                "query": "14,00",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,7 +94,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -161,7 +177,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations.md",
+                "file": "Personal-Academic Interests Statement.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,10 +204,11 @@
       "citation-extended:Show references for current note": false
     }
   },
-  "active": "6a6a516b5665c6a0",
+  "active": "491a3e19871e8e41",
   "lastOpenFiles": [
-    "20 - Proposal/01.md",
     "90 - Outputs/Essay on Lamentations.md",
+    "Personal-Academic Interests Statement.md",
+    "20 - Proposal/01.md",
     "Cheyne_25_lamentations_pulpit-commentary_cheyne.pdf",
     "Unconfirmed 699950.crdownload",
     "Nickelsburg_Vanderkam_THE HERMENEIA TRANSLATION 1 Enoch A fresh translation of an important ancient text{Nickelsburg, George W E (author)_Vanderkam, James C (author)}{109613568} libgen.li.pdf",
@@ -225,7 +242,6 @@
     "02 - Primary Texts/Genesis 49 - Wine-red eyes and milk-white teeth.md",
     "02 - Primary Texts/Isaiah 1 - Scarlet made white.md",
     "02 - Primary Texts/Codex Sinaiticus - Shepherd of Hermas.md",
-    "02 - Primary Texts/Proverbs/Proverbs 31 - red-white.md",
     "Pasted image 20261119091953.png",
     "Pasted image 20261119091932.png",
     "05 - Interpretations and Hypotheses/Pasted image 20261119091901.png"
