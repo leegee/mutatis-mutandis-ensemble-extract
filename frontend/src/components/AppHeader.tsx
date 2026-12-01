@@ -52,7 +52,7 @@ export function AppHeader(props) {
 
 			<span class="spacer" />
 
-			<Show when={props.mode === "semantic" && CONFIG.maxPanes > 1}>
+			<Show when={CONFIG.maxPanes > 1}>
 				<button
 					class="btn small"
 					type="button"
