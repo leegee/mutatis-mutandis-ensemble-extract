@@ -51,7 +51,7 @@ function ClusterVizInner(props: { runId: string; data: ClusterVizPayload }) {
 	console.log(props.data);
 
 	return (
-		<div id="plotwrap">
+		<div id="clusterviz-container">
 			<nav>
 				<div style="font-size: 10pt">
 					<span title="Run ID"> {props.data.runId} </span>

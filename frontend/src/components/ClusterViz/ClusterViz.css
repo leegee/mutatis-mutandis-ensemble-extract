@@ -174,29 +174,28 @@ body {
 	border-color: #b4545e;
 	color: #ffb4ba;
 }
-#plotwrap {
+
+#clusterviz-container {
 	height: 100%;
 	width: 100%;
 	min-height: 0;
+	padding: 0;
+	margin: 0;
+	border: 1px solid var(--accent, "yellow");
 	display: flex;
 	flex-direction: column;
+	overflow-x: hidden;
 }
-#plotwrap nav {
+#clusterviz-container nav {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	flex: 0 0 auto;
 	width: 100%;
 }
-#plotwrap #plot {
+#clusterviz-container #plot {
 	flex: 1;
 	min-height: 0;
-	height: 100%;
-	width: 100%;
-}
-.plotly-graph-div {
-	height: 100% !important;
-	width: 100% !important;
 }
 
 .flex.flex-wrap.items-center {

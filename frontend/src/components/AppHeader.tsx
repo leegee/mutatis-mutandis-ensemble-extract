@@ -6,7 +6,7 @@ import { store } from "../store";
 import { navigateMode } from "../urlState";
 
 interface AppHeaderProps {
-	mode: "semantic" | "text" | "cluster" | undefined;
+	mode?: "semantic" | "text" | "cluster" | undefined;
 }
 
 export function AppHeader(props: AppHeaderProps) {

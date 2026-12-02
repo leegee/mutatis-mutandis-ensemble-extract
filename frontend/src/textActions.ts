@@ -1,11 +1,11 @@
-import { CONFIG } from "./config";
+import { CONFIG } from "./config.jsx";
 import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers.js";
 import { hrefFor, navigate, ROUTES } from "./router.js";
-import { persistTextForm, setTextStore, textStore } from "./textstore";
-import { download } from "./toast.js";
-import { canonicalParams, routeSync, textParamsFromForm } from "./urlState";
+import { persistTextForm, setTextStore, textStore } from "./textstore.js";
+import { download } from "./toast";
+import { canonicalParams, routeSync, textParamsFromForm } from "./urlState.js";
 
-let inflight = null;
+let inflight: typeof AbortController | null = null;
 
 function buildTextRequest() {
 	const f = textStore.form;

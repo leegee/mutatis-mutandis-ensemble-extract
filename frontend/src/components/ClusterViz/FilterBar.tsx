@@ -103,8 +103,9 @@ export function FilterBar(props: {
 				<div class="filter-terms">
 					<For each={f.terms()}>
 						{(t, idx) => (
+							// biome-ignore lint/a11y/noStaticElementInteractions: <required>
+							// biome-ignore lint/a11y/useKeyWithClickEvents: <required>
 							<span
-								type="button"
 								class={`term ${t.neg ? "term-negative" : ""} ${t.on ? "" : "term-off"}`}
 								title={`${t.neg ? "Excluding" : "Including"} · click to ${t.on ? "switch off" : "switch on"}`}
 								onClick={() => f.toggleTerm(idx())}

@@ -11,8 +11,8 @@ import {
 
 import { CONFIG } from "../config.jsx";
 import { store } from "../store";
-import { runTextSearch } from "../textactions";
-import { toast } from "../toast.js";
+import { runTextSearch } from "../textActions";
+import { toast } from "../toast";
 
 import {
 	applySemanticParams,

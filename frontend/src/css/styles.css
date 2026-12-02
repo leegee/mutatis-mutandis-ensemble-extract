@@ -76,6 +76,7 @@ body {
 }
 .top {
 	display: flex;
+	min-height: 0;
 	align-items: center;
 	gap: 12pt;
 	padding: 10pt 20pt;
