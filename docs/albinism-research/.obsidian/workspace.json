@@ -4,17 +4,23 @@
     "type": "split",
     "children": [
       {
-        "id": "c76b91c1d4fb30e4",
+        "id": "c8d38dd4b669bee1",
         "type": "tabs",
         "children": [
           {
-            "id": "93145df96c558e60",
+            "id": "a7e45e16b59e1fb6",
             "type": "leaf",
+            "pinned": true,
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "90 - Outputs/Essay on Lamentations.md",
+                "mode": "source",
+                "source": true
+              },
+              "pinned": true,
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Essay on Lamentations"
             }
           }
         ]
@@ -75,8 +81,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -96,6 +101,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "90 - Outputs/Essay on Lamentations.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -105,12 +111,24 @@
             }
           },
           {
+            "id": "710868ac4bec8537",
+            "type": "leaf",
+            "state": {
+              "type": "footnotes",
+              "state": {
+                "file": "90 - Outputs/Essay on Lamentations.md"
+              },
+              "icon": "lucide-file-signature",
+              "title": "Footnotes"
+            }
+          },
+          {
             "id": "dbfafbf7c7999919",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Essay on Lamentations.md",
+                "file": "90 - Outputs/Essay on Lamentations.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,19 +139,6 @@
               },
               "icon": "links-coming-in",
               "title": "Backlinks"
-            }
-          },
-          {
-            "id": "c0aafe603b9bfdd6",
-            "type": "leaf",
-            "state": {
-              "type": "outgoing-link",
-              "state": {
-                "linksCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Outgoing links"
             }
           },
           {
@@ -166,20 +171,25 @@
             }
           },
           {
-            "id": "710868ac4bec8537",
+            "id": "c0aafe603b9bfdd6",
             "type": "leaf",
             "state": {
-              "type": "footnotes",
-              "state": {},
-              "icon": "lucide-file-signature",
-              "title": "Footnotes"
+              "type": "outgoing-link",
+              "state": {
+                "file": "90 - Outputs/Essay on Lamentations.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 330.3333740234375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -193,7 +203,7 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "93145df96c558e60",
+  "active": "a7e45e16b59e1fb6",
   "lastOpenFiles": [
     "06 - Evidence and Method/Colour terminology and interpretation.md",
     "90 - Outputs/Essay on Lamentations.md",

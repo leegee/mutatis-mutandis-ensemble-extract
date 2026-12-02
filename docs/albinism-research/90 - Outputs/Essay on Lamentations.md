@@ -34,7 +34,7 @@ My central claim is that Salters' translation is coherent, but rests on an ideal
 
 ### Defining the subject: Jerusalem's Nazirites, or not?
 
-The subject of the passage is indicated by נְזִירֶיהָ (_nəzîrêhā_), traditionally translated 'her Nazirites' in English.[^²] The word derives from נָזִיר (_nāzîr_), related to the root נזר (_n-z-r_), meaning to separate or set apart. Its familiar biblical usage is for someone consecrated to God, particularly a person undertaking the Nazirite vow described in Numbers 6:1–21, which includes abstention from wine, avoidance of contact with the dead and the prohibition against cutting one's hair. This traditional interpretation is supported by the Septuagint, Peshitta, Vulgate, Targum and Symmachus, as well as Midrash Rabbah, Rashi, Calvin and a number of modern commentators.
+The subject of the passage is indicated by נְזִירֶיהָ (_nəzîrêhā_), traditionally translated 'her Nazirites' in English. The word derives from נָזִיר (_nāzîr_), related to the root נזר (_n-z-r_), meaning to separate or set apart. Its familiar biblical usage is for someone consecrated to God, particularly a person undertaking the Nazirite vow described in Numbers 6:1–21, which includes abstention from wine, avoidance of contact with the dead and the prohibition against cutting one's hair. This traditional interpretation is supported by the Septuagint, Peshitta, Vulgate, Targum and Symmachus, as well as Midrash Rabbah, Rashi, Calvin and a number of modern commentators.
 
 Salters notes several alternative readings that have been proposed. Some emend the Masoretic נְזִירֶיהָ (_nəzîrêhā_) to נְעָרֶיהָ (_nəʿārêhā_), 'her young people'; Kara reads 'her hair' by analogy with נִזְרֵךְ (_nizrēḵ_) in Jeremiah 7:29, although this requires זַכּוּ (_zakkû_) to describe a former rather than present condition, sitting less comfortably with the chapter's repeated contrast between past glory and present degradation. Luther, following _Midrash Leqah Tob_, derives 'princes' from the idea of being set apart, a rendering followed by the JPS (1917).
 
@@ -48,9 +48,10 @@ The word זַכּוּ (_zakkû_), a form of זכה (_zākâ_), can mean 'clean, 
 
 ### Red
 
-Salters notes the second half of verse 7 is more difficult. The Masoretic Text reads אָדְמוּ עֶצֶם מִפְּנִינִים (_ʾādmû ʿeṣem mippənînîm_), approximately 'they were redder in body than _penînîm_'. The difficulty lies partly in עֶצֶם (_ʿeṣem_), ordinarily 'bone' and by extension 'body' or 'substance' because although singular, it follows a plural verb, אָדְמוּ (_ʾādmû_, 'they were red'). Salters follows the KJV and other scholars in taking the noun as an adverbial accusative, meaning 'in body', but acknowledges Gottlieb's objection that this construction is forced (p. 301). The ancient versions offer no settled interpretation: the Septuagint omits the word; the Vulgate has 'old ivory' which the Wycliffite follows; the Peshitta, 'their bones'; and the Targum and Rashi read 'appearance'.
+Salters notes the second half of verse 7 is more difficult. The Masoretic Text reads אָדְמוּ עֶצֶם מִפְּנִינִים (_ʾādmû ʿeṣem mippənînîm_), approximately 'they were redder in body than _penînîm_'.  The difficulty lies partly in עֶצֶם (_ʿeṣem_), ordinarily 'bone' and by extension 'body' or 'substance' because although singular, it follows a plural verb, אָדְמוּ (_ʾādmû_, 'they were red'). Salters follows the KJV and other scholars in taking the noun as an adverbial accusative, meaning 'in body', but acknowledges Gottlieb's objection that this construction is forced (p. 301). The ancient versions offer no settled interpretation: the Septuagint omits the word; the Vulgate has 'old ivory' which the Wycliffite follows; the Peshitta, 'their bones'; and the Targum and Rashi read 'appearance'.
 
-The verb אָדְמוּ (_ʾādmû_), 'they were red', is less disputed, but there is much uncertainty around the comparison with _penînîm_,, which elsewhere denotes something precious rather than a colour, hence though KJV always translates to 'rubies.'[^2] Its precise identity is unknown, with coral, pearls and other precious stones proposed. Salters argues that the verb constrains the interpretation: whatever _penînîm_ denotes, it must be compatible with redness. His 'in body they were ruddier than coral' is thus based on context, and although he does not claim lexical certainty, he does not fully explain why he chooses coral over rubies or pearls, perhaps for BDB's tentative definition based upon a perceived etymological association with Arabic[^3] - presumably not for BDB's circular reference to Lam 4:7.
+The verb אָדְמוּ (_ʾādmû_), 'they were red', is less disputed, but there is much uncertainty around the comparison with _penînîm_,, which elsewhere denotes something precious rather than a colour,[^²] hence though KJV always translates to 'rubies.'[^2] Its precise identity is unknown, with coral, pearls and other precious stones proposed. Salters argues that the verb constrains the interpretation: whatever _penînîm_ denotes, it must be compatible with redness. His 'in body they were ruddier than coral' is thus based on context, and although he does not claim lexical certainty, he does not fully explain why he chooses coral over rubies or pearls, perhaps for BDB's tentative definition based upon a perceived etymological association with Arabic[^3] - presumably not for BDB's circular reference to Lam 4:7.
+
 ### Blue
 
 The final expression, סַפִּיר גִּזְרָתָם (_sappîr gizratām_), presents a further difficulty. Salters notes _gizratām_ as a rare form derived from גזר (_g-z-r_), 'to cut' or 'divide', but its precise referent is uncertain - its only other biblical occurrences, in Ezekiel 41-42, refer to a separate room or forecourt. The ancient versions offer little agreement: the Septuagint has 'their pieces' or 'detached portion', Symmachus 'their limbs', the Peshitta 'their body', the RSV 'their form', Luther 'their appearance' and the Targum 'their faces'. Jerome's _pulchriores_ ('more fair') is a freer rendering.
@@ -212,10 +213,9 @@ The Holy Bible. Early Wycliffite Version. Late Wycliffite Version. King James Ve
 
 [^7]: For the redactional history of Amos 2:10-12 and the identification of vv. 11-12 as Deuteronomistic material, see Werse (2019) a survey of the proposals of W. H. Schmidt, Hans Walter Wolff, Jörg Jeremias and others, including the differing extent and dating of the proposed redaction.
 
-[^8]: See Grønskov and Brondum-Nielsen, 2007. For completeness, note also distinctive ocular characteristics such as flickering eyes due to _nystagmus_.
+[^8]: See Grønskov and Brondum-Nielsen, 2007. 
 
-[^9]: I myself have OCA1A, and recognise these physical characteristics from first-hand experience. 
-
+[^9]:
 [^10]: MLA: Yadayim 3:5._Sefaria_, [sefaria.org/Mishnah_Yadayim.3.5](https://sefaria.org/Mishnah_Yadayim.3.5).
 
 [^11]: See Kaplan (2015) p.135-158 for discussion of the rabbinic interpretation of Song 5:10-16.
