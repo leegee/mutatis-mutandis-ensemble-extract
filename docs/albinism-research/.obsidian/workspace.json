@@ -4,12 +4,13 @@
     "type": "split",
     "children": [
       {
-        "id": "f99f0abbdf1b2ce5",
+        "id": "c8d38dd4b669bee1",
         "type": "tabs",
         "children": [
           {
-            "id": "d3dff0a69d7c07cc",
+            "id": "a7e45e16b59e1fb6",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
@@ -17,12 +18,13 @@
                 "mode": "source",
                 "source": false
               },
+              "pinned": true,
               "icon": "lucide-file",
               "title": "Essay on Lamentations"
             }
           },
           {
-            "id": "697370a0161e9d37",
+            "id": "20427aff3c981f93",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -35,8 +37,7 @@
               "title": "Personal-Academic Interests Statement"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -70,7 +71,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "14,00",
+                "query": "lapis",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -94,8 +95,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -110,12 +110,27 @@
         "type": "tabs",
         "children": [
           {
+            "id": "cd58ded9c6f0d4db",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "90 - Outputs/Essay on Lamentations.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
             "id": "dbfafbf7c7999919",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Essay on Lamentations.md",
+                "file": "90 - Outputs/Essay on Lamentations.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -129,20 +144,6 @@
             }
           },
           {
-            "id": "c0aafe603b9bfdd6",
-            "type": "leaf",
-            "state": {
-              "type": "outgoing-link",
-              "state": {
-                "file": "Words For White.md",
-                "linksCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Outgoing links"
-            }
-          },
-          {
             "id": "198ca421ee92a637",
             "type": "leaf",
             "state": {
@@ -150,7 +151,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true,
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-tags",
@@ -172,26 +173,24 @@
             }
           },
           {
-            "id": "cd58ded9c6f0d4db",
+            "id": "c0aafe603b9bfdd6",
             "type": "leaf",
             "state": {
-              "type": "outline",
+              "type": "outgoing-link",
               "state": {
-                "file": "Personal-Academic Interests Statement.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
+                "file": "90 - Outputs/Essay on Lamentations.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
               },
-              "icon": "lucide-list",
-              "title": "Outline"
+              "icon": "links-going-out",
+              "title": "Outgoing links"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 330.3333740234375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -201,49 +200,57 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "citation-extended:Show references for current note": false
+      "citation-extended:Show references for current note": false,
+      "publish:Publish changes...": false
     }
   },
-  "active": "491a3e19871e8e41",
+  "active": "a7e45e16b59e1fb6",
   "lastOpenFiles": [
-    "90 - Outputs/Essay on Lamentations.md",
+    "05 - Interpretations and Hypotheses/clustering/clustering-default.png",
+    "05 - Interpretations and Hypotheses/clustering",
+    "05 - Interpretations and Hypotheses/New folder",
     "Personal-Academic Interests Statement.md",
-    "20 - Proposal/01.md",
-    "Cheyne_25_lamentations_pulpit-commentary_cheyne.pdf",
-    "Unconfirmed 699950.crdownload",
-    "Nickelsburg_Vanderkam_THE HERMENEIA TRANSLATION 1 Enoch A fresh translation of an important ancient text{Nickelsburg, George W E (author)_Vanderkam, James C (author)}{109613568} libgen.li.pdf",
-    "Nickelsburg_1 Enoch_ A New Translation_ Based on the Hermeneia Commentary{George W.E. Nickelsburg}(2004, Fortress Press){92251460} libgen.li.pdf",
-    "Unconfirmed 665031.crdownload",
-    "Unconfirmed 814929.crdownload",
-    "Old Essay on Lamentations.md",
-    "02 - Primary Texts/Exodus - Moses shining face.md",
-    "Unconfirmed 895712.crdownload",
-    "Salters on Lamentations 4.7.md",
-    "Jonathan Kaplan - My Perfect One_ Typology and Early Rabbinic Interpretation of Song of Songs (2015, Oxford University Press) - libgen.li (1).pdf",
-    "Unconfirmed 712247.crdownload",
-    "Jonathan Kaplan - My Perfect One_ Typology and Early Rabbinic Interpretation of Song of Songs (2015, Oxford University Press) - libgen.li.pdf",
-    "05 - Interpretations and Hypotheses/Scholastic Readings - Revelations.md",
-    "02 - Primary Texts/Revelation/Revelation 1 - Son of Man vision.md",
-    "02 - Primary Texts/Revelation/Revelation - Bibliography.md",
-    "90 - Outputs/Research proposal, Faculty of Media, Arts and Humanities, University of Sussex.md",
-    "20 - Proposal/04 - 2,000 words for Sussex.md",
-    "07 - Bibliography/Many Words For White.md",
-    "20 - Proposal/03.md",
-    "justyna robinson.md",
-    "05 - Interpretations and Hypotheses/Colour Vocabulary/Colour Vocabulary - PIE Black.md",
-    "temp.md",
-    "02 - Primary Texts/20 Daniel/Daniel 7 - Ancient of Days.md",
-    "20 - Proposal/05 - 2,000 words for Sussex.md",
-    "20 - Proposal 1/04 - 2,000 words for Sussex.md",
-    "20 - Proposal 1/03.md",
-    "20 - Proposal 1/05 - 2,000 words for Sussex.md",
-    "20 - Proposal 1/02.md",
-    "20 - Proposal 1/01.md",
-    "02 - Primary Texts/Genesis 49 - Wine-red eyes and milk-white teeth.md",
-    "02 - Primary Texts/Isaiah 1 - Scarlet made white.md",
-    "02 - Primary Texts/Codex Sinaiticus - Shepherd of Hermas.md",
+    "90 - Outputs/Essay on Lamentations.md",
+    "skin_hair_mythology_search_results.csv",
+    "engand_mythology_search_results.csv",
+    "citation-content-template.md",
     "Pasted image 20261119091953.png",
     "Pasted image 20261119091932.png",
-    "05 - Interpretations and Hypotheses/Pasted image 20261119091901.png"
+    "06 - Evidence and Method/Clustering.md",
+    "05 - Interpretations and Hypotheses/Pasted image 20261119091901.png",
+    "06 - Evidence and Method/Colour terminology and interpretation.md",
+    "06 - Evidence and Method/mythology_search_results_skin_hair.csv",
+    "06 - Evidence and Method/mythology_search_results_england.csv",
+    "06 - Evidence and Method/Clustering/Clustering.md",
+    "06 - Evidence and Method/Clustering/Clustering-20261119091932.png",
+    "06 - Evidence and Method/Clustering/Clustering-20261119091901.png",
+    "06 - Evidence and Method/Clustering/Clustering-20261119091953.png",
+    "06 - Evidence and Method/Clustering",
+    "06 - Evidence and Method/New folder",
+    "06 - Evidence and Method/Clustering-20261119091932.png",
+    "06 - Evidence and Method/Clustering-20261119091953.png",
+    "Clustering-20261119091932.png",
+    "Clustering-20261119091953.png",
+    "05 - Interpretations and Hypotheses/Evolving Notes on Salters.md",
+    "06 - Evidence and Method/engand_mythology_search_results.csv",
+    "10 - Templates/citation-content-template.md",
+    "06 - Evidence and Method/skin_hair_mythology_search_results.csv",
+    "notes/noah/4Q4ö4/red_rose.md",
+    "notes/noah/4Q4ö4/white_snow.md",
+    "notes/noah/4Q4ö4/no-aramaic.md",
+    "notes/noah/4Q4ö4/light.md",
+    "notes/noah/1Q20_Genesis_Apocryphon/index.md",
+    "notes/revelation/P98.md",
+    "notes/revelation/first.md",
+    "notes/noah/notes.md",
+    "notes/noah/noah.md",
+    "notes/noah/noah-timeilne.md",
+    "notes/daniel/daneil_7_9.md",
+    "notes/daniel/daneil_10_5-6.md",
+    "notes/narrative_development.md",
+    "notes/albinism_overview.md",
+    "notes/evidence_template.md",
+    "Evolving Notes on Salters.md",
+    "20 - Proposal/01.md"
   ]
 }
