@@ -53,6 +53,20 @@ Huber is also the author of the chapter on imagery in the 2020 Oxford Handbook o
 - Konrad Huber, 'Imagery in the Book of Revelation', pp. 53–67.
 - Oxford Handbook chapter.
 
+## Slin
+
+* Wan-Chuan Kao, White before Whiteness in the Late Middle Ages
+
+* Cord J. Whitaker, Black Metaphors: How Modern Racism Emerged from Medieval Race Thinking
+
+These should give you a starting point for beginning to position the work you want to do on skin colour in relation to existing scholarship.
+
+You might also want to show awareness of skin studies scholarship more broadly and/or history of medicine (in relation to skin) in medieval and early modern contexts, which would also be relevant. Dipping into a few things so you have a sense of work that's been done and how your own work would contribute to/extend existing scholarship might be helpful. (On skin, e.g., my own work, but also perhaps some of the work in
+
+* Nicole Nyffennegger and Katrin Rupp, ed., Writing on Skin in the Age of Chaucer. De Gruyter, 2018
+Steve Connor's Book of Skin.
+
+
 # Find TEI
 
 1. **Luke 2:9** — the angel appears and the glory of the Lord shines around the shepherds.
