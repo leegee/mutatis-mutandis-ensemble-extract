@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Personal-Academic Interests Statement.md",
+                "file": "Evolving Notes on Salters.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "Personal-Academic Interests Statement"
+              "title": "Evolving Notes on Salters"
             }
           }
         ],
@@ -176,13 +176,25 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Personal-Academic Interests Statement.md",
+                "file": "Evolving Notes on Salters.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
               "title": "Outline"
+            }
+          },
+          {
+            "id": "710868ac4bec8537",
+            "type": "leaf",
+            "state": {
+              "type": "footnotes",
+              "state": {
+                "file": "Evolving Notes on Salters.md"
+              },
+              "icon": "lucide-file-signature",
+              "title": "Footnotes"
             }
           }
         ],
@@ -200,13 +212,14 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "citation-extended:Show references for current note": false
+      "citation-extended:Show references for current note": false,
+      "publish:Publish changes...": false
     }
   },
-  "active": "6a6a516b5665c6a0",
+  "active": "697370a0161e9d37",
   "lastOpenFiles": [
     "90 - Outputs/Essay on Lamentations.md",
-    "Personal-Academic Interests Statement.md",
+    "Evolving Notes on Salters.md",
     "20 - Proposal/01.md",
     "Cheyne_25_lamentations_pulpit-commentary_cheyne.pdf",
     "Unconfirmed 699950.crdownload",

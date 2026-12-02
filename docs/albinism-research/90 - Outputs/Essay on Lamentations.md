@@ -116,6 +116,18 @@ A secondary observation concerns recognisability. The poem says that the subject
 
 None of this establishes that the subjects were Nazirites any more than that they were nobles, but it does show a clear lexical possibility with contextual consistency in the chapter's gem and consecration language, Amos 2:11-12, and the choice of verse 8's vocabulary.
 
+## Exclusion of the tradition is exclusion of the obvious
+
+There is a further reason to be cautious about Salters' interpretation of the physical description. He considers it necessary to invoke '\[t\]he poet's fondness for hyperbole' (p. 301) to account for skin 'brighter than snow, more dazzling than milk; in body ... ruddier than coral,' (p. 283), observing that the skin of someone at that time and place 'would likely be olive-coloured,' and '\[i\]t is, perhaps, unlikely that anyone’s hair in the ancient Near East was anything but black' (p. 303), 
+
+Yet naturally occurring human variation offers another possibility. Oculocutaneous albinism (OCA) comprises a group of inherited conditions involving absent or reduced pigmentation. OCA type 1A (OCA1A), the form relevant to this comparison, involves a complete absence of pigmentation. In people of the Middle East as in people of Europe and Asia more widely, this results in exceptionally white hair (that sometimes oxidises to corn yellow), and a pale, at times not completely opaque skin that under extreme heat or cold can clearly exhibit blue veins and coral- or even ruby-coloured patches[^pubmed]. Body hair is also pure white, and in bright sunlight the contrast between exceptionally white hair and the darker ground surrounding the figure can produce an impression of radiance. These characteristics offer striking points of comparison with Salters' own rendering of the other colours as 'brighter than snow, more dazzling than milk; in body ... ruddier than coral' (p. 283).
+
+I do not presume to identify the _nəzîrêhā_ of Lamentations 4:7 as having had OCA. Nor do I suppose that the poet had any conception corresponding to the medical category. The text provides no evidence by which to establish whether its subjects would or would not be diagnosable with the condition. I raise the possibility because the physical characteristics are not necessarily hyperbolic or purely symbolic.
+
+It would be unfair to expect Salters necessarily to have made this connection. The difficulty may not be that such appearances have never been encountered, but that they have not been associated with the condition. Popular representations of people with albinism tend towards a limited set of stereotypes, and the appearance one might reconstruct from Lamentations would not necessarily conform to them. The diagnostic label might therefore never be applied, even where the physical characteristics are present.
+
+This possibility does not establish an alternative translation, but it does expose a weakness in the grounds on which Salters excludes alternatives. If naturally occurring human appearances can correspond to the extraordinary combination of colours described in the verse, there is less reason to dismiss the description as hyperbole, and no compelling reason to regard the identification of _gizratām_ with lustrous hair as necessary. The uncertainty of the Hebrew might best be allowed to remain uncertain rather than resolved by assumptions about what a 'noble' human body might have looked like at the fall of Jerusalem as recorded in Lamentations.
+
 ## The function of appearance: aesthetic and sacral possibilities
 
 The preceding discussion has suggested two possible registers for the description in verse 7: the favourable language and the chapter's references to preciousness suggest an aesthetic interpretation, while its language of purity, pollution and consecration makes a sacral construal equally possible. How far can each alone account for the particular combination of colours and materials, and what function does the description serve?
@@ -131,7 +143,7 @@ Cutting across both construals is the question of the function the description s
 Anatomy alone cannot decide between the registers. Very fair skin may reveal the underlying blood vessels more visibly, with veins appearing blue beneath the skin, so Blayney's progression from surface to flesh to vessels may indeed describe a fair complexion, but this does not tell us how the description was heard, and it might be argued that the vocabulary is potentially negative: ruddiness is a mark of beauty in David but is the sign of Esau's difference (Gen 25:25);
 snow is the standard comparison for skin whitened by patches of צָרַעַת (_ṣāraʿat_).[^11] 
 
-I suggest though that verses 7-8 continue the contrastive pattern, so the colours in 7 are indeed used in a broadly positive sense whose antithesis is shown in 8. It is an early surviving instance of a cluster of colours and features that recurs across a lengthy period in depictions of figures understood as extraordinary, often awe-inspiring and sacred. The closest comparison lies outside the canon of the Hebrew Bible in 1 Enoch 106:2-3,[^12] which describes the new-born Noah as 'whiter than snow and ruddier than a rose, his hair was all white and like white wool' (Nickelsburg and VanderKam, 2012, p. 163), leading his father Lamech to fear that the child is not his, and to say that the baby's form is unlike that of men and is like that of the children of heaven (106:5).[^13] The white hair in Daniel 7:9 and Revelation 1:14, and the body 'like beryl' of Daniel 10:6 like the very white and ruddy body of Song 5:10 discussed earlier, point the same way, as does the later _Apocalypse of Peter_ (15:8-10), which describes figures whiter than snow and redder than roses, with the red mingled with the white and their hair long, curly and bright (Rutherford, 1896, p. 206).  .
+I suggest though that verses 7-8 continue the contrastive pattern, so the colours in 7 are indeed used in a broadly positive sense whose antithesis is shown in 8. It is an early surviving instance of a cluster of colours and features that recurs across a lengthy period in depictions of figures understood as extraordinary, often awe-inspiring and sacred. The closest comparison lies outside the canon of the Hebrew Bible in 1 Enoch 106:2-3,[^12] which describes the new-born Noah as 'whiter than snow and ruddier than a rose, his hair was all white and like white wool' (Nickelsburg and VanderKam, 2012, p. 163), leading his father Lamech to fear that the child is not his, and to say that the baby's form is unlike that of men and is like that of the children of heaven (106:5).[^13] The white hair in Daniel 7:9 and Revelation 1:14, and the body 'like beryl' of Daniel 10:6 like the very white and ruddy body of Song 5:10 discussed earlier, point the same way, as does the later _Apocalypse of Peter_ (15:8-10), which describes figures whiter than snow and redder than roses, with the red mingled with the white and their hair long, curly and bright (Rutherford, 1896, p. 206). 
 
 These are later works than Lamentations and I do not propose they show how it was read in its day, but they do suggest that the same culture had these colour terms available for a body understood as extraordinary, and not necessarily as beautiful.  Together they suggest that extraordinary whiteness often paired with redness, whether ruddy or fiery,  belonged to or developed into a wider repertoire for exceptional bodies. 
 
@@ -185,11 +197,12 @@ The Holy Bible. Early Wycliffite Version. Late Wycliffite Version. King James Ve
 
 [^1]: Marsden (2015); Solopova (2016).
 
-[^²]:
 [^2]: Driven out (1:6), exiled (2:9) or hanged (5:12).
+
 [^3]: Job 28:18; Proverbs 3:15, 8:11, 20:15, 31:10
 
 [^4]: BDB draws on Michaelis and Thes (Gesenius's _Thesaurus_)
+
 [^5]: De Vestitu Sacerdotum Hebraeorum, book 2, ch. 12, sect. 7, p. 676, as cited in Gill (1748-63), comment on Lam. 4:7.
 
 [^6]: Appearing after the 'alternative' marker, ס״א
