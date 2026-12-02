@@ -18,3 +18,5 @@ Do not assume that ancient colour categories map exactly onto modern English col
 Record whether a colour expression describes an individual characteristic or a relationship between multiple colours. Preserve the latter when tracing translation and reception.
 
 A modern translation such as "pink" may communicate a plausible contextual appearance without being a literal lexical equivalent of the original term.
+
+Lapis: see [[Essay on Lamentations]]

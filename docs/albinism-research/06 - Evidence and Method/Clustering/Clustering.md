@@ -9,10 +9,10 @@ related_notes:
   - "[[Evidence protocol]]"
 ---
 # All
-![[Pasted image 20261119091901.png]]
+![[cluster-20261119091901.png]]
 
 # To 1500
-![[Pasted image 20261119091932.png]]
+![[Clustering-20261119091932.png]]
 
 # To 1650
-![[Pasted image 20261119091953.png]]
+![[Clustering-20261119091953.png]]
