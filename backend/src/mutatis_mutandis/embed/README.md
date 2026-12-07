@@ -1,7 +1,10 @@
 
 2026-11-03:
 
-    cd backend
+Run from `$PROJ_ROOT/backend`.
+
+To force-clear remote storage,
+
     python -m mutatis_mutandis.lib.corpus_storage reset-outputs
 
 ```bash

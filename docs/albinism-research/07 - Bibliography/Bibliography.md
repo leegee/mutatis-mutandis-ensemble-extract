@@ -56,16 +56,20 @@ Huber is also the author of the chapter on imagery in the 2020 Oxford Handbook o
 ## Slin
 
 * Wan-Chuan Kao, White before Whiteness in the Late Middle Ages
-
 * Cord J. Whitaker, Black Metaphors: How Modern Racism Emerged from Medieval Race Thinking
 
-These should give you a starting point for beginning to position the work you want to do on skin colour in relation to existing scholarship.
-
-You might also want to show awareness of skin studies scholarship more broadly and/or history of medicine (in relation to skin) in medieval and early modern contexts, which would also be relevant. Dipping into a few things so you have a sense of work that's been done and how your own work would contribute to/extend existing scholarship might be helpful. (On skin, e.g., my own work, but also perhaps some of the work in
-
 * Nicole Nyffennegger and Katrin Rupp, ed., Writing on Skin in the Age of Chaucer. De Gruyter, 2018
-Steve Connor's Book of Skin.
+* Steve Connor's Book of Skin.
 
+* Connor, Steven. “The Book of Skin.” (Cornell University Press, 2003).
+  - p. 18 early C14th intro humours -> complexion of humours - (C15th also sexual union, cf use of liberty); Chaucer "disposition" -> as colour/condition/texture c. 1550. -> also 1578 Henry Wotten: "spiritual complexious" linking outer- and inner.
+  - p. 19 (primary) colour in humoural theory; 40+ refs in Shakespear (Love's Labour Lost, Hamlet, Measure for Measure) -> Pliny in translation -> William Slater 1619 -> Mgt Cavednish *The Blazing World* (1666) ->
+  - p. 20 early medicalisation
+  -
+
+
+## Albinism - current represtentation
+A 2021 UN report on albinism and media representation states that characters with albinism are predominantly portrayed as deviant, deranged, sadistic, evil or supernatural, while positive heroic representations are comparatively rare. https://documents.un.org/access.nsf/get?DS=A%2F76%2F166&Lang=E&OpenAgent#page=4
 
 # Find TEI
 

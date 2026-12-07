@@ -8,33 +8,19 @@
         "type": "tabs",
         "children": [
           {
-            "id": "a7e45e16b59e1fb6",
+            "id": "20427aff3c981f93",
             "type": "leaf",
             "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations.md",
+                "file": "90 - Outputs/Recentred Research proposal.md",
                 "mode": "source",
                 "source": false
               },
               "pinned": true,
               "icon": "lucide-file",
-              "title": "Essay on Lamentations"
-            }
-          },
-          {
-            "id": "20427aff3c981f93",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Personal-Academic Interests Statement.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Personal-Academic Interests Statement"
+              "title": "Recentred Research proposal"
             }
           }
         ]
@@ -71,7 +57,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "lapis",
+                "query": "Biggam",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -115,7 +101,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations.md",
+                "file": "90 - Outputs/Recentred Research proposal.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -130,7 +116,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations.md",
+                "file": "90 - Outputs/Proposal_new_temp.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -178,7 +164,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations.md",
+                "file": "90 - Outputs/Proposal_new_temp.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -190,7 +176,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 330.3333740234375
+    "width": 399.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -204,8 +190,14 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "a7e45e16b59e1fb6",
+  "active": "6a6a516b5665c6a0",
   "lastOpenFiles": [
+    "Proposal_new_2_theorists.md",
+    "90 - Outputs/Recentred Research proposal.md",
+    "Personal-Academic Interests Statement.md",
+    "90 - Outputs/Essay on Lamentations.md",
+    "Untitled.md",
+    "90 - Outputs/Proposal new temp.md",
     "10 - Templates/citation-content-template.md",
     "06 - Evidence and Method/mythology_search_results_skin_hair.csv",
     "06 - Evidence and Method/mythology_search_results_england.csv",
@@ -218,8 +210,6 @@
     "05 - Interpretations and Hypotheses/clustering/clustering-default.png",
     "05 - Interpretations and Hypotheses/clustering",
     "05 - Interpretations and Hypotheses/New folder",
-    "Personal-Academic Interests Statement.md",
-    "90 - Outputs/Essay on Lamentations.md",
     "skin_hair_mythology_search_results.csv",
     "engand_mythology_search_results.csv",
     "citation-content-template.md",
@@ -247,9 +237,6 @@
     "notes/daniel/daneil_7_9.md",
     "notes/daniel/daneil_10_5-6.md",
     "notes/narrative_development.md",
-    "notes/albinism_overview.md",
-    "notes/evidence_template.md",
-    "Evolving Notes on Salters.md",
-    "20 - Proposal/01.md"
+    "notes/albinism_overview.md"
   ]
 }
