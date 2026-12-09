@@ -71,6 +71,10 @@ The project analyses published texts and involves no human participants; I will 
 
 The interdisciplinary principle on which Sussex was founded makes it a natural home for a project joining medieval English literary studies, historical linguistics, concept-led research and digital humanities. Dr Katie Walter's work on the representation of extraordinary bodies, and of skin in particular, is ideally placed to support the literary-historical core. Dr Justyna Robinson's expertise in historical semantic change and concept-led approaches, including her work on Linguistic DNA (Fitzmaurice et al. 2017) and with the Concept Analytics Lab, bears directly on tracing representations of bodily difference later classified as albinism. Both have agreed to co-supervise, subject to formal approval and funding. The Centre for Early Modern and Medieval Studies and The Keep offer a research environment, archival resources and corpus expertise. I am keen to explore whether this expertise could be combined with the Sussex Digital Humanities Lab to extend MacBERTh to earlier English and to keep the search application useful to researchers beyond my own domain.
 
+- **Facts to fill in:** the MacBERTh sample details, the "why the 1972 result is meaningful" sentence, the corpora, the Metzler and Manjavacas and Fonteyn references (please verify them rather than trust my recall), the organisation to consult, and the timeline.
+- **Your Walter paragraph** is intact apart from the added "so what" sentences. The Hebrew gloss of _nəzîrêhā_ is deliberately hedged, so check it against your own sources.
+
+What's the word limit? If you're over, the literature section and the framework section are the easiest places to trim.
 ## Bibliography
 
 Biggam, C. P. (2012). *The Semantics of Colour: A Historical Approach*. Cambridge: Cambridge University Press.

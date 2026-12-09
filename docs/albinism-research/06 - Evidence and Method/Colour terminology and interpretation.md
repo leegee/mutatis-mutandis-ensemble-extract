@@ -19,4 +19,4 @@ Record whether a colour expression describes an individual characteristic or a r
 
 A modern translation such as "pink" may communicate a plausible contextual appearance without being a literal lexical equivalent of the original term.
 
-Lapis: see [[Essay on Lamentations]]
+Lapis: see [[Essay on Lamentations - old]]
