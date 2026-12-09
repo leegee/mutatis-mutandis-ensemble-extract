@@ -8,22 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "31f82e236ee05567",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09.md",
-                "mode": "source",
-                "source": false
-              },
-              "pinned": true,
-              "icon": "lucide-file",
-              "title": "Lee Goddard PhD Proposal 2026-12-09"
-            }
-          },
-          {
             "id": "fd5e8bb8aa4b7bfc",
             "type": "leaf",
             "pinned": true,
@@ -54,7 +38,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -221,11 +205,11 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "6a6a516b5665c6a0",
+  "active": "fa552057aa01e1ee",
   "lastOpenFiles": [
-    "90 - Outputs/Essay on Lamentations - old.md",
-    "90 - Outputs/Essay on Lamentations - writing sample for Sussex.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09 b.md",
+    "90 - Outputs/Essay on Lamentations - writing sample for Sussex.md",
+    "90 - Outputs/Essay on Lamentations - old.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-07-c.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-08-b.md",

@@ -8,7 +8,7 @@ This project traces how extraordinary paleness of skin, hair and eyes is represe
 
 Its core is the English reception of three scriptural images of extraordinary whiteness - Lamentations 4:7, Daniel 7:9 and Revelation 1:13-14 - and whether over the period the dominant meaning attached to such bodies shifts from the sacred to the hostile and pathological. 
 
-The project includes two scoped extensions: a reusable, extensible semantic search tool arising from the method, applied to a period corpus of approximately 1.75 billion words, and a limited comparative sampling of selected texts from c. 1650 to 1914 using that method.
+The project includes two scoped extensions: a reusable, extensible provenance-preserving semantic search tool arising from the method, applied to a period corpus of approximately 1.75 billion words, and a limited comparative sampling of selected texts from c. 1650 to 1914 using that method.
 
 In short, the project investigates the meanings attached to characteristics that might indicate a modern clinical diagnosis of albinism.
 
