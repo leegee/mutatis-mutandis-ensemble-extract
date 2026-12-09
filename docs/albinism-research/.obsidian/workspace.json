@@ -39,7 +39,8 @@
               "title": "Writing Sample for Sussex"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -97,11 +98,13 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 268.5147399902344,
+    "collapsed": true
   },
   "right": {
     "id": "5d6b33677b0bc510",
@@ -117,7 +120,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
+                "file": "90 - Outputs/Writing Sample for Sussex.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -192,7 +195,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 418.666748046875
+    "width": 357.8519287109375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -206,10 +209,10 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "fd5e8bb8aa4b7bfc",
+  "active": "fa552057aa01e1ee",
   "lastOpenFiles": [
-    "90 - Outputs/Writing Sample for Sussex.md",
     "90 - Outputs/Lee Goddard PhD Proposal.md",
+    "90 - Outputs/Writing Sample for Sussex.md",
     "90 - Outputs/Essay on Lamentations - old.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-07-c.md",
