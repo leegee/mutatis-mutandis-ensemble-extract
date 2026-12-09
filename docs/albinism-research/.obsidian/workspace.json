@@ -8,22 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "fd5e8bb8aa4b7bfc",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
-                "mode": "source",
-                "source": false
-              },
-              "pinned": true,
-              "icon": "lucide-file",
-              "title": "Lee Goddard PhD Proposal"
-            }
-          },
-          {
             "id": "fa552057aa01e1ee",
             "type": "leaf",
             "pinned": true,
@@ -37,6 +21,20 @@
               "pinned": true,
               "icon": "lucide-file",
               "title": "Writing Sample for Sussex"
+            }
+          },
+          {
+            "id": "8a1209f7fd90c30e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lee Goddard PhD Proposal"
             }
           }
         ],
@@ -103,8 +101,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 268.5147399902344,
-    "collapsed": true
+    "width": 268.5147399902344
   },
   "right": {
     "id": "5d6b33677b0bc510",
@@ -120,7 +117,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "90 - Outputs/Writing Sample for Sussex.md",
+                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -209,10 +206,10 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "fa552057aa01e1ee",
+  "active": "8a1209f7fd90c30e",
   "lastOpenFiles": [
-    "90 - Outputs/Lee Goddard PhD Proposal.md",
     "90 - Outputs/Writing Sample for Sussex.md",
+    "90 - Outputs/Lee Goddard PhD Proposal.md",
     "90 - Outputs/Essay on Lamentations - old.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-07-c.md",

@@ -8,7 +8,7 @@ This project traces how extraordinary paleness of skin, hair and eyes is represe
 
 Its core is the English reception of three scriptural images of extraordinary whiteness - Lamentations 4:7, Daniel 7:9 and Revelation 1:13-14 - and whether over the period the dominant meaning attached to such bodies shifts from the sacred to the hostile and pathological. 
 
-The project includes two scoped extensions: a reusable, extensible provenance-preserving semantic search tool arising from the method, applied to a period corpus of approximately 1.75 billion words, and a limited comparative sampling of selected texts from c. 1650 to 1914 using that method.
+The project includes two scoped extensions: reusable, extensible provenance-preserving semantic web-accessible search software arising from the method, applied to a period corpus of approximately 1.75 billion words, and a limited comparative sampling of selected texts from c. 1650 to 1914 using that software.
 
 In short, the project investigates the meanings attached to characteristics that might indicate a modern clinical diagnosis of albinism.
 
@@ -24,7 +24,7 @@ In short, the project investigates the meanings attached to characteristics that
     
 4. For a sparse, lexically unstable phenomenon, what can diachronic semantic retrieval recover that lexical searching misses, and what does it overlook or misrepresent?
    
-5. As a bracketed comparative extension, how do findings from a selected sample of texts from c. 1650-1914 compare with Thomas White's social and cultural history of albinism, assessing points of convergence and divergence without attempting to replicate his medico-historical account?
+5. As a bracketed comparative extension, how do findings from a selected sample of texts from c. 1650-1914 compare with Thomas White's 2011 social and cultural history of albinism, assessing points of convergence and divergence without attempting to replicate his medico-historical account?
 
 My working hypothesis is that scripture and exegetical traditions established images and associations through which extraordinary bodily appearance could be understood, which may have informed subsequent English literary representation. Meanings were reinterpreted through humoral theory, natural philosophy and, increasingly, scientific and medical classification. A change in dominant construal is anticipated from the sacral, numinous or fearful towards the hostile or pathological, but not a simple inversion or a uniform progression. Earlier associations may persist alongside newer interpretations. Counter-examples, including early hostile depictions and later positive ones, will be treated as evidence against any overly linear account.
 
@@ -99,13 +99,13 @@ Seeds built on my own hypothesis risk finding only what I expect. This will be m
 
 **Model coverage and limitations**
 
-MacBERTh is trained on text from 1450-1950. Although I have already had it retrieve from a 585-million token corpus an image of the Son of Man from Campbell’s English Apocalyptica using a vector from a 1972 medical paper (case study at [https://github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md](https://github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md)), I propose exploring with the Sussex Digital Humanities Lab the possibility of extending explicitly to Middle English. Harju and van der Goot (2025) propose a method for BERT-modelling Old English.
+MacBERTh is trained on text from 1450-1950. Although I have already had it retrieve from a 585-million token corpus an image of the Son of Man from Campbell’s *English Apocalyptica* using a vector from a 1972 medical paper (case study at [https://github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md](https://github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md)), I propose exploring with the Sussex Digital Humanities Lab the possibility of extending explicitly to Middle English. Harju and van der Goot (2025) propose a method for BERT-modelling Old English.
 
 ## Preliminary work, validation and disclosure
 
 My background combines a Sussex BA in English, an EPSRC-funded MSc in Intelligent Systems from COGS, and twenty-seven years of professional software development. I have experience in semantic search and TEI XML, including prototyping in this area, which equips me to conduct the literary-historical analysis and design, implement and evaluate the retrieval system.
 
-My own oculocutaneous albinism fuels  a longstanding personal interest in the subject although I intend no auto-biographical intervention. I shall consult the Albinism Fellowship on how findings are framed.
+My own oculocutaneous albinism fuels a longstanding personal interest in the subject although I intend no auto-biographical intervention. I shall consult the Albinism Fellowship on how findings are framed.
 
 ## Timeline
 
@@ -123,7 +123,7 @@ The project is planned over 3.5 years full-time.
     
 - **Months 31-36:** Comparative study of  selected texts from White’s period, 1650-1914 (RQ5); write up evaluation of retrieval (RQ4); possible article on valence shift; begin full thesis draft.
     
-- **Months 37-42:** Final edits to annotation schema; complete and revise thesis; tool release and documentation; submission.
+- **Months 37-42:** Final edits to annotation schema; complete and revise thesis; software release and documentation; submission.
 
 ##### Expected core outputs
 
