@@ -14,31 +14,32 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09 b.md",
+                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
                 "mode": "source",
                 "source": false
               },
               "pinned": true,
               "icon": "lucide-file",
-              "title": "Lee Goddard PhD Proposal 2026-12-09 b"
+              "title": "Lee Goddard PhD Proposal"
             }
           },
           {
             "id": "fa552057aa01e1ee",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations - writing sample for Sussex.md",
+                "file": "90 - Outputs/Writing Sample for Sussex.md",
                 "mode": "source",
                 "source": false
               },
+              "pinned": true,
               "icon": "lucide-file",
-              "title": "Essay on Lamentations - writing sample for Sussex"
+              "title": "Writing Sample for Sussex"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -116,7 +117,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "90 - Outputs/Essay on Lamentations - writing sample for Sussex.md",
+                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -205,10 +206,10 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "fa552057aa01e1ee",
+  "active": "fd5e8bb8aa4b7bfc",
   "lastOpenFiles": [
-    "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09 b.md",
-    "90 - Outputs/Essay on Lamentations - writing sample for Sussex.md",
+    "90 - Outputs/Writing Sample for Sussex.md",
+    "90 - Outputs/Lee Goddard PhD Proposal.md",
     "90 - Outputs/Essay on Lamentations - old.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-07-c.md",

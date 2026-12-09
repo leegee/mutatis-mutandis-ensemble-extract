@@ -10,19 +10,19 @@ The earliest surviving complete renditions of Lamentations in English are the Wy
 
 > Whittere is Nazareis þan ſnoȝ, ſhynendere þan mylc; reddere þan old yuer, þan ſafyr fairere.
 
-— Early Wycliffite
+– Early Wycliffite
 
 > Nazareis therof weren whitere than snow, schynyngere than mylk; rodier than elde yuer, fairere than safire.
 
-— Late Wycliffite
+– Late Wycliffite
 
 > Her Nazarites were purer then snow, they were whiter then milke, they were more ruddie in body then rubies, their polishing was of Saphir.
 
-— King James Version
+– King James Version
 
 > Her nobles had been brighter than snow, more dazzling than milk; in body they were ruddier than coral, their hair (shone) like sapphire.
 
-— Salters (2010)
+– Salters (2010)
 
 These are not simply alternative choices of English vocabulary, but reflect different understandings of the underlying Hebrew, developed through distinct traditions of translation and interpretation.
 

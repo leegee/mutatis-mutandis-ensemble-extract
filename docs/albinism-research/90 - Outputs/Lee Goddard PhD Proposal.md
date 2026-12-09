@@ -26,11 +26,11 @@ In short, the project investigates the meanings attached to characteristics that
    
 5. As a bracketed comparative extension, how do findings from a selected sample of texts from c. 1650-1914 compare with Thomas White's social and cultural history of albinism, assessing points of convergence and divergence without attempting to replicate his medico-historical account?
 
-My working hypothesis is that scripture and exegetical traditions established images and associations through which extraordinary bodily appearance could be understood, that may have informed subsequent English literary representation. Meanings were reinterpretated through humoral theory, natural philosophy and, increasingly, scientific and medical classification. A change in dominant construal is anticipated, from the sacral, numinous or fearful towards the hostile or pathological, but not a simple inversion or a uniform progression. Earlier associations may persist alongside newer interpretations. Counter-examples, including early hostile depictions and later positive ones, will be treated as evidence against any overly linear account.
+My working hypothesis is that scripture and exegetical traditions established images and associations through which extraordinary bodily appearance could be understood, which may have informed subsequent English literary representation. Meanings were reinterpreted through humoral theory, natural philosophy and, increasingly, scientific and medical classification. A change in dominant construal is anticipated from the sacral, numinous or fearful towards the hostile or pathological, but not a simple inversion or a uniform progression. Earlier associations may persist alongside newer interpretations. Counter-examples, including early hostile depictions and later positive ones, will be treated as evidence against any overly linear account.
 
-##### Why it matters, and originality
+##### Significance and originality
 
-To my knowledge, White (2011) is the only sustained historical study of the conceptualisation of 'albinism' in English. Extending that enquiry backwards clarifies what later discourses of race, pathology and identity may have drawn on.
+To my knowledge, White (2011) is the only sustained historical study of the conceptualisation of 'albinism' in the English language. Extending that enquiry backwards clarifies what later discourses of race, pathology and identity may have drawn on.
 
 Semantic search over a ~1.75 billion word corpus has only been possible in recent years, and would be well-tested by this lexically unstable phenomenon with a distinct modern conceptual term unavailable in the past. This responds to concerns about limited scholarly engagement with digital methods from Tim Hitchcock (2013) and McGillivray, Nanni and Beelen (2024).
 
@@ -46,9 +46,9 @@ Langum (2013) identifies skin as metonymic, following Ricoeur's distinction betw
  
 I read Christian reception through Fabiny (2009); for colour vocabulary, Biggam (2012), and Németh (2021) on facial colour in the Hebrew Bible. Hall (2004) on Anglo-Saxons' 'white ones' provides 'paradigmatic examples of dangerously seductive beauty'.
  
-Together these let me ask of each representation what was seen, what was inherited, and what the description made of the person described.
+Together these let me ask of each representation what was seen, what was inherited, and what the description made of the figure or person described.
 
-##### Connection to Sussex
+## Connection to Sussex
 
 Sussex’s foundational interdisciplinary nature makes it a natural home for a project joining medieval literary studies, historical linguistics, concept-level research and digital humanities. Dr Katie Walter’s work on extraordinary bodies and skin is central to the literary-historical field; Dr Justyna Robinson’s expertise in historical semantic change, particularly conceptual development (Linguistic DNA, Fitzmaurice et al. 2017) and the Concept Analytics Lab, bears directly on the method. Dr Walter has indicated her willingness to supervise, subject to funding and formal approval, and Dr Robinson has expressed willingness to co-supervise. The Centre for Early Modern and Medieval Studies and The Keep offer a strong research environment.
 
@@ -81,11 +81,11 @@ Secondly, an iterative semantic search is run over bespoke MacBERTh embeddings o
 
 Results will be annotated against a schema that records: 
 
-  (a) the physical characteristics described
-  (b) the language used
-  (c) their construal by narrators, observers and interpreters, including the evaluative meanings attributed to them 
-  (d) relevant interpretations in established scholarship, with references
-  (e) any original interpretation of the passage, with supporting rationale
+  (a) the physical characteristics described;
+  (b) the language used;
+  (c) their construal by narrators, observers and interpreters, including the evaluative meanings attributed to them; 
+  (d) relevant interpretations in established scholarship, with references;
+  (e) any original interpretation of the passage, with supporting rationale.
   
 The schema will be refined iteratively: every new type of observation will be applied retrospectively to earlier records. This allows systematic comparison of construal across periods and genres and makes residual or inverted associations visible.
 
@@ -95,17 +95,17 @@ Retrieval will be compared with conventional lexical and lemma-based searches to
 
 **4. Circularity** 
 
-Seeds built on my own hypothesis risk finding only what I expect. Mitigated using agreed exemplars, negative-controls, and recall measured against independently identified texts.
+Seeds built on my own hypothesis risk finding only what I expect. This will be mitigated against using agreed exemplars, negative-controls, and recall measured against independently identified texts.
 
 **Model coverage and limitations**
 
 MacBERTh is trained on text from 1450-1950. Although I have already had it retrieve from a 585-million token corpus an image of the Son of Man from Campbell’s English Apocalyptica using a vector from a 1972 medical paper (case study at [https://github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md](https://github.com/leegee/mutatis-mutandis-ensemble-extract/blob/main/docs/case_study.md)), I propose exploring with the Sussex Digital Humanities Lab the possibility of extending explicitly to Middle English. Harju and van der Goot (2025) propose a method for BERT-modelling Old English.
 
-##### Preliminary work, validation, disclosure
+## Preliminary work, validation and disclosure
 
-My background combines a Sussex BA in English, an EPSRC-funded MSc in Knowledge-based Systems from COGS, and twenty-seven years of professional software development. I have experience in semantic search and TEI XML, including prototyping in this area, which equips me to conduct the literary-historical analysis and design, implement and evaluate the retrieval system.
+My background combines a Sussex BA in English, an EPSRC-funded MSc in Intelligent Systems from COGS, and twenty-seven years of professional software development. I have experience in semantic search and TEI XML, including prototyping in this area, which equips me to conduct the literary-historical analysis and design, implement and evaluate the retrieval system.
 
-My own oculocutaneous albinism fuels  a longstanding personal interest in the subject although I intended no auto-biographical intervention. I shall consult the Albinism Fellowship on how findings are framed. 
+My own oculocutaneous albinism fuels  a longstanding personal interest in the subject although I intend no auto-biographical intervention. I shall consult the Albinism Fellowship on how findings are framed.
 
 ## Timeline
 
@@ -128,16 +128,17 @@ The project is planned over 3.5 years full-time.
 ##### Expected core outputs
 
 * Thesis
-* Semantic neighbourhoods of the subject terms
-* Articles as in 'Timeline'
-* Open release of the tool and annotation schema
-* Public release of the embeddings for open-access texts, subject to licensing.
+* Reports and visualisations of semantic neighbourhoods of the subject terms
+* Articles as in the 'Timeline' section
+* Open release of my software and annotation schema
+* Public release of the embeddings for open-access texts, subject to licensing
 
 ##### Potential outputs
 
-* Newly found synonyms and potentially historical polysemy around the subject terms
+* Any newly found synonyms and historical polysemy around the subject terms
 * MacBERTh trained on Middle English (feasible with compute support)
-* Possibly a model for Old English
+* A model for Old English
+
 
 ## References
 
