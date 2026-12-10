@@ -37,8 +37,7 @@
               "title": "Lee Goddard PhD Proposal"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -117,7 +116,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "90 - Outputs/Lee Goddard PhD Proposal.md",
+                "file": "90 - Outputs/Writing Sample for Sussex.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -206,10 +205,10 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "8a1209f7fd90c30e",
+  "active": "fa552057aa01e1ee",
   "lastOpenFiles": [
-    "90 - Outputs/Writing Sample for Sussex.md",
     "90 - Outputs/Lee Goddard PhD Proposal.md",
+    "90 - Outputs/Writing Sample for Sussex.md",
     "90 - Outputs/Essay on Lamentations - old.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-09.md",
     "90 - Outputs/Lee Goddard PhD Proposal 2026-12-07-c.md",
