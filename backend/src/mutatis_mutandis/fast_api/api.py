@@ -11,7 +11,6 @@ Environment:
     PASSAGE_SEARCH_WARMUP        "1" (default) loads the encoder at startup
     PASSAGE_SEARCH_CORS_ORIGINS  comma-separated origins to allow (optional)
 
-The single-file web UI in ./static is served at /ui/ (and / redirects there).
 """
 
 from __future__ import annotations
