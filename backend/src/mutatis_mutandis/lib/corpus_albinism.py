@@ -189,6 +189,7 @@ PHRASE_SETS: CanonicalRules = {
             ("white", "hair"),
             ("whyte", "hair"),
             {"whyte", "heeris"},
+            {"white", "heers"},
             {"whiyte", "heeris"},
             {"whyte", "woolle"},
             {"whyte", "woll"},
@@ -225,7 +226,7 @@ WHITE |= {
 }
 
 APPEARANCE = {
-    "hair", "haire", "hayre", "hayr", "heare", "hoary", "hoarie", "heeris", "heer",
+    "hair", "haire", "hayre", "hayr","hoary", "hoarie", "heeris", "heer",
     "skin", "skinne", "skyn", "complexion", "flesh", "fur", "furre",
     "furr", "coat", "fleece", "pale", "pallid", "pallide", "wan", "wann",
     "wanne", "bloodless", "luminous", "luminouse", "luminus", "luminious",

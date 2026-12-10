@@ -2,9 +2,8 @@
 """
 10_export_passage_windows.py
 
-As `passages_1_export_full.py` but exports sparse token windows around qualifying historical albinism targets.
-
-NB currently makes no use of the corpus SQL used in `passages_1_export_full.py`.
+As `10_export_full_text.py` but exports sparse token windows around qualifying historical albinism targets using
+`corpus_config`'s `build_export_query`.
 
 Storage backend (Google Drive or Hugging Face) is chosen by the PASSAGES_STORAGE
 environment variable; see lib/corpus_storage.py.
@@ -33,9 +32,11 @@ logger = get_logger('embed.export-windows')
 PARQ_OUTPUT_DIR = local_dir("source_tokens")
 SHARD_PREFIX = 'tokens_'
 SHARD_GLOB = f"{SHARD_PREFIX}*.parquet"
+
 # Remove shards of any previous batch (locally, and from the HF repo on publish)
 # so stale shards never mix with the new export.
 CLEAR_BEFORE_EXPORT = True
+
 # New tokens invalidate the embeddings built from the old ones, and the Colab job
 # skips shards that already have output. Delete embeddings + checkpoints (locally
 # and in the HF repo) after a successful publish. Set False to only get a warning.
@@ -100,7 +101,7 @@ def indexed_documents() -> set[tuple[str, str]]:
 
 
 def populate_indexed_docs(conn, indexed: set[tuple[str, str]]) -> None:
-    logger.info("Enter populate_indexed_docs with %d", len(indexed))
+    logger.debug("Enter populate_indexed_docs with %d", len(indexed))
     with conn.cursor() as cur:
         cur.execute("""
             CREATE TEMP TABLE export_indexed_docs (
@@ -122,7 +123,7 @@ def populate_indexed_docs(conn, indexed: set[tuple[str, str]]) -> None:
             )
 
     conn.commit()
-    logger.info("Leave populate_indexed_docs")
+    logger.debug("Leave populate_indexed_docs")
 
 
 def main() -> None:
@@ -132,9 +133,7 @@ def main() -> None:
     try:
         populate_indexed_docs(conn, indexed)
 
-        # ------------------------------------------------------------------
         # One-time setup: vocab → term_expansion → indexed target_tokens
-        # ------------------------------------------------------------------
         with conn.cursor() as cur:
             setup_sql, setup_params = build_setup_sql(table=TABLE, inline=True)
             cur.execute(setup_sql, setup_params)
@@ -143,17 +142,16 @@ def main() -> None:
             # Optional but strongly recommended: inspect high-frequency terms
             # before the expensive export runs.
             cur.execute(frequency_diagnostic_sql())
-            logger.info("Top expanded terms by frequency:")
+            logger.debug("Top expanded terms by frequency:")
             for grp, tok, n in cur.fetchall():
-                logger.info("  %12d  %-12s  %s", n, grp, tok)
+                logger.debug("  %12d  %-12s  %s", n, grp, tok)
 
         if CLEAR_BEFORE_EXPORT:
             clear("source_tokens", SHARD_GLOB)
 
-        # ------------------------------------------------------------------
-        # Export query (now uses the indexed temp table)
-        # ------------------------------------------------------------------
+        # Export query (uses the indexed temp table)
         sql, params = build_export_query(TABLE, DOC_TABLE, WINDOW_LEFT, WINDOW_RIGHT)
+
         # The revised build_export_query expects the force-list as the sole
         # parameter for the ANY(%s) clause.
         params = [sorted(FORCE_EXPORT_DOC_IDS)]
@@ -163,7 +161,7 @@ def main() -> None:
         exported = 0
         rows_seen = 0
 
-        logger.info("Iterate over export docs")
+        logger.debug("Iterate over export docs")
         with conn.cursor(name="export_tokens") as cur:
             cur.itersize = 10_000
             cur.execute(sql, params)

@@ -1,5 +1,5 @@
 """
-passages_1_export_full.py
+10_export_full_text.py
 
 Exports one row per document (corpus, doc_id, pub_year, token_idx[], tokens[])
 into parquet shards of DOCS_PER_SHARD documents.
@@ -26,7 +26,7 @@ from mutatis_mutandis.lib.corpus_storage import (
 from mutatis_mutandis.lib.corpus_config import (
     build_setup_sql,
     frequency_diagnostic_sql,
-    _hit_routes_sql,          # or expose a public helper if you prefer
+    _hit_routes_sql,          # TODO Use build_export_query isntead
 )
 
 logger = get_logger("embed.export-full")
@@ -41,9 +41,11 @@ TABLE = "tokens"
 DOCS_PER_SHARD = 10  # 500
 
 SHARD_GLOB = "tokens_*.parquet"
+
 # Remove shards of any previous batch (locally, and from the HF repo on publish)
 # so stale shards never mix with the new export.
 CLEAR_BEFORE_EXPORT = True
+
 # New tokens invalidate the embeddings built from the old ones, and the Colab job
 # skips shards that already have output. Delete embeddings + checkpoints (locally
 # and in the HF repo) after a successful publish. Set False to only get a warning.
@@ -71,9 +73,7 @@ def main() -> None:
     conn = get_connection(application_name="export-tokens")
 
     try:
-        # ------------------------------------------------------------------
         # One-time setup: vocab → term_expansion → indexed target_tokens
-        # ------------------------------------------------------------------
         with conn.cursor() as cur:
             setup_sql, setup_params = build_setup_sql(table=TABLE, inline=True)
             cur.execute(setup_sql, setup_params)
@@ -81,16 +81,14 @@ def main() -> None:
 
             # Optional but recommended the first few runs
             cur.execute(frequency_diagnostic_sql())
-            logger.info("Top expanded terms by frequency:")
+            logger.debug("Top expanded terms by frequency:")
             for grp, tok, n in cur.fetchall():
-                logger.info("  %12d  %-12s  %s", n, grp, tok)
+                logger.debug("  %12d  %-12s  %s", n, grp, tok)
 
         if CLEAR_BEFORE_EXPORT:
             clear("source_tokens", SHARD_GLOB)
 
-        # ------------------------------------------------------------------
         # Full-document export of every token belonging to selected docs
-        # ------------------------------------------------------------------
         export_sql = f"""
             WITH {_hit_routes_sql()},
             selected_docs AS (
@@ -125,7 +123,7 @@ def main() -> None:
             for (corpus, doc_id), grouped_rows in groupby(
                 cur, key=lambda r: (r[0], r[1])
             ):
-                logger.info("Do %s", doc_id)
+                logger.debug("Do %s", doc_id)
                 rows = list(grouped_rows)
                 docs.append({
                     "corpus": corpus,
