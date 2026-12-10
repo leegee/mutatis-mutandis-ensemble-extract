@@ -1,5 +1,5 @@
 """
-corpus_albinism.py
+mutatis_mutandis.lib.corpus_albinism.py
 """
 
 import unicodedata
@@ -410,27 +410,6 @@ def build_setup_sql(table: str = "tokens", inline: bool = False) -> tuple[str, l
         """
 
     sql = f"""
-    -- 1. Vocabulary: one pass over tokens
-    CREATE TEMP TABLE vocab AS
-      SELECT lower(token) AS tok, count(*) AS n
-      FROM {table}
-      GROUP BY 1;
-    CREATE INDEX ON vocab (tok);
-
-    -- 2. Exact terms + prefix expansion against the small vocab
-    CREATE TEMP TABLE term_expansion AS
-      SELECT term AS tok, grp
-      FROM (VALUES {term_vals}) AS t(term, grp)
-      UNION
-      SELECT v.tok, p.grp
-      FROM vocab v
-      JOIN term_prefixes p ON starts_with(v.tok, p.prefix)
-      {prefix_cte if prefix_vals else ""};
-
-    -- Wait, the CTE placement is awkward; rewrite cleanly:
-    """
-    # Cleaner version without the broken CTE placement above
-    sql = f"""
     -- 1. Vocabulary: one pass over tokens (also gives term frequencies)
     DROP TABLE IF EXISTS vocab;
     CREATE TEMP TABLE vocab AS
@@ -445,6 +424,7 @@ def build_setup_sql(table: str = "tokens", inline: bool = False) -> tuple[str, l
       SELECT term AS tok, grp
       FROM (VALUES {term_vals}) AS tg(term, grp)
     """
+
     if prefix_vals:
         sql += f"""
       UNION
@@ -453,6 +433,7 @@ def build_setup_sql(table: str = "tokens", inline: bool = False) -> tuple[str, l
       JOIN (VALUES {prefix_vals}) AS p(prefix, grp)
         ON starts_with(v.tok, p.prefix)
     """
+
     sql += """
     ;
 
@@ -608,7 +589,8 @@ JOIN selected_docs AS s
 ORDER BY t.corpus, t.doc_id, t.token_idx;
 """
 
-
+# It would be cleaner for the function to return the complete parameter list,
+# so that callers cannot accidentally execute it with the wrong parameters.
 def build_export_query(TABLE, DOC_TABLE, WINDOW_LEFT, WINDOW_RIGHT) -> tuple[str, list]:
     """
     Windowed export query.
@@ -647,7 +629,7 @@ def build_export_query(TABLE, DOC_TABLE, WINDOW_LEFT, WINDOW_RIGHT) -> tuple[str
          AND d.doc_id = t.doc_id
         ORDER BY t.corpus, t.doc_id, t.token_idx
     """
-    return sql, []   # the ANY(%s) param is supplied by the caller
+    return sql, [force_doc_ids or []]
 
 
 if __name__ == "__main__":
