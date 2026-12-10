@@ -5,7 +5,7 @@ tags:
 ---
 # Extraordinary Paleness Obsidian Research Vault
 
-A source-centred research archive for the investigation of extraordinary paleness of hair, skin and eyes in English writing, with an initial textual dossier on Daniel, 1 Enoch (Noah), and Revelation.
+A source-centred research archive for the investigation of extraordinary paleness of hair, skin and eyes in English writing, with an initial textual dossier on biblical texts: Lamentations 4:7, Daniel, 1 Enoch (Noah), and Revelation, etc.
 
 ## Research principles
 
