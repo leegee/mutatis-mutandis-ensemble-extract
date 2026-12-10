@@ -2,10 +2,10 @@ import math
 import numpy as np
 import pytest
 
-from mutatis_mutandis.association.stats import (
+from association.stats import (
     InconsistentCounts, association_stats, benjamini_hochberg,
 )
-from mutatis_mutandis.association.concept_sets import (
+from association.concept_sets import (
     ConceptSet, from_canonical_rule, validate_disjoint,
 )
 

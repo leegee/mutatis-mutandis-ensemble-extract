@@ -18,8 +18,8 @@ the associates (and from the context totals).
 
 from __future__ import annotations
 
-from mutatis_mutandis.association.baseline import ELIGIBLE_RE, scope_sql, stop_list
-from mutatis_mutandis.association.concept_sets import ConceptSet, validate_disjoint
+from association.baseline import ELIGIBLE_RE, scope_sql, stop_list
+from association.concept_sets import ConceptSet, validate_disjoint
 from mutatis_mutandis.lib.corpus_logging import get_logger
 
 logger = get_logger("association.counting")

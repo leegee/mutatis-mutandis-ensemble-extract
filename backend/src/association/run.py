@@ -10,10 +10,10 @@ from datetime import datetime
 import numpy as np
 from psycopg.types.json import Jsonb
 
-from mutatis_mutandis.association.baseline import load_baseline, stop_hash
-from mutatis_mutandis.association.concept_sets import ConceptSet, validate_disjoint
-from mutatis_mutandis.association.counting import bin_expr, build_contexts
-from mutatis_mutandis.association.stats import (
+from association.baseline import load_baseline, stop_hash
+from association.concept_sets import ConceptSet, validate_disjoint
+from association.counting import bin_expr, build_contexts
+from association.stats import (
     InconsistentCounts,
     association_stats,
     benjamini_hochberg,

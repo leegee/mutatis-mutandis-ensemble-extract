@@ -167,5 +167,23 @@ def load_concept_set(conn, name: str, version: int | None = None) -> ConceptSet:
             )
         row = cur.fetchone()
     if row is None:
-        raise KeyError(f"No concept set {name!r}" + (f" v{version}" if version else ""))
+        with conn.cursor() as cur:
+            cur.execute("SELECT name, max(version), count(*) FROM assoc_concept_set GROUP BY name ORDER BY name")
+            known = ", ".join(f"{n} (v{v})" for n, v, _ in cur.fetchall()) or "none"
+        raise SystemExit(
+            f"No concept set {name!r}" + (f" v{version}" if version else "")
+            + f". Saved sets: {known}. Define one with the `add-set` command."
+        )
     return _row_to_set(row)
+
+
+def list_concept_sets(conn) -> list[tuple]:
+    """[(name, latest_version, n_members, created_at)]"""
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT DISTINCT ON (name) name, version, jsonb_array_length(members), created_at
+            FROM assoc_concept_set ORDER BY name, version DESC
+            """
+        )
+        return cur.fetchall()
