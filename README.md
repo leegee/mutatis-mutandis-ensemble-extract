@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract)
+> and [mutatis-mutandis](https://github.com/leegee/mutatis-mutandis)
+
 # Semantic Search Across Historical Texts
 
 "We all declare for liberty but in using the same word we do not all mean the same thing"
@@ -21,14 +25,6 @@ A sample dataset, and indeed Lance indexes, are available upon request.
 
 > [!NOTE]
 > [Case study write-up](./docs/case_study.md).
-
-## History
-
-> [!NOTE]
-> This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract)
-> and [mutatis-mutandis](https://github.com/leegee/mutatis-mutandis)
-
-[Early versions](https://github.com/leegee/mutatis-mutandis) used FastText for economy, sampling co-occurring terms, after which MacBERTh was adopted along with FAISS for kNN. After that, Parquet/Disk ANN was passed through (buggy and unmaintained (the Rust port still [lacks Python bindings](https://github.com/microsoft/DiskANN/issues/841)) to reach the current version, in Lance. Although the index is not very good, current data loads allow brute-force scanning. Both are available via the API, in the CLI and GUI.
 
 ## Use
 
@@ -87,6 +83,10 @@ Labels come from Groq or Gemini, with little effort to optmize the query,  hence
 [Clustering params](./backend/src/mutatis_mutandis/cluster) are also a wip.
 
 ![](./docs/clustering_Screenshot%202026-12-11%20110856.png)
+
+## History
+
+[Early versions](https://github.com/leegee/mutatis-mutandis) used FastText for economy, sampling co-occurring terms, after which MacBERTh was adopted along with FAISS for kNN. After that, Parquet/Disk ANN was passed through (buggy and unmaintained (the Rust port still [lacks Python bindings](https://github.com/microsoft/DiskANN/issues/841)) to reach the current version, in Lance. Although the index is not very good, current data loads allow brute-force scanning. Both are available via the API, in the CLI and GUI.
 
 ## Licence
 
