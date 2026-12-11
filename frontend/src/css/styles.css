@@ -38,7 +38,6 @@
 * {
 	box-sizing: border-box;
 }
-.shell,
 html,
 body {
 	margin: 0;
@@ -57,10 +56,6 @@ body {
 	overflow-x: hidden;
 }
 
-.corpus-text {
-	text-decoration: none;
-	color: var(--ink);
-}
 .corpus-text:hover,
 .corpus-text:focus {
 	color: var(--accent);
