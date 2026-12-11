@@ -96,6 +96,7 @@ def evaluate_one(
     corpus_fingerprint: str | None = None,
 ) -> dict:
     report = evaluate_benchmark(
+        retriever,
         Benchmark(
             name="visible-difference",
             version="1",
@@ -112,7 +113,6 @@ def evaluate_one(
                 ),
             },
         ),
-        retriever,
         scale=scale,
         start_year=START_YEAR,
         end_year=END_YEAR,
