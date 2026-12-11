@@ -5,7 +5,8 @@ from typing import Protocol
 
 
 class Retriever(Protocol):
-    def search(self, query: str, *, limit: int, start_year: int, end_year: int, scale: str) -> list[dict]: ...
+    def search(self, query: str, *, limit: int, start_year: int,
+               end_year: int, scale: str) -> list[dict]: ...
 
 
 class MacBERThRetriever:
@@ -20,12 +21,11 @@ class MacBERThRetriever:
             "adapter": "mutatis_mutandis.fast_api.service.PassageSearchService",
             "representation": self.representation,
             "exact": True,
-            "negative_ids": [],
         }
 
     def search(self, query: str, *, limit: int = 30, start_year: int = 0,
                end_year: int = 9999, scale: str) -> list[dict]:
-        # Import lazily so retrieval_eval remains independent of the application.
+        # Lazy import keeps retrieval_eval independent of the application.
         from mutatis_mutandis.fast_api.service import SearchParams
         outcome = self.service.search(SearchParams(
             query=query,
@@ -54,7 +54,7 @@ class BM25Retriever:
 
 
 class PhraseSearchRetriever:
-    """Optional diagnostic only: phrase spans are not canonical passage IDs."""
+    """Diagnostic only: query-specific phrase spans are not canonical passage IDs."""
     def __init__(self, service, *, window_tokens: int = 40):
         self.service, self.window_tokens = service, window_tokens
 

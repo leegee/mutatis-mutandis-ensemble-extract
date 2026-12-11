@@ -1,5 +1,5 @@
 
-"""Diagnose BM25 term matching across the three canonical passage scales."""
+"""diagnose_pilot.py - Diagnose BM25 term matching across the three canonical passage scales."""
 
 import math
 
