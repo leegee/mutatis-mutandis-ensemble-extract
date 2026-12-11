@@ -1,4 +1,4 @@
-## :memo:This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract) and [mutatis-mutandis](https://github.com/leegee/mutatis-mutandis) |
+#### :memo:This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract) and [mutatis-mutandis](https://github.com/leegee/mutatis-mutandis)
 
 # Semantic Search Across Historical Texts
 
