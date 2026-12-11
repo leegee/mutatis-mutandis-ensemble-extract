@@ -72,6 +72,15 @@ Free LLM show some promise but realistically, decent progress will only be made 
 
 ![backend/src/diachronic_agents/experiments/forward_albinism.py](./docs/task_forward_albino.png)
 
+
+## Clustering Experiment
+
+Labels come from Groq or Gemini, with little effort to optmize the query,  hence the oddly imprecise sense labelling from randomly-sampled members of each cluster.
+
+[Clustering params](./backend/src/mutatis_mutandis/cluster) are also a wip.
+
+![](./docs/clustering_Screenshot%202026-12-11%20110856.png)
+
 ## Licence
 
 Copyright (C) Lee Goddard 2024-26. All rights reserved.
