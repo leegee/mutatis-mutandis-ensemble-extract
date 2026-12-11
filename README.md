@@ -1,8 +1,9 @@
 # Semantic Search Across Historical Texts
 
-
 > [!NOTE]
 > [Case study write-up](./docs/case_study.md).
+
+# Synopsis
 
 From a Postgres database of document metadata and tokens extracted from TEI XML and plain text,
 uses various layers of various scales of embeddings created by Manjavacas and Fonteyn's historical BERT model
@@ -15,22 +16,30 @@ A sample dataset, and indeed Lance indexes, are available upon request.
 
 Supercedes [mutatis-mutandis-passage-search](https://github.com/leegee/mutatis-mutandis-passage-search)
 
-## Motivation
+# Motivation
 
 > We all declare for liberty but in using the same word we do not all mean the same thing
 > -- Abraham Lincoln, Address at the Sanitary Fair in Baltimore, Maryland, on April 18, 1864
 
 **How can historical references be found to the people - like yours truly - who modern clinicians refer to as "albinos," when the term was not coined until at earliest the 1650s?**
 
-## Usage Synopsis
+# History
 
-### Environment
+> [!NOTE]
+> This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract)
+> and [mutatis-mutandis](https://github.com/leegee/mutatis-mutandis)
+
+[Early versions](https://github.com/leegee/mutatis-mutandis) used FastText for economy, sampling co-occurring terms, after which MacBERTh was adopted along with FAISS for kNN. After that, Parquet/Disk ANN was passed through (buggy and unmaintained (the Rust port still [lacks Python bindings](https://github.com/microsoft/DiskANN/issues/841)) to reach the current version, in Lance. Although the index is not very good, current data loads allow brute-force scanning. Both are available via the API, in the CLI and GUI.
+
+# Use
+
+## Environment
 
 * `HF_TOKEN` - HuggingFace Token (for transfer to/from Colab)
 * `GROQ_API_KEY` - Groq API Key (for optional LLM classification of clustered results)
 * `GEMINI_API_KEY` Gemini API key (as Groq)
 
-### Ingestion
+## Ingestion
 
 To add a doc to the corpus:
 
@@ -72,8 +81,7 @@ Free LLM show some promise but realistically, decent progress will only be made 
 
 ![backend/src/diachronic_agents/experiments/forward_albinism.py](./docs/task_forward_albino.png)
 
-
-## Clustering Experiment
+# Clustering Experiment
 
 Labels come from Groq or Gemini, with little effort to optmize the query,  hence the oddly imprecise sense labelling from randomly-sampled members of each cluster.
 
@@ -81,15 +89,8 @@ Labels come from Groq or Gemini, with little effort to optmize the query,  hence
 
 ![](./docs/clustering_Screenshot%202026-12-11%20110856.png)
 
-## Licence
+# Licence
 
 Copyright (C) Lee Goddard 2024-26. All rights reserved.
 
-## History
-
-> [!NOTE]
-> This repo supersedes [mutatis-mutandis-extract](https://github.com/leegee/mutatis-mutandis-extract)
-> and [mutatis-mutandis](https://github.com/leegee/mutatis-mutandis)
-
-[Early versions](https://github.com/leegee/mutatis-mutandis) used FastText for economy, sampling co-occurring terms, after which MacBERTh was adopted along with FAISS for kNN. After that, Parquet/Disk ANN was passed through (buggy and unmaintained (the Rust port still [lacks Python bindings](https://github.com/microsoft/DiskANN/issues/841)) to reach the current version, in Lance. Although the index is not very good, current data loads allow brute-force scanning. Both are available via the API, in the CLI and GUI.
 
