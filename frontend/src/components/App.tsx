@@ -25,6 +25,7 @@ import {
 import { AppHeader } from "./AppHeader";
 
 import "../css/styles.css";
+import styles from "./App.module.css";
 
 export function App(props: { children?: JSX.Element }) {
 	const location = useLocation();
@@ -86,11 +87,9 @@ export function App(props: { children?: JSX.Element }) {
 	});
 
 	return (
-		<div class="shell">
+		<div class={styles.shell}>
 			<AppHeader />
-
 			{props.children}
-
 			<aside class={`toast${toast() ? " show" : ""}`} role="status">
 				{toast()}
 			</aside>
