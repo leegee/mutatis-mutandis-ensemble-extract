@@ -49,6 +49,13 @@ TRACKED_CHARACTERS = {
     0x0318,  # COMBINING LEFT TACK BELOW
 }
 
+CHARACTER_SUBSTITUTIONS = {
+    "U+019A": "l",
+    "U+0142": "l",
+    "U+210F": "h",
+    "U+0180": "b",
+}
+
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -159,7 +166,8 @@ def main() -> None:
     if not files:
         parser.error(f"No .txt files found in {input_dir}")
 
-    remove_set = DEFAULT_REMOVE | set(args.remove_codepoint)
+    extra_remove = set(args.remove_codepoint)
+    remove_set = DEFAULT_REMOVE | extra_remove
 
     # Check for existing outputs before starting, avoiding a partially
     # processed corpus if an overwrite would be necessary.
@@ -196,10 +204,12 @@ def main() -> None:
     corpus_before = Counter()
     corpus_after = Counter()
     total_removed = Counter()
+    total_substituted = Counter()
 
     print(f"Input:  {input_dir}")
     print(f"Output: {output_dir}")
     print(f"Documents: {len(files)}")
+    print("Character substitutions:", CHARACTER_SUBSTITUTIONS)
     print(
         "Removing:",
         ", ".join(codepoint_name(cp) for cp in sorted(remove_set)),
@@ -213,9 +223,6 @@ def main() -> None:
         original, original_bytes = read_text(source_path)
         normalised = normalise_model_text(original)
 
-        # Retain support for additional removals requested on the command line.
-        extra_remove = set(args.remove_codepoint)
-
         if extra_remove:
             normalised = remove_codepoints(normalised, extra_remove)
 
@@ -227,6 +234,11 @@ def main() -> None:
             for cp in sorted(remove_set)
         }
 
+        substituted_counts = {
+            codepoint: original.count(chr(int(codepoint[2:], 16)))
+            for codepoint in CHARACTER_SUBSTITUTIONS
+        }
+
         for cp in TRACKED_CHARACTERS:
             name = codepoint_name(cp)
             corpus_before[name] += before_counts[name]
@@ -234,6 +246,9 @@ def main() -> None:
 
         for name, count in removed_counts.items():
             total_removed[name] += count
+
+        for name, count in substituted_counts.items():
+            total_substituted[name] += count
 
         write_text(destination_path, normalised)
 
@@ -262,6 +277,7 @@ def main() -> None:
             "tracked_characters_before": before_counts,
             "tracked_characters_after": after_counts,
             "removed_characters": removed_counts,
+            "substituted_characters": substituted_counts,
         }
 
         manifest_records.append(record)
@@ -287,8 +303,9 @@ def main() -> None:
                 }
                 for cp in sorted(remove_set)
             ],
+            "character_substitutions": CHARACTER_SUBSTITUTIONS,
             "unicode_normalisation": "none",
-            "other_characters": "preserved",
+            "unlisted_characters": "preserved",
             "line_endings": "preserved",
             "original_files_modified": False,
         },
@@ -298,6 +315,7 @@ def main() -> None:
             "input_words": total_input_words,
             "output_words": total_output_words,
             "removed_characters": dict(total_removed),
+            "substituted_characters": dict(total_substituted),
         },
         "tracked_characters_before": dict(corpus_before),
         "tracked_characters_after": dict(corpus_after),
