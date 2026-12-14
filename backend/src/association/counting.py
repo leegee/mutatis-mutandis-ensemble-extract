@@ -18,8 +18,11 @@ the associates (and from the context totals).
 
 from __future__ import annotations
 
+from collections import defaultdict
+
 from association.baseline import ELIGIBLE_RE, scope_sql, stop_list
 from association.concept_sets import ConceptSet, validate_disjoint
+from association.dedupe import DedupeOptions, cluster_near_duplicates, content_tokens
 from mutatis_mutandis.lib.corpus_logging import get_logger
 
 logger = get_logger("association.counting")
@@ -52,9 +55,79 @@ def _anchor_sql(n_sets: int, w: int) -> str:
     return "\nUNION ALL\n".join(parts)
 
 
+_FETCH_SPAN_TOKENS = """
+    SELECT s.span_id, s.bin_start, s.pub_year, array_agg(lower(t.token) ORDER BY t.token_idx)
+    FROM assoc_span s
+    JOIN tokens t ON t.corpus = s.corpus AND t.doc_id = s.doc_id
+                 AND t.token_idx BETWEEN s.lo AND s.hi
+    GROUP BY s.span_id, s.bin_start, s.pub_year
+"""
+
+
+def _mark_duplicates(conn, opts: DedupeOptions) -> dict:
+    """
+    Cluster near-duplicate spans WITHIN each time bin. The earliest-dated span of a
+    cluster is the representative; the others get rep_id = representative's span_id.
+    """
+    stop = set(stop_list())
+    by_bin = defaultdict(lambda: {"ids": [], "years": [], "toks": []})
+    with conn.cursor(name="assoc_dedupe_fetch") as cur:
+        cur.itersize = 5000
+        cur.execute(_FETCH_SPAN_TOKENS)
+        for span_id, bin_start, year, toks in cur:
+            b = by_bin[bin_start]
+            b["ids"].append(span_id)
+            b["years"].append(year if year is not None else 10**9)
+            b["toks"].append(content_tokens(toks, stop))
+
+    mapping, total, clusters, dups = [], 0, 0, 0
+    for b in by_bin.values():
+        total += len(b["ids"])
+        labels = cluster_near_duplicates(
+            b["toks"], shingle=opts.shingle, min_shared=opts.min_shared,
+            min_overlap=opts.min_overlap, max_posting=opts.max_posting,
+        )
+        groups = defaultdict(list)
+        for i, lab in enumerate(labels):
+            groups[int(lab)].append(i)
+        for members in groups.values():
+            if len(members) < 2:
+                continue
+            rep = min(members, key=lambda i: (b["years"][i], b["ids"][i]))
+            clusters += 1
+            dups += len(members) - 1
+            mapping.extend((b["ids"][i], b["ids"][rep], len(members)) for i in members)
+
+    with conn.cursor() as cur:
+        if mapping:
+            cur.execute("CREATE TEMP TABLE assoc_dup_map (span_id bigint, rep_id bigint, dup_n int)")
+            with cur.copy("COPY assoc_dup_map (span_id, rep_id, dup_n) FROM STDIN") as cp:
+                for row in mapping:
+                    cp.write_row(row)
+            cur.execute(
+                "UPDATE assoc_span s SET rep_id = m.rep_id, dup_n = m.dup_n "
+                "FROM assoc_dup_map m WHERE s.span_id = m.span_id"
+            )
+            cur.execute("DROP TABLE assoc_dup_map")
+    logger.info("dedupe: %d spans, %d duplicate clusters, %d spans folded into a representative",
+                total, clusters, dups)
+    return {"spans": total, "clusters": clusters, "duplicate_spans": dups}
+
+
 def build_contexts(conn, sets: list[ConceptSet], window: int | str,
-                   bin_years: int | None, scope: dict) -> dict:
-    """Populate assoc_span / assoc_ctx. Returns {'members', 'anchors', 'spans'}."""
+                   bin_years: int | None, scope: dict,
+                   dedupe: DedupeOptions | None = None) -> dict:
+    """
+    Populate assoc_span / assoc_ctx. Returns {'members', 'anchors', 'spans', 'dedupe'}.
+
+    assoc_span carries span_id, and rep_id = the representative span (itself unless
+    dedupe folded it into an earlier near-duplicate). assoc_ctx counts:
+      n       tokens in representative spans only   (used for the statistics)
+      n_raw   tokens in all spans                   (kept for comparison)
+    Without dedupe every span is its own representative, so n = n_raw.
+    """
+    if dedupe is not None and window == "doc":
+        raise ValueError("dedupe is not supported with whole-document windows")
     validate_disjoint(sets)
     if window != "doc":
         window = int(window)
@@ -99,7 +172,8 @@ def build_contexts(conn, sets: list[ConceptSet], window: int | str,
             cur.execute(
                 f"""
                 CREATE TEMP TABLE assoc_span AS
-                SELECT corpus, doc_id, 0 AS lo, {INT_MAX} AS hi, {bin_sql} AS bin_start
+                SELECT corpus, doc_id, 0 AS lo, {INT_MAX} AS hi,
+                       min(pub_year) AS pub_year, {bin_sql} AS bin_start
                 FROM assoc_members
                 GROUP BY corpus, doc_id
                 HAVING count(DISTINCT set_idx) = {n_sets}
@@ -127,17 +201,27 @@ def build_contexts(conn, sets: list[ConceptSet], window: int | str,
                                   OVER (PARTITION BY corpus, doc_id ORDER BY lo, hi) AS grp
                     FROM o
                 )
-                SELECT corpus, doc_id, min(lo) AS lo, max(hi) AS hi, {bin_sql} AS bin_start
+                SELECT corpus, doc_id, min(lo) AS lo, max(hi) AS hi,
+                       min(pub_year) AS pub_year, {bin_sql} AS bin_start
                 FROM g
                 GROUP BY corpus, doc_id, grp
                 """
             )
 
+        cur.execute("ALTER TABLE assoc_span ADD COLUMN span_id bigserial")
+        cur.execute("ALTER TABLE assoc_span ADD COLUMN rep_id bigint, "
+                    "ADD COLUMN dup_n int NOT NULL DEFAULT 1")
+        cur.execute("UPDATE assoc_span SET rep_id = span_id")
         cur.execute("CREATE INDEX ON assoc_span (corpus, doc_id)")
+        cur.execute("CREATE INDEX ON assoc_span (span_id)")
         cur.execute("ANALYZE assoc_span")
         cur.execute("SELECT count(*) FROM assoc_span")
         summary["spans"] = cur.fetchone()[0]
         logger.info("%d merged context spans", summary["spans"])
+
+        summary["dedupe"] = None
+        if summary["spans"] and dedupe is not None:
+            summary["dedupe"] = _mark_duplicates(conn, dedupe)
 
         if summary["spans"]:
             cur.execute(
@@ -145,9 +229,10 @@ def build_contexts(conn, sets: list[ConceptSet], window: int | str,
                 CREATE TEMP TABLE assoc_ctx AS
                 SELECT s.bin_start,
                        lower(t.token) AS tok,
-                       count(*) AS n,
-                       count(DISTINCT s.doc_id) AS n_docs,
-                       count(DISTINCT (s.doc_id, s.lo)) AS n_contexts
+                       count(*) FILTER (WHERE s.rep_id = s.span_id) AS n,
+                       count(*) AS n_raw,
+                       count(DISTINCT s.doc_id) FILTER (WHERE s.rep_id = s.span_id) AS n_docs,
+                       count(DISTINCT (s.doc_id, s.lo)) FILTER (WHERE s.rep_id = s.span_id) AS n_contexts
                 FROM assoc_span s
                 JOIN tokens t
                   ON t.corpus = s.corpus AND t.doc_id = s.doc_id

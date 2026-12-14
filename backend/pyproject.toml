@@ -41,5 +41,6 @@ packages = [
     "src/diachronic_agents",
     "src/association",
     "src/retrieval_eval",
+    "src/train_model",
 ]
 

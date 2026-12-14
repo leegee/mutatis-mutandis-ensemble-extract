@@ -13,6 +13,7 @@ from psycopg.types.json import Jsonb
 from association.baseline import load_baseline, stop_hash
 from association.concept_sets import ConceptSet, validate_disjoint
 from association.counting import bin_expr, build_contexts
+from association.dedupe import DedupeOptions
 from association.stats import (
     InconsistentCounts,
     association_stats,
@@ -25,7 +26,7 @@ logger = get_logger("association.run")
 RESULT_COLS = (
     "run_id, bin_start, word, count, n_docs, n_contexts, context_tokens, "
     "baseline_count, baseline_tokens, expected, pmi, ppmi, g2, p_value, "
-    "q_value, direction"
+    "q_value, direction, count_raw"
 )
 
 
@@ -37,7 +38,8 @@ def _by_bin(cur, sql, params=None) -> dict:
 def run_association(conn, sets: list[ConceptSet], *, window: int | str,
                     bin_years: int | None, baseline_name: str,
                     min_count: int = 5, min_docs: int = 3,
-                    keep_contexts: bool = True, label: str | None = None) -> str:
+                    keep_contexts: bool = True, label: str | None = None,
+                    dedupe: DedupeOptions | None = None) -> str:
     if any(s.version is None for s in sets):
         raise ValueError("Concept sets must be saved (versioned) before running; see save_concept_set")
     validate_disjoint(sets)
@@ -53,9 +55,14 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
         "min_count": min_count, "min_docs": min_docs, "stop_hash": stop_hash(),
         "scope": scope, "counting": "merged-span token positions; members excluded",
         "test": "G2 (1 d.o.f., two-sided) with BH-FDR per bin",
+        "dedupe": None if dedupe is None else {
+            "shingle": dedupe.shingle, "min_shared": dedupe.min_shared,
+            "min_overlap": dedupe.min_overlap, "max_posting": dedupe.max_posting,
+            "representative": "earliest pub_year within bin",
+        },
     }
 
-    summary = build_contexts(conn, sets, window, bin_years, scope)
+    summary = build_contexts(conn, sets, window, bin_years, scope, dedupe)
     if not summary["spans"]:
         conn.rollback()
         logger.warning("No contexts found; nothing written")
@@ -66,9 +73,11 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
     with conn.cursor() as cur:
         ctx_tokens = _by_bin(cur, "SELECT bin_start, sum(n) FROM assoc_ctx GROUP BY 1")
         span_stats = {}
-        cur.execute("SELECT bin_start, count(*), count(DISTINCT doc_id) FROM assoc_span GROUP BY 1")
-        for b, n_ctx, n_docs in cur.fetchall():
-            span_stats[b] = (n_ctx, n_docs)
+        cur.execute(
+            "SELECT bin_start, count(*) FILTER (WHERE rep_id = span_id), count(*), "
+            "count(DISTINCT doc_id) FILTER (WHERE rep_id = span_id) FROM assoc_span GROUP BY 1")
+        for b, n_ctx, n_raw, n_docs in cur.fetchall():
+            span_stats[b] = (n_ctx, n_raw, n_docs)
 
         base_total = _by_bin(
             cur,
@@ -83,7 +92,7 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
 
         cur.execute(
             f"""
-            SELECT c.bin_start, c.tok, c.n, c.n_docs, c.n_contexts, COALESCE(b.k, 0)
+            SELECT c.bin_start, c.tok, c.n, c.n_raw, c.n_docs, c.n_contexts, COALESCE(b.k, 0)
             FROM assoc_ctx c
             LEFT JOIN (
                 SELECT {agg('v.bin_start')} AS bin_start, v.tok, sum(v.n) AS k
@@ -112,7 +121,7 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
             continue
 
         tested, n_untestable, n_incons = [], 0, 0
-        for _, tok, a, n_docs, n_ctx, K in rows_by_bin[b]:
+        for _, tok, a, a_raw, n_docs, n_ctx, K in rows_by_bin[b]:
             try:
                 res = association_stats(int(a), n1, int(K), N)
             except InconsistentCounts:
@@ -121,7 +130,7 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
             if res is None:
                 n_untestable += 1
                 continue
-            tested.append((tok, int(a), n_docs, n_ctx, int(K), res))
+            tested.append((tok, int(a), int(a_raw), n_docs, n_ctx, int(K), res))
 
         if n_incons:
             logger.warning("bin %s: %d words inconsistent with the baseline "
@@ -130,14 +139,14 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
             continue
 
         q = benjamini_hochberg(np.array([t[5]["p_value"] for t in tested]))
-        for (tok, a, n_docs, n_ctx, K, res), qv in zip(tested, q):
+        for (tok, a, a_raw, n_docs, n_ctx, K, res), qv in zip(tested, q):
             out_rows.append((
                 run_id, b, tok, a, n_docs, n_ctx, n1, K, N,
                 res["expected"], res["pmi"], res["ppmi"], res["g2"],
-                res["p_value"], float(qv), res["direction"],
+                res["p_value"], float(qv), res["direction"], a_raw,
             ))
-        n_spans, n_span_docs = span_stats.get(b, (None, None))
-        bin_rows.append((run_id, b, n_spans, n_span_docs, n1, N,
+        n_spans, n_raw_spans, n_span_docs = span_stats.get(b, (None, None, None))
+        bin_rows.append((run_id, b, n_spans, n_raw_spans, n_span_docs, n1, N,
                          len(tested), n_untestable, n_incons))
 
     with conn.cursor() as cur:
@@ -148,17 +157,19 @@ def run_association(conn, sets: list[ConceptSet], *, window: int | str,
              bin_years, bid, Jsonb(params)),
         )
         cur.executemany(
-            "INSERT INTO assoc_run_bin (run_id, bin_start, n_contexts, n_docs, context_tokens, "
-            "baseline_tokens, n_tested, n_untestable, n_inconsistent) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)", bin_rows,
+            "INSERT INTO assoc_run_bin (run_id, bin_start, n_contexts, n_spans_raw, n_docs, "
+            "context_tokens, baseline_tokens, n_tested, n_untestable, n_inconsistent) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", bin_rows,
         )
         with cur.copy(f"COPY assoc_result ({RESULT_COLS}) FROM STDIN") as cp:
             for r in out_rows:
                 cp.write_row(r)
         if keep_contexts:
             cur.execute(
-                "INSERT INTO assoc_context (run_id, corpus, doc_id, lo, hi, bin_start) "
-                "SELECT %s, corpus, doc_id, lo, hi, bin_start FROM assoc_span", (run_id,),
+                "INSERT INTO assoc_context (run_id, corpus, doc_id, lo, hi, bin_start, "
+                "span_id, rep_id, dup_n) "
+                "SELECT %s, corpus, doc_id, lo, hi, bin_start, span_id, rep_id, dup_n "
+                "FROM assoc_span", (run_id,),
             )
     conn.commit()
     logger.info("Run %s: %d result rows across %d bin(s)", run_id, len(out_rows), len(bin_rows))

@@ -53,3 +53,46 @@ def test_hash_ignores_annotations():
     a = ConceptSet(name="X", members=frozenset({"a"}), annotations={"n": 1})
     b = ConceptSet(name="X", members=frozenset({"a"}), annotations={"n": 2})
     assert a.compute_hash() == b.compute_hash()
+
+
+# ---- dedupe / examples ------------------------------------------------------
+from association.dedupe import cluster_near_duplicates, content_tokens
+from association.examples import clip
+
+QUOTE = ["garment", "white", "snow", "hair", "head", "pure", "wool"]
+
+
+def test_quotation_with_different_surroundings_is_one_cluster():
+    a = QUOTE + ["throne"]
+    b = ["ancient"] + QUOTE
+    c = ["black", "hair", "maiden", "skin", "beard"]
+    labels = cluster_near_duplicates([a, b, c])
+    assert labels[0] == labels[1] != labels[2]
+
+
+def test_weak_overlap_is_not_merged():
+    a = ["white", "hair", "snow", "pure"]
+    b = ["white", "hair", "black", "skin"]          # shares one shingle only
+    labels = cluster_near_duplicates([a, b])
+    assert labels[0] != labels[1]
+
+
+def test_transitive_and_empty_inputs():
+    a = QUOTE
+    b = QUOTE[1:] + ["x1", "x2"]
+    c = ["x1", "x2"] + QUOTE[3:] + ["x3", "x4"]
+    labels = cluster_near_duplicates([a, b, c, []], min_shared=3, min_overlap=0.4)
+    assert labels[0] == labels[1]
+    assert labels[3] != labels[0]
+    assert len(cluster_near_duplicates([])) == 0
+
+
+def test_content_tokens_filters_stop_and_punctuation():
+    assert content_tokens(["the", "white", ",", "hair", "1650", "a"], {"the", "a"}) == ["white", "hair"]
+
+
+def test_clip_centres_on_highlight():
+    text = "x " * 300 + "«canst» " + "y " * 300
+    out = clip(text, 100)
+    assert "«canst»" in out and len(out) <= 102 and out.startswith("…") and out.endswith("…")
+    assert clip("short", 100) == "short"

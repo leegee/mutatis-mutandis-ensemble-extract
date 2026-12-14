@@ -6,6 +6,7 @@ from pathlib import Path
 
 from mutatis_mutandis.fast_api.service import PassageSearchService
 from mutatis_mutandis.lib.corpus_config import LANCE_INDEXES_DIR
+from mutatis_mutandis.lib.corpus_logging import get_logger
 
 from retrieval_eval import (
     BM25Index,
@@ -20,9 +21,7 @@ from retrieval_eval.adapters import BM25Retriever, MacBERThRetriever
 from retrieval_eval.lance_corpus import iter_canonical_passages
 
 
-# ---------------------------------------------------------------------
 # Configuration
-# ---------------------------------------------------------------------
 
 START_YEAR = 1200
 END_YEAR = 1500
@@ -40,13 +39,12 @@ CUTOFFS = (5, 10, 20)
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 EVALUATION_DIR = BACKEND_DIR / "evaluation" / "visible_difference"
 
-QUERIES_PATH = EVALUATION_DIR / "queries.tsv"
+# QUERIES_PATH = EVALUATION_DIR / "queries.tsv"
 QRELS_PATH = EVALUATION_DIR / "qrels.tsv"
+QUERIES_PATH = EVALUATION_DIR / "queries_modern.tsv"
 
+logger = get_logger(__name__)
 
-# ---------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------
 
 def make_output_dir() -> Path:
     """Create a unique output directory for this execution."""
@@ -82,7 +80,7 @@ def save_report(report: dict, output_dir: Path, run_name: str) -> None:
         run_name=run_name,
     )
 
-    print(f"  Wrote {count:,} ranked results")
+    logger.info(f"  Wrote {count:,} ranked results")
 
 
 def evaluate_one(
@@ -125,14 +123,14 @@ def evaluate_one(
         },
     )
 
-    print(f"\n{run_name}")
-    print("-" * len(run_name))
+    logger.info(f"\n{run_name}")
+    logger.info("-" * len(run_name))
 
     for metric, value in report["mean"].items():
-        print(f"  {metric:16s} {value:.4f}")
+        logger.info(f"  {metric:16s} {value:.4f}")
 
     if report["queries_without_relevant_qrels"]:
-        print(
+        logger.info(
             "  WARNING: queries without positive judgements:",
             report["queries_without_relevant_qrels"],
         )
@@ -140,10 +138,6 @@ def evaluate_one(
     save_report(report, output_dir, run_name)
     return report
 
-
-# ---------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------
 
 def main():
     if not QUERIES_PATH.exists():
@@ -164,8 +158,8 @@ def main():
             "before calculating retrieval metrics."
         )
 
-    print(f"Queries: {len(queries)}")
-    print(f"Judged query-passage pairs: "
+    logger.info(f"Queries: {len(queries)}")
+    logger.info(f"Judged query-passage pairs: "
           f"{sum(len(rows) for rows in qrels.values())}")
 
     service = PassageSearchService(
@@ -179,13 +173,13 @@ def main():
     )
 
     output_dir = make_output_dir()
-    print(f"\nOutput directory: {output_dir}")
+    logger.info(f"\nOutput directory: {output_dir}")
 
     indexes = {}
 
     # Build one BM25 index per passage scale.
     for scale in SCALES:
-        print(f"\nBuilding BM25 index: {scale}")
+        logger.info(f"\nBuilding BM25 index: {scale}")
 
         documents = list(iter_canonical_passages(
             service,
@@ -204,13 +198,22 @@ def main():
         )
 
         indexes[scale] = index
-
         description = index.describe()
 
-        print(f"  Documents: {index.n:,}")
-        print(f"  Average length: {index.avgdl:.2f}")
-        print(f"  Vocabulary: {len(index.doc_freqs):,}")
-        print(f"  Corpus fingerprint: {index.corpus_fingerprint}")
+        logger.info(f"  Documents: {index.n:,}")
+        logger.info(f"  Average length: {index.avgdl:.2f}")
+        logger.info(f"  Vocabulary: {len(index.doc_freqs):,}")
+        logger.info(f"  Corpus fingerprint: {index.corpus_fingerprint}")
+
+        for query in [
+            "white hair",
+            "white head",
+            "white hair sacred",
+            "white as snow",
+            "white as wool",
+            "pale skin",
+        ]:
+            logger.info(index.inspect_query(query))
 
         write_json(
             output_dir / f"bm25_{scale}_index.json",
@@ -221,9 +224,9 @@ def main():
     reports = {}
 
     for scale in SCALES:
-        print(f"\n{'=' * 72}")
-        print(f"EVALUATING SCALE: {scale.upper()}")
-        print("=" * 72)
+        logger.info(f"\n{'=' * 72}")
+        logger.info(f"EVALUATING SCALE: {scale.upper()}")
+        logger.info("=" * 72)
 
         bm25 = BM25Retriever(indexes[scale])
 
@@ -249,9 +252,9 @@ def main():
         )
 
     # Aggregate comparison table.
-    print(f"\n{'=' * 72}")
-    print("MEAN METRICS")
-    print("=" * 72)
+    logger.info(f"\n{'=' * 72}")
+    logger.info("MEAN METRICS")
+    logger.info("=" * 72)
 
     metric_names = (
         "mrr",
@@ -264,11 +267,11 @@ def main():
         "ndcg@20",
     )
 
-    print(f"{'Run':20s}" + "".join(f"{m:>14s}" for m in metric_names))
+    logger.info(f"{'Run':20s}" + "".join(f"{m:>14s}" for m in metric_names))
 
     for name, report in reports.items():
         values = report["mean"]
-        print(
+        logger.info(
             f"{name:20s}"
             + "".join(
                 f"{values.get(metric, 0.0):14.4f}"
@@ -276,7 +279,7 @@ def main():
             )
         )
 
-    print(f"\nResults saved in: {output_dir}")
+    logger.info(f"\nResults saved in: {output_dir}")
 
 
 if __name__ == "__main__":

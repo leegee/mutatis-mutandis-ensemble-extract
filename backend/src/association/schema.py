@@ -103,6 +103,12 @@ DDL_STATEMENTS = [
     )
     """,
     "CREATE INDEX IF NOT EXISTS idx_assoc_context_run ON assoc_context (run_id, corpus, doc_id)",
+    # migrations for tables created by the first version
+    "ALTER TABLE assoc_result ADD COLUMN IF NOT EXISTS count_raw bigint",
+    "ALTER TABLE assoc_run_bin ADD COLUMN IF NOT EXISTS n_spans_raw bigint",
+    "ALTER TABLE assoc_context ADD COLUMN IF NOT EXISTS span_id bigint",
+    "ALTER TABLE assoc_context ADD COLUMN IF NOT EXISTS rep_id bigint",
+    "ALTER TABLE assoc_context ADD COLUMN IF NOT EXISTS dup_n int",
 ]
 
 

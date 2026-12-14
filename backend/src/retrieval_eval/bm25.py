@@ -83,6 +83,23 @@ class BM25Index:
             "k1": self.k1, "b": self.b, "tokenizer": self.tokenizer_id,
         })
 
+
+    def inspect_query(self, query: str) -> dict:
+        terms = self.tokenizer(query)
+        return {
+            "query": query,
+            "tokens": terms,
+            "terms": [
+                {
+                    "term": term,
+                    "document_frequency": self.doc_freqs.get(term, 0),
+                    "in_vocabulary": term in self.doc_freqs,
+                }
+                for term in dict.fromkeys(terms)
+            ],
+        }
+
+
     def describe(self) -> dict:
         """Return reproducibility metadata for reports and experiment logs."""
         return {
