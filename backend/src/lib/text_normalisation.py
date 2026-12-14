@@ -6,3 +6,8 @@ CHARACTER_TRANSLATION = str.maketrans({
     "\u210F": "h",  # ℏ -> h
     "\u0180": "b",  # ƀ -> b
 })
+
+
+def normalise_model_text(text: str) -> str:
+    """Normalise selected historical transcription characters for model input."""
+    return text.translate(CHARACTER_TRANSLATION)
