@@ -4,15 +4,12 @@ import unicodedata
 
 from transformers import AutoTokenizer
 
+from mutatis_mutandis.lib.macberth import MACBERTH_MODEL_PATH
+
 # Keep this identical to the model path used in lib/macberth.py.
-MODEL_DIR = (
-    Path(__file__).resolve().parents[1]
-    / "lib"
-    / "macberth-huggingface"
-)
 
 tokenizer = AutoTokenizer.from_pretrained(
-    MODEL_DIR,
+    MACBERTH_MODEL_PATH,
     local_files_only=True,
 )
 
@@ -107,7 +104,7 @@ def inspect(text):
 
 print(f"Tokenizer class: {type(tokenizer).__name__}")
 print(f"Fast tokenizer: {tokenizer.is_fast}")
-print(f"Model directory: {MODEL_DIR}")
+print(f"Model directory: {MACBERTH_MODEL_PATH}")
 print(f"Vocabulary size: {tokenizer.vocab_size}")
 
 print("\nTokenizer configuration:")

@@ -20,13 +20,8 @@ from pathlib import Path
 from transformers import AutoTokenizer
 
 from mutatis_mutandis.lib.corpus_config import CME_PROCESSED_DIR, OUT_DIR
+from mutatis_mutandis.lib.macberth import MACBERTH_MODEL_PATH
 
-
-MODEL_DIR = (
-    Path(__file__).resolve().parents[1]
-    / "lib"
-    / "macberth-huggingface"
-)
 
 TEXT_PATTERN = "*.txt"
 
@@ -196,10 +191,10 @@ def main():
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Loading tokenizer: {args.model_dir}")
+    print(f"Loading tokenizer: {args.MACBERTH_MODEL_PATH}")
 
     tokenizer = AutoTokenizer.from_pretrained(
-        args.model_dir,
+        args.MACBERTH_MODEL_PATH,
         local_files_only=True,
     )
 

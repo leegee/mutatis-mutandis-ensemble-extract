@@ -24,6 +24,7 @@ from pathlib import Path
 from transformers import AutoTokenizer
 
 from mutatis_mutandis.lib.corpus_config import CME_PROCESSED_DIR, OUT_DIR
+from mutatis_mutandis.lib.macberth import MACBERTH_MODEL_PATH
 
 
 WORD_RE = re.compile(r"\S+")
@@ -34,7 +35,7 @@ def parse_args():
 
     parser.add_argument("--input-dir", type=Path, default=CME_PROCESSED_DIR / "texts")
     parser.add_argument("--output-dir", type=Path, default=OUT_DIR / "macberth_diagnostics")
-    parser.add_argument("--model-dir", type=Path, default="src/lib/macberth-huggingface")
+    parser.add_argument("--model-dir", type=Path, default=MACBERTH_MODEL_PATH)
 
     parser.add_argument(
         "--max-words",
