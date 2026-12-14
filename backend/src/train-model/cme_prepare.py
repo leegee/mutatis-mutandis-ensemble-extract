@@ -41,13 +41,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
-from mutatis_mutandis.corpus_logging import logger
+from mutatis_mutandis.lib.corpus_logging import logger
 from mutatis_mutandis.lib.corpus_config import (
     CORPUS_INPUT_DIRS,
     CME_PROCESSED_DIR as DEFAULT_OUTPUT_DIR,
 )
 
-DEFAULT_INPUT_DIR = CORPUS_INPUT_DIRS.get('cme');
+DEFAULT_INPUT_DIR = CORPUS_INPUT_DIRS.get('cme')
 
 
 # ---------------------------------------------------------------------------
@@ -156,10 +156,26 @@ def iter_text_blocks(body: ET.Element) -> Iterator[TextBlock]:
 
 
 def extract_body(root: ET.Element) -> ET.Element | None:
-    for element in root.iter():
-        if local_name(element.tag) == "BODY":
-            return element
-    return None
+    """Select the BODY containing the greatest amount of extractable text.
+
+    Some CME files contain small nested BODY elements inside quoted material
+    in the front matter (for example, a Latin printing licence). Taking the
+    first BODY in document order can therefore select that fragment instead
+    of the actual main text. Score every BODY using the same block extractor
+    used for preparation and choose the richest candidate.
+    """
+    candidates = [
+        element for element in root.iter()
+        if local_name(element.tag) == "BODY"
+    ]
+    if not candidates:
+        return None
+
+    def score(body: ET.Element) -> tuple[int, int]:
+        blocks = list(iter_text_blocks(body))
+        return (len(blocks), sum(len(block.text) for block in blocks))
+
+    return max(candidates, key=score)
 
 
 def blocks_to_text(blocks: list[TextBlock]) -> str:
@@ -347,7 +363,7 @@ def prepare_corpus(
                 manifest.flush()
                 successes += 1
                 total_words += record["word_count"]
-                logger.info(
+                print(
                     f"[{index}/{len(xml_files)}] {record['doc_id']}: "
                     f"{record['word_count']:,} words, "
                     f"{record['block_count']:,} blocks"
@@ -363,21 +379,21 @@ def prepare_corpus(
                 }
                 errors.write(json.dumps(error_record, ensure_ascii=False) + "\n")
                 errors.flush()
-                logger.info(
+                print(
                     f"[{index}/{len(xml_files)}] ERROR {xml_path.name}: {exc}",
                     file=sys.stderr,
                 )
                 if strict:
                     raise
 
-    logger.info("\nCME preparation complete")
-    logger.info(f"  XML files:   {len(xml_files):,}")
-    logger.info(f"  Processed:   {successes:,}")
-    logger.info(f"  Failed:      {failures:,}")
-    logger.info(f"  Word total:  {total_words:,}")
-    logger.info(f"  Texts:       {output_dir / 'texts'}")
-    logger.info(f"  Manifest:    {manifest_path}")
-    logger.info(f"  Errors:      {errors_path}")
+    print("\nCME preparation complete")
+    print(f"  XML files:   {len(xml_files):,}")
+    print(f"  Processed:   {successes:,}")
+    print(f"  Failed:      {failures:,}")
+    print(f"  Word total:  {total_words:,}")
+    print(f"  Texts:       {output_dir / 'texts'}")
+    print(f"  Manifest:    {manifest_path}")
+    print(f"  Errors:      {errors_path}")
     return successes, failures
 
 
