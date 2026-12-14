@@ -55,6 +55,8 @@ COLAB_MODE = (
 OUT_DIR = Path("/content/drive/MyDrive/macberth_output") if COLAB_MODE else PROJECT_ROOT / "out"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+CME_PROCESSED_DIR = OUT_DIR / "cme_processed"
+
 MAPPED_GOOGLE_DRIVE = None # Path("E:/") / "My Drive" / "passage-pipeline"
 # MAPPED_GOOGLE_DRIVE.mkdir(parents=True, exist_ok=True)
 
