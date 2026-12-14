@@ -31,7 +31,9 @@ from collections import Counter
 from pathlib import Path
 
 from mutatis_mutandis.lib.corpus_config import CME_PROCESSED_DIR, OUT_DIR
-
+from mutatis_mutandis.lib.text_normalisation import (
+    normalise_model_text,
+)
 
 DEFAULT_REMOVE = {
     0x031B,  # COMBINING HORN
@@ -39,6 +41,7 @@ DEFAULT_REMOVE = {
 
 TRACKED_CHARACTERS = {
     0x019A,  # ƚ
+    0x0142,  # ł
     0x210F,  # ℏ
     0x0180,  # ƀ
     0x031B,  # COMBINING HORN
@@ -208,7 +211,13 @@ def main() -> None:
         destination_path = output_dir / "texts" / relative_path
 
         original, original_bytes = read_text(source_path)
-        normalised = remove_codepoints(original, remove_set)
+        normalised = normalise_model_text(original)
+
+        # Retain support for additional removals requested on the command line.
+        extra_remove = set(args.remove_codepoint)
+
+        if extra_remove:
+            normalised = remove_codepoints(normalised, extra_remove)
 
         before_counts = count_characters(original, TRACKED_CHARACTERS)
         after_counts = count_characters(normalised, TRACKED_CHARACTERS)
