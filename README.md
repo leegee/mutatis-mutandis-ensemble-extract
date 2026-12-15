@@ -74,13 +74,29 @@ Free LLM show some promise but realistically, decent progress will only be made 
 
 ![backend/src/diachronic_agents/experiments/forward_albinism.py](./docs/task_forward_albino.png)
 
-## Clustering Experiment
+## Other content in this repo
+
+### Clustering Experiment
 
 Labels come from Groq or Gemini, with little effort to optmize the query,  hence the oddly imprecise sense labelling from randomly-sampled members of each cluster.
 
 [Clustering params](./backend/src/mutatis_mutandis/cluster) are also a wip.
 
-![](./docs/clustering_Screenshot%202026-12-11%20110856.png)
+![Screenshot of LLM-labelled clusters](./docs/clustering_Screenshot%202026-12-11%20110856.png)
+
+### Extending MacBERTh for Middle English
+
+A work in progress, see [here](./backend/src/train-model/README.md).
+
+### Retreival Evaulation
+
+A work in progress, see [here](./backend/src/retrieval_eval/). Only really useful against the fully embedded corpus, rather than the test embeddings selected by lexical search.
+
+### Linguistic DNA
+
+A work in progress [here](./backend/src/association/) to roughly combine my earlier experiments with locating and tracing *symmetrische Gegenbegriffe* using dynamic embeddings[^1] with the methodology of [Linguistic DNA](https://www.linguisticdna.org/).
+
+[^1]: ("The Historical-Political Semantics of Asymmetric Counterconcepts" in *Futures Past: On the Semantics of Historical Time.* MIT Press, 1988, pp. ⁠ 159–197)
 
 ## History
 
