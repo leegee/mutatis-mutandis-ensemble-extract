@@ -63,7 +63,11 @@ def load_source_manifest(path: Path) -> dict[str, dict[str, Any]]:
 
 def load_exclusions(path: Path | None) -> set[str]:
     """Read one document ID per line; ignore blank lines and comments."""
-    excluded = {"CME00034"}
+    excluded = {
+        "CME00034",
+        "aca1723",  # Mixed ME, modern English, French, Latin and German.
+        "CME00046",  # Unmarked modern English and Latin.
+    }
 
     if path is None:
         return excluded

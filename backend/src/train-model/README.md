@@ -291,9 +291,6 @@ This documentation is intended to support a transparent account of the adaptatio
 
 **Next:**
 
-1. Regenerate `macberth_prepare_training_data.py` outputs against the latest `cme_processed` corpus.
-1. Inspect `document_audit.csv`, `split_summary.json`, language classifications, document and word counts, and unmatched source-manifest records.
-1. Review unannotated material for modern English and foreign editorial content; decide whether further document-level exclusions are justified.
 1. Freeze the filtered document selection and the resulting training/validation manifests.
 1. Prepare and run the three controlled continued-MLM experiments: original vocabulary, A and C.
 1. Evaluate language-modelling behaviour and semantic retrieval against the unchanged original MacBERTh baseline.
