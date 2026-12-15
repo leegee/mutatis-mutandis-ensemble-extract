@@ -39,6 +39,7 @@ from mutatis_mutandis.lib.corpus_config import (
     OUT_DIR,
 )
 
+
 DEFAULT_INPUT_DIR = CORPUS_INPUT_DIRS.get("cme")
 
 # ---------------------------------------------------------------------------
@@ -155,7 +156,7 @@ def log_unrecognised_language_annotations(
                 "doc_id=%s element=%s LANG=%r inherited=%r ancestry=%s text=%r",
                 doc_id,
                 tag,
-                raw_language,
+                own_language,
                 inherited_language,
                 " > ".join(current_ancestry),
                 excerpt,
@@ -540,7 +541,7 @@ def process_file(
             kind: sum(1 for block in blocks if block.kind == kind)
             for kind in sorted({block.kind for block in blocks})
         },
-        "extraction_policy": "corrected_reading_language_filtered_v2",
+        "extraction_policy": "corrected_reading_language_filtered_v3",
         "language_filter_policy": "inherited_lang_exclude_foreign_and_eng_retain_enm_v1",
     }
 
@@ -646,7 +647,7 @@ def prepare_corpus(
         "fully_excluded_blocks": total_full_blocks,
         "excluded_words_by_language": dict(sorted(total_excluded_words.items())),
         "unrecognised_language_codes": dict(sorted(total_unrecognised_language_codes.items())),
-        "extraction_policy": "corrected_reading_language_filtered_v2",
+        "extraction_policy": "corrected_reading_language_filtered_v3",
         "language_filter_policy": "inherited_lang_exclude_foreign_and_eng_retain_enm_v1",
     }
     summary_path = output_dir / "summary.json"
