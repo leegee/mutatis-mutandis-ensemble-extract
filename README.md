@@ -56,11 +56,16 @@ To add a doc to the corpus:
     python src/mutatis_mutandis/embed/passages_3_passages_parquet_to_lance.py
 ```
 
-### API/GUI
+#### API/GUI
 
 Both the FastAPI backend dev server and the frontend Vite dev server can be stated from the project root:
 
-    ./start-servers.sh
+
+[`./start-servers.sh`](]./start-servers.sh)
+
+#### CLI
+
+[`./backend/src/mutatis_mutandis/fast_api/cli.py`](./backend/src/mutatis_mutandis/fast_api/cli.py)
 
 ## Other content in this repo
 
