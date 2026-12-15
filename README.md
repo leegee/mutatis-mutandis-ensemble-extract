@@ -101,7 +101,7 @@ A work in progress, see [here](./backend/src/retrieval_eval/). Only really usefu
 
 A work in progress [here](./backend/src/association/) to roughly combine my earlier experiments with locating and tracing *symmetrische Gegenbegriffe* using dynamic embeddings[^1] with the methodology of [Linguistic DNA](https://www.linguisticdna.org/).
 
-[^1]: ("The Historical-Political Semantics of Asymmetric Counterconcepts" in *Futures Past: On the Semantics of Historical Time.* MIT Press, 1988, pp. ⁠ 159–197)
+[^1]: "The Historical-Political Semantics of Asymmetric Counterconcepts" in *Futures Past: On the Semantics of Historical Time.* MIT Press, 1988, pp. ⁠ 159–197
 
 ## History
 
