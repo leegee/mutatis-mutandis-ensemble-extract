@@ -6,10 +6,6 @@
 
 &mdash; Abraham Lincoln, Address at the Sanitary Fair in Baltimore, Maryland, on April 18, 1864
 
-## Motivation
-
-How can historical references be found to the people - like yours truly - who modern clinicians refer to as "albinos," when the term was not coined until at earliest the 1600s?
-
 ## Synopsis
 
 From a Postgres database of document metadata and tokens extracted from TEI XML and plain text,
@@ -23,6 +19,10 @@ A sample dataset, and indeed Lance indexes, are available upon request.
 
 > [!NOTE]
 > [Case study write-up](./docs/case_study.md).
+
+## Motivation
+
+How can historical references be found to the people - like yours truly - who modern clinicians refer to as "albinos," when the term was not coined until at earliest the 1600s?
 
 ## Use
 
@@ -62,19 +62,19 @@ Both the FastAPI backend dev server and the frontend Vite dev server can be stat
 
     ./start-servers.sh
 
+## Other content in this repo
+
 ### Experimental Agents
 
 Free LLM show some promise but realistically, decent progress will only be made with a higher token budget.
 
-#### [`src/diachronic_agents/experiments/reverse_albinism.py`](backend/src/diachronic_agents/experiments/reverse_albinism.py)
+##### [`src/diachronic_agents/experiments/reverse_albinism.py`](backend/src/diachronic_agents/experiments/reverse_albinism.py)
 
 ![backend/src/diachronic_agents/experiments/reverse_albinism.py](./docs/task_reverse_albino.png)
 
-#### [`src/diachronic_agents/experiments/forward_albinism.py`](backend/src/diachronic_agents/experiments/forward_albinism.py)
+##### [`src/diachronic_agents/experiments/forward_albinism.py`](backend/src/diachronic_agents/experiments/forward_albinism.py)
 
 ![backend/src/diachronic_agents/experiments/forward_albinism.py](./docs/task_forward_albino.png)
-
-## Other content in this repo
 
 ### Clustering Experiment
 
