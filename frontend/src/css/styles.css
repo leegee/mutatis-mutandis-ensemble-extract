@@ -392,89 +392,7 @@ ol.hits.dim {
 	opacity: 0.45;
 	transition: opacity 0.15s;
 }
-.hit {
-	border-top: 1pt solid var(--line);
-	padding: 12pt 2pt;
-}
-.hit.is-neg {
-	display: none;
-	background: var(--neg-soft);
-	border-radius: 6pt;
-	padding-left: 8pt;
-	padding-right: 8pt;
-}
-.hit.is-src {
-	background: var(--accent-soft);
-	border-radius: 6pt;
-	padding-left: 8pt;
-	padding-right: 8pt;
-}
-.hit-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8pt;
-	font-size: 12pt;
-	color: var(--muted);
-}
-.hit-head .rank {
-	font-weight: 700;
-	color: var(--ink);
-	min-width: 1.6em;
-}
-.hit-head .year {
-	font-weight: 600;
-	color: var(--ink);
-}
-.tag {
-	font-size: 11pt;
-	padding: 0 7pt;
-	border-radius: 999pt;
-	background: var(--accent-soft);
-	color: var(--accent);
-}
-.tag.neg {
-	background: var(--neg-soft);
-	color: var(--neg);
-}
-.tag.also {
-	background: var(--warn-soft);
-	color: var(--ink);
-}
-.hit .text {
-	margin: 6pt 0;
-	font-size: 15pt;
-	line-height: 1.55;
-	overflow-wrap: anywhere;
-}
-.hit mark {
-	background: var(--mark);
-	color: inherit;
-	border-radius: 2pt;
-	padding: 0 1pt;
-}
-.hit .src {
-	font-size: 12pt;
-	color: var(--muted);
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4pt 12pt;
-}
-.hit .src .title {
-	color: var(--ink);
-	font-style: italic;
-	display: -webkit-box;
-	line-clamp: 2;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-}
-.hit .actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6pt;
-	margin-top: 8pt;
-}
+
 .filterbar {
 	display: flex;
 	align-items: center;
@@ -498,10 +416,6 @@ ol.hits.dim {
 	outline-offset: -1pt;
 }
 
-.hit mark.filter {
-	background: var(--mark-filter);
-	outline: 1pt solid var(--accent);
-}
 .empty {
 	color: var(--muted);
 	text-align: center;
