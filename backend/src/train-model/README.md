@@ -626,11 +626,9 @@ WordPieces	| 24,820,549	| 3,255,492
     Epoch 4/10: train loss=1.979088; validation loss=1.980673; masked train/validation=3,725,494/489,914; elapsed=2847.7s
     Epoch 5/10: train loss=1.913920; validation loss=1.926654; masked train/validation=3,725,103/489,914; elapsed=2668.3s
 
-Current checkpoint: step-000031000
+Current checkpoint at 2026-12-15: step-000031000
 
     python macberth_mlm_colab.py --conditions control --resume --epochs 10
-    python macberth_mlm_train.py --resume-from step-000031000
-
 
 ### Next steps
 
