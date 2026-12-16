@@ -5,13 +5,16 @@ import { CONFIG } from "../config.jsx";
 import { store } from "../store";
 import { navigateMode } from "../urlState";
 
-interface AppHeaderProps {
-	mode?: "semantic" | "text" | "cluster" | undefined;
-}
-
-export function AppHeader(props: AppHeaderProps) {
+export function AppHeader() {
 	const location = useLocation();
 	const navigate = useNavigate();
+
+	const mode = () =>
+		location.pathname === "/text"
+			? "text"
+			: location.pathname === "/cluster"
+				? "cluster"
+				: "semantic";
 
 	return (
 		<header class="top">
@@ -19,21 +22,21 @@ export function AppHeader(props: AppHeaderProps) {
 			<nav class="nav">
 				<button
 					type="button"
-					class={`btn small ${!props.mode || props.mode === "semantic" ? "on" : "ghost"}`}
+					class={`btn small ${mode() === "semantic" ? "on" : "ghost"}`}
 					onClick={() => navigateMode("semantic", location.pathname, navigate)}
 				>
 					Semantic
 				</button>
 				<button
 					type="button"
-					class={`btn small ${props.mode === "text" ? "on" : "ghost"}`}
+					class={`btn small ${mode() === "text" ? "on" : "ghost"}`}
 					onClick={() => navigateMode("text", location.pathname, navigate)}
 				>
 					Text
 				</button>
 				<button
 					type="button"
-					class={`btn small ${props.mode === "cluster" ? "on" : "ghost"}`}
+					class={`btn small ${mode() === "cluster" ? "on" : "ghost"}`}
 					onClick={() => navigateMode("cluster", location.pathname, navigate)}
 				>
 					Cluster
