@@ -1,4 +1,4 @@
-import { SearchHit } from "./store";
+import type { SearchHit } from "./store";
 
 export const shortId = (id: string | Array<string>) =>
 	id ? id.slice(0, 8) : "";
@@ -51,7 +51,7 @@ const STOP = new Set(
 
 export const queryTerms = (q: string) => [
 	...new Set(
-		(q.toLowerCase().match(/[a-z\u00c0-\u024f']+/g) ?? []).filter(
+		(q.toLowerCase().match(/[\p{Script=Latin}']+/gu) ?? []).filter(
 			(w) => w.length >= 3 && !STOP.has(w),
 		),
 	),
