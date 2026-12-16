@@ -41,6 +41,9 @@
     "linter": {
         "enabled": true,
         "rules": {
+            "suspicious": {
+                "noAssignInExpressions": "off"
+            },
             "a11y": {
                 "noLabelWithoutControl": "off",
                 "noStaticElementInteractions": "off",

@@ -65,7 +65,7 @@ export function splitHighlight(text: string, terms: string[]) {
 	const out = [];
 	let last = 0;
 	let m: RegExpExecArray | null;
-	// biome-ignore lint/suspicious/noAssignInExpressions: <let's disable this rule globally!>
+
 	while ((m = re.exec(text))) {
 		if (m.index > last) out.push({ t: text.slice(last, m.index), m: false });
 		out.push({ t: m[0], m: true });
