@@ -26,6 +26,14 @@ interface PlotCanvasProps {
 }
 
 function toPlotlyTrace(t: ClusterTrace, name?: string): Data {
+	const n = t.x.length;
+
+	// Larger markers for smaller clusters, within limits
+	const markerSize = Math.max(
+		3,
+		Math.min(12, 12 / Math.sqrt(Math.max(1, n / 10))),
+	);
+
 	return {
 		x: t.x,
 		y: t.y,
@@ -46,7 +54,7 @@ function toPlotlyTrace(t: ClusterTrace, name?: string): Data {
 		name: name ?? `${t.meta.label} (n=${t.x.length.toLocaleString()})`,
 		meta: t.meta,
 		marker: {
-			size: t.isNoise ? 3 : 5,
+			size: t.isNoise ? 3 : markerSize,
 			color: t.color,
 			opacity: t.isNoise ? 0.25 : 0.78,
 		},
