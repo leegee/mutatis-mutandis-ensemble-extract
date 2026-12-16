@@ -1,12 +1,14 @@
 export type Hit = {
+	author: string;
 	corpus: string;
 	doc_id: string;
-	token_start: number;
-	token_end: number;
+	filepath: string;
 	passage_id: string;
 	pub_year: number;
 	rank: number;
 	scale: string;
-	filepath: string;
-	author: string;
+	text: string;
+	title: string;
+	token_end: number;
+	token_start: number;
 };

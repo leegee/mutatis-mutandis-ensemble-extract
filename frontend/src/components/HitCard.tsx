@@ -6,7 +6,7 @@ import { pane } from "../store";
 import { copyText } from "../toast";
 import type { Hit } from "../types/Hit.js";
 import { FilterMark } from "./FilterMark";
-import { Highlight } from "./Highlight.jsx";
+import { Highlight } from "./Highlight";
 
 interface HitCarProps {
 	paneId: string;

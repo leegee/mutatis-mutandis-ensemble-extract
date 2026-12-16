@@ -39,8 +39,11 @@ export type SearchHit = {
 	[key: string]: unknown;
 };
 
-// Placeholder: refine against the actual API request schema.
-export type LastRequest = unknown;
+// TODO: refine against the actual API request schema.
+export type LastRequest = {
+	vector_id: string;
+	query: string;
+};
 
 export type Pane = {
 	id: string;
@@ -168,6 +171,7 @@ export function update(
 		setStore("panes", (p) => p.id === id, args[0]);
 	} else {
 		const [key, value] = args;
-		setStore("panes", (p) => p.id === id, key, value);
+		// biome-ignore lint/suspicious/noExplicitAny: <Whyever not>
+		setStore("panes", (p) => p.id === id, key, value as unknown as any);
 	}
 }
