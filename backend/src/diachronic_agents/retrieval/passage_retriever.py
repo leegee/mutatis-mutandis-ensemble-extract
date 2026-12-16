@@ -11,7 +11,7 @@ from mutatis_mutandis.service import (
 )
 
 
-def _serialise_hit(hit: dict[str, Any]) -> dict[str, Any]:
+def _serialise_hit(hit: CorpusRecord) -> dict[str, Any]:
     """
     Return the fields needed by the workflow.
 

@@ -1,16 +1,15 @@
 import { Show } from "solid-js";
 import { findSimilar, toggleNegative } from "../actions.js";
-import { scoreLabel, scoreTitle, shortId } from "../helpers.js";
+import { scoreLabel, scoreTitle, shortId } from "../helpers";
 import { overlaps } from "../overlaps";
-import { pane } from "../store";
+import { pane, type SearchHit } from "../store";
 import { copyText } from "../toast";
-import type { Hit } from "../types/Hit.js";
 import { FilterMark } from "./FilterMark";
 import { Highlight } from "./Highlight";
 
 interface HitCarProps {
 	paneId: string;
-	hit: Hit;
+	hit: SearchHit;
 }
 
 export function HitCard(props: HitCarProps) {

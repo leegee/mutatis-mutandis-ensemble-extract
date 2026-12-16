@@ -1,10 +1,14 @@
 import { createMemo, For, Show } from "solid-js";
-import { narrowYears, resetYears } from "../actions";
-import { DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "../config";
-import { computeBins } from "../helpers.js";
-import { pane } from "../store";
+import { narrowYears, resetYears } from "../actions.js";
+import { DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "../config.jsx";
+import { computeBins } from "../helpers";
+import { pane } from "../store.js";
 
-export function Histogram(props) {
+interface HistogramProps {
+	id: string;
+}
+
+export function Histogram(props: HistogramProps) {
 	const id = props.id;
 	const bins = createMemo(() => computeBins(pane(id)?.hits ?? []));
 	const maxCount = createMemo(() => Math.max(1, ...bins().map((b) => b.count)));
@@ -15,8 +19,8 @@ export function Histogram(props) {
 		const f = form();
 		return (
 			!!f &&
-			(f.startYear.trim() !== DEFAULT_START_YEAR ||
-				f.endYear.trim() !== DEFAULT_END_YEAR)
+			(String(f.startYear).trim() !== DEFAULT_START_YEAR ||
+				String(f.endYear).trim() !== DEFAULT_END_YEAR)
 		);
 	};
 	const reset = () => (

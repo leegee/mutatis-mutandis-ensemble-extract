@@ -1,10 +1,5 @@
 import { createMemo, Show } from "solid-js";
-import {
-	queryTerms,
-	shortId,
-	splitFilter,
-	splitHighlight,
-} from "../helpers.js";
+import { queryTerms, shortId, splitFilter, splitHighlight } from "../helpers";
 import { textStore } from "../textstore";
 import { copyText } from "../toast.js";
 import { FilterMark } from "./FilterMark.jsx";

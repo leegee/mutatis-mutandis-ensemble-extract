@@ -1,5 +1,5 @@
 import { createMemo } from "solid-js";
-import { queryTerms, splitFilter, splitHighlight } from "../helpers.js";
+import { queryTerms, splitFilter, splitHighlight } from "../helpers";
 import { pane } from "../store.js";
 
 interface HighlightProps {

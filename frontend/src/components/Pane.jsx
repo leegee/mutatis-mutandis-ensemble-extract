@@ -3,7 +3,7 @@ import { Show } from "solid-js";
 import { removePane } from "../actions";
 import { pane, store } from "../store";
 
-import { Histogram } from "./Histogram.jsx";
+import { Histogram } from "./Histogram";
 import { Negatives } from "./Negatives.jsx";
 import { Results } from "./Results.jsx";
 import { SearchForm } from "./SearchForm.jsx";

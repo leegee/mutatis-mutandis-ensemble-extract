@@ -1,6 +1,6 @@
 import { createEffect, createMemo, For, Show } from "solid-js";
 
-import { filterHits } from "../helpers.js";
+import { filterHits } from "../helpers";
 import { exportTextResults, runTextSearch } from "../textactions";
 import { setTextStore, textStore } from "../textstore";
 

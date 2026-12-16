@@ -1,5 +1,5 @@
 import { createMemo, For, Show } from "solid-js";
-import { filterHits } from "../helpers.js";
+import { filterHits } from "../helpers";
 import { pane, update } from "../store";
 import { FilterBar } from "./FilterBar.jsx";
 import { HitCard } from "./HitCard.jsx";

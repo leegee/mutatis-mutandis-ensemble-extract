@@ -1,5 +1,6 @@
 import { createStore } from "solid-js/store";
 import { CONFIG, DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config";
+import type { CorpusRecord } from "./helpers";
 
 export type Representation = "l8" | "mean4";
 
@@ -33,11 +34,17 @@ export type Negative = {
 
 // Placeholder: refine against the actual API response schema.
 export type SearchHit = {
+	// [key: string]: unknown;
+	distance: number;
 	id: string;
-	year: number;
+	passage_id: string;
+	rank: number;
+	score: number;
 	snippet: string;
-	[key: string]: unknown;
-};
+	year: number; // ?
+	sim_q: number;
+	sim_neg: number;
+} & CorpusRecord;
 
 // TODO: refine against the actual API request schema.
 export type LastRequest = {

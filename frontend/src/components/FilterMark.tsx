@@ -1,4 +1,4 @@
-import { splitFilter } from "../helpers.js";
+import { splitFilter } from "../helpers";
 
 interface FilterMarkProps {
 	filter: string | undefined;

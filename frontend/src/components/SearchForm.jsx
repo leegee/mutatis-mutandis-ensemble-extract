@@ -1,6 +1,6 @@
 import { createEffect, For, Show } from "solid-js";
 import { clearVectorSource, runSearch } from "../actions";
-import { shortId } from "../helpers.js";
+import { shortId } from "../helpers";
 import { pane, store, update } from "../store";
 
 export function SearchForm(props) {

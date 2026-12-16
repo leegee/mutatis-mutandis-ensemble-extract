@@ -6,7 +6,7 @@ import {
 	snippet,
 	toInt,
 	toNum,
-} from "./helpers.js";
+} from "./helpers";
 import { newPane, pane, setStore, store, update } from "./store";
 import { download } from "./toast.js";
 import {

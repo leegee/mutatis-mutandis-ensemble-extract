@@ -1,5 +1,5 @@
 import { CONFIG } from "./config.jsx";
-import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers.js";
+import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers";
 import { hrefFor, navigate, ROUTES } from "./router.js";
 import { persistTextForm, setTextStore, textStore } from "./textstore.js";
 import { download } from "./toast";
