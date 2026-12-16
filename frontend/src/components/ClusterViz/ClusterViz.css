@@ -4,6 +4,17 @@ body {
 	/* overflow: hidden; */
 }
 
+progress {
+	width: 100%;
+	max-height: 1em;
+	margin: 1em;
+}
+
+.loading {
+	width: 100%;
+	text-align: center;
+}
+
 #bar {
 	flex: 0 0 auto;
 	display: flex;

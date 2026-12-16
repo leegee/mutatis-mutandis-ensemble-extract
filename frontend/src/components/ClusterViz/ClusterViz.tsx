@@ -35,7 +35,8 @@ export const ClusterViz: Component<{ runId: string }> = (props) => {
 					when={!payload.error}
 					fallback={<div class="text-error">{payload.error.message}</div>}
 				>
-					<div class="text-muted">Loading visualisation…</div>
+					<progress />
+					<div class="loading">Loading visualisation…</div>
 				</Show>
 			}
 		>
