@@ -621,13 +621,19 @@ Documents	| 259	| 29
 Sequences	| 197,129	| 25,847
 WordPieces	| 24,820,549	| 3,255,492
 
+
+    Epoch 3/10: train loss=2.069256; validation loss=2.008400; masked train/validation=3,721,768/489,914; elapsed=2381.1s
+    Epoch 4/10: train loss=1.979088; validation loss=1.980673; masked train/validation=3,725,494/489,914; elapsed=2847.7s
+    Epoch 5/10: train loss=1.913920; validation loss=1.926654; masked train/validation=3,725,103/489,914; elapsed=2668.3s
+
+Current checkpoint: step-000031000
+
+    python macberth_mlm_colab.py --conditions control --resume --epochs 10
+    python macberth_mlm_train.py --resume-from step-000031000
+
+
 ### Next steps
 
-1. Review and settle the trainer defaults, especially batch size, gradient accumulation, learning rate, warm-up, epoch count and checkpoint interval.
-2. Arrange the local `input/` directory with the frozen corpus, manifests and Control/A/C starting checkpoints; publish it using `macberth_mlm_colab.py --upload-inputs`.
-3. Run a small real-model smoke test on Colab; verify tokenisation, finite loss, checkpoint save/reload, transfer integrity and mid-epoch resume.
-4. Run the three continued-MLM conditions on Colab, retaining resumable checkpoints, logs and validation results.
-5. Download and verify the completed run artefacts, then evaluate tokenisation, MLM behaviour and semantic retrieval against the unchanged original MacBERTh baseline.
-
-**No continued MLM training has yet been run.** The original MacBERTh model has not been modified. The A and C checkpoints are initialised vocabulary-extension checkpoints, not MLM-adapted models. The corpus selection and document-level split are frozen for the initial experiment; any changes require a new version rather than an in-place alteration of v1.
+1. Run the three continued-MLM conditions on Colab, retaining resumable checkpoints, logs and validation results.
+1. Download and verify the completed run artefacts, then evaluate tokenisation, MLM behaviour and semantic retrieval against the unchanged original MacBERTh baseline.
 
