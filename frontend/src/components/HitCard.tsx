@@ -5,7 +5,7 @@ import { overlaps } from "../overlaps";
 import { pane } from "../store";
 import { copyText } from "../toast";
 import type { Hit } from "../types/Hit.js";
-import { FilterMark } from "./FilterMark.jsx";
+import { FilterMark } from "./FilterMark";
 import { Highlight } from "./Highlight.jsx";
 
 interface HitCarProps {
