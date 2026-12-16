@@ -621,12 +621,20 @@ Documents	| 259	| 29
 Sequences	| 197,129	| 25,847
 WordPieces	| 24,820,549	| 3,255,492
 
+### Training Progress
+
+Checkpoints: https://huggingface.co/datasets/leegee23/albinism-passages/tree/main/macberth-mlm/runs/control/checkpoints
 
     Epoch 3/10: train loss=2.069256; validation loss=2.008400; masked train/validation=3,721,768/489,914; elapsed=2381.1s
     Epoch 4/10: train loss=1.979088; validation loss=1.980673; masked train/validation=3,725,494/489,914; elapsed=2847.7s
     Epoch 5/10: train loss=1.913920; validation loss=1.926654; masked train/validation=3,725,103/489,914; elapsed=2668.3s
+    Epoch 7/10: train loss=1.824064; validation loss=1.842542; masked train/validation=3,723,269/489,914; elapsed=2807.2s
 
-Current checkpoint at 2026-12-15: step-000031000
+    "checkpoint": "checkpoints/step-000046000",
+    "saved_at": "2026-12-16T12:56:57.760649+00:00",
+    "global_step": 46000,
+    "epoch_index": 7,
+    "next_batch_index": 11552
 
     python macberth_mlm_colab.py --conditions control --resume --epochs 10
 
