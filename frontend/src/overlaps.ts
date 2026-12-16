@@ -1,5 +1,6 @@
 import { createMemo, createRoot } from "solid-js";
 import { store } from "./store";
+import type { Hit } from "./types/Hit";
 
 /**
  * Cross-pane derivations: the seed of "compare n queries".
@@ -21,7 +22,7 @@ const docIndex = createRoot(() =>
 	}),
 );
 
-export function overlaps(paneId, hit) {
+export function overlaps(paneId: number | string, hit: Hit) {
 	const out = [];
 	const key = `${hit.corpus}\u0000${hit.doc_id}`;
 	for (const p of store.panes) {
@@ -29,7 +30,8 @@ export function overlaps(paneId, hit) {
 		const others = docIndex().get(p.id)?.get(key) ?? [];
 		if (
 			others.some(
-				(o) => o.token_start < hit.token_end && hit.token_start < o.token_end,
+				(o: Hit) =>
+					o.token_start < hit.token_end && hit.token_start < o.token_end,
 			)
 		) {
 			out.push(p.label);

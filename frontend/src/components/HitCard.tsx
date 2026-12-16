@@ -1,13 +1,19 @@
 import { Show } from "solid-js";
 import { findSimilar, toggleNegative } from "../actions.js";
 import { scoreLabel, scoreTitle, shortId } from "../helpers.js";
-import { overlaps } from "../overlaps.js";
+import { overlaps } from "../overlaps";
 import { pane } from "../store";
 import { copyText } from "../toast";
+import type { Hit } from "../types/Hit.js";
 import { FilterMark } from "./FilterMark.jsx";
 import { Highlight } from "./Highlight.jsx";
 
-export function HitCard(props) {
+interface HitCarProps {
+	paneId: string;
+	hit: Hit;
+}
+
+export function HitCard(props: HitCarProps) {
 	const id = props.paneId;
 	const hit = props.hit;
 	const p = () => pane(id);
