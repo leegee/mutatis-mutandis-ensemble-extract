@@ -42,3 +42,17 @@ export interface ClusterVizPayload {
 	// optional seed for the term list
 	seedTerms?: string[];
 }
+
+export interface RunSummary {
+	runId: string;
+	createdAt: string;
+	layer?: string;
+	role?: string;
+	centre?: string;
+	minClusterSize?: number;
+	selection?: string;
+	n?: number;
+	nClusters?: number;
+	noiseFraction?: number;
+	nLabelled: number;
+}
