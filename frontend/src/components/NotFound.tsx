@@ -1,6 +1,7 @@
-import { navigate } from "../router";
+import { useNavigate } from "@solidjs/router";
 
 export function NotFound() {
+	const navigate = useNavigate();
 	return (
 		<main class="panes single" style="padding-top:48px;text-align:center">
 			<p class="empty" style="font-size:16px">
