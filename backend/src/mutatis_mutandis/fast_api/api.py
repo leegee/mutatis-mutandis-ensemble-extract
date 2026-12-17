@@ -86,7 +86,7 @@ def health():
     return {"status": "ok"}
 
 
-@router.get("/target-runs")
+@app.get("/target-runs")
 def list_runs():
     sql = """
         SELECT r.run_id, r.created_at, r.params, r.metrics,
