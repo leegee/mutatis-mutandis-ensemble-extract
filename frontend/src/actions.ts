@@ -1,4 +1,6 @@
-import { CONFIG, DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config.jsx";
+import type { Navigator } from "@solidjs/router";
+
+import { CONFIG, DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config";
 import {
 	CSV_COLS,
 	csvCell,
@@ -7,15 +9,16 @@ import {
 	toInt,
 	toNum,
 } from "./helpers";
+
 import { newPane, pane, setStore, store, update } from "./store";
-import { download } from "./toast.js";
+import { download } from "./toast";
 import { canonicalParams, routeSync, semanticParamsFromPane } from "./urlState";
 
 const inflight = new Map(); // pane id -> AbortController
 
-let routerNavigate = () => {};
+let routerNavigate: Navigator = () => {};
 
-export function setRouterNavigate(fn: () => {}) {
+export function setRouterNavigate(fn: Navigator) {
 	routerNavigate = fn;
 }
 

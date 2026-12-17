@@ -7,7 +7,7 @@ import {
 } from "../helpers.js";
 import type { SearchHit } from "../store.js";
 import { textStore } from "../textStore.js";
-import { copyText } from "../toast.js";
+import { copyText } from "../toast";
 import { FilterMark } from "./FilterMark.jsx";
 
 interface HighlightSegment {

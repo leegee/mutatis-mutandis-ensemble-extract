@@ -9,7 +9,7 @@ import {
 	setRouterNavigate,
 } from "../actions";
 
-import { CONFIG } from "../config.jsx";
+import { CONFIG } from "../config";
 import { store } from "../store";
 import { runTextSearch } from "../textActions";
 import { toast } from "../toast";

@@ -1,4 +1,4 @@
-import { CONFIG } from "./config.jsx";
+import { CONFIG } from "./config";
 import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers";
 import { persistTextForm, setTextStore, textStore } from "./textStore";
 import { download } from "./toast";

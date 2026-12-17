@@ -1,6 +1,6 @@
 import type { SearchHit } from "./store";
 
-export const shortId = (id: string | Array<string>) =>
+export const shortId = (id: undefined | string | Array<string>) =>
 	id ? id.slice(0, 8) : "";
 
 export const snippet = (text: string, n = 90) => {
@@ -66,6 +66,7 @@ export function splitHighlight(text: string, terms: string[]) {
 	let last = 0;
 	let m: RegExpExecArray | null;
 
+	// biome-ignore lint/suspicious/noAssignInExpressions: <make global>
 	while ((m = re.exec(text))) {
 		if (m.index > last) out.push({ t: text.slice(last, m.index), m: false });
 		out.push({ t: m[0], m: true });

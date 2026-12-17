@@ -1,6 +1,5 @@
-
 import { Show } from "solid-js";
-import { findSimilar, toggleNegative } from "../actions.js";
+import { findSimilar, toggleNegative } from "../actions";
 import { scoreLabel, scoreTitle, shortId } from "../helpers";
 import { overlaps } from "../overlaps";
 import { pane, type SearchHit } from "../store";

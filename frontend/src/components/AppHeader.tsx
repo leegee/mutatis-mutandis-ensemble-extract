@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "@solidjs/router";
 import { Show } from "solid-js";
 import { addPane } from "../actions";
-import { CONFIG } from "../config.jsx";
+import { CONFIG } from "../config";
 import { store } from "../store";
 import { navigateMode } from "../urlState";
 

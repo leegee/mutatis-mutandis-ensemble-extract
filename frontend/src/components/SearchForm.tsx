@@ -3,31 +3,56 @@ import { clearVectorSource, runSearch } from "../actions";
 import { shortId } from "../helpers";
 import { pane, store, update } from "../store";
 
-export function SearchForm(props) {
+interface SearchFormProps {
+	id: string;
+}
+
+type PaneState = NonNullable<ReturnType<typeof pane>>;
+type PaneForm = PaneState["form"];
+type FormField = keyof PaneForm;
+
+type FormFieldEvent = {
+	currentTarget: HTMLInputElement | HTMLSelectElement;
+};
+
+export function SearchForm(props: SearchFormProps) {
 	const id = props.id;
 	const p = () => pane(id);
-	const val = (key) => p()?.form[key] ?? "";
-	const setField = (key) => (e) =>
-		update(id, "form", { [key]: e.currentTarget.value });
+
+	const val = (key: FormField): string | number => {
+		const value = p()?.form[key];
+		return typeof value === "boolean" || value == null ? "" : value;
+	};
+
+	const setField = (key: FormField) => (e: FormFieldEvent) => {
+		update(id, "form", {
+			[key]: e.currentTarget.value,
+		} as Partial<PaneForm>);
+	};
 
 	// Uncontrolled query input: the DOM owns keystrokes until submit.
 	// `committed` is the last value we know the store has; the input is only
 	// written to when the store changes to something else (URL hydrate, etc.).
-	let queryInput;
-	let committed = p()?.source.text ?? "";
+	let queryInput: HTMLInputElement | undefined;
+	let committed: string = p()?.source.text ?? "";
 
 	createEffect(() => {
 		if (p()?.source.mode === "vector") return;
+
 		const fromStore = p()?.source.text ?? "";
+
 		if (fromStore !== committed) {
 			committed = fromStore;
-			if (queryInput && queryInput.value !== fromStore)
+
+			if (queryInput && queryInput.value !== fromStore) {
 				queryInput.value = fromStore;
+			}
 		}
 	});
 
-	function onSubmit(e) {
+	function onSubmit(e: SubmitEvent): void {
 		e.preventDefault();
+
 		// In vector ("find similar") mode there is no query input on screen, and
 		// queryInput points at a detached element. Keep the vector source and
 		// just re-run with the new form values.
@@ -35,14 +60,18 @@ export function SearchForm(props) {
 			runSearch(id);
 			return;
 		}
+
 		const q = (queryInput?.value ?? "").trim();
+
 		committed = q; // set BEFORE the store write so the effect above sees no change
+
 		update(id, "source", {
 			mode: "text",
 			text: q,
 			vectorId: "",
 			vectorLabel: "",
 		});
+
 		runSearch(id);
 	}
 
@@ -77,7 +106,10 @@ export function SearchForm(props) {
 							onClick={() => {
 								clearVectorSource(id);
 								committed = pane(id)?.source.text ?? "";
-								if (queryInput) queryInput.value = committed;
+
+								if (queryInput) {
+									queryInput.value = committed;
+								}
 							}}
 						>
 							Use text query
@@ -99,6 +131,7 @@ export function SearchForm(props) {
 						</For>
 					</select>
 				</label>
+
 				<label class="field">
 					<span>Scale</span>
 					<select onChange={setField("scale")}>
@@ -114,6 +147,7 @@ export function SearchForm(props) {
 						</For>
 					</select>
 				</label>
+
 				<label class="field num">
 					<span>From year</span>
 					<input
@@ -123,6 +157,7 @@ export function SearchForm(props) {
 						onInput={setField("startYear")}
 					/>
 				</label>
+
 				<label class="field num">
 					<span>To year</span>
 					<input
@@ -132,6 +167,7 @@ export function SearchForm(props) {
 						onInput={setField("endYear")}
 					/>
 				</label>
+
 				<label class="field num">
 					<span>Limit</span>
 					<input
@@ -141,16 +177,20 @@ export function SearchForm(props) {
 						onInput={setField("limit")}
 					/>
 				</label>
+
 				<label class="field">
 					<span>Exact</span>
 					<input
 						type="checkbox"
-						checked={Boolean(val("exact"))}
+						checked={Boolean(p()?.form.exact)}
 						onChange={(e) =>
-							update(id, "form", { exact: e.currentTarget.checked })
+							update(id, "form", {
+								exact: e.currentTarget.checked,
+							})
 						}
 					/>
 				</label>
+
 				<button
 					class="btn primary"
 					type="submit"
@@ -172,6 +212,7 @@ export function SearchForm(props) {
 							onInput={setField("beta")}
 						/>
 					</label>
+
 					<label class="field num">
 						<span>Overfetch</span>
 						<input
@@ -181,6 +222,7 @@ export function SearchForm(props) {
 							onInput={setField("overfetch")}
 						/>
 					</label>
+
 					<span class="muted" style="font-size:12px;max-width:340px">
 						Beta weighs the excluded passages against the query; overfetch is
 						how many times <em>limit</em> candidates are drawn per table before
