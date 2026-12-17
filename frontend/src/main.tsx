@@ -8,6 +8,12 @@ import { NotFound } from "./components/NotFound";
 import { SearchView } from "./components/SearchView";
 import { TextSearchView } from "./components/TextSearchView";
 
+const appElement = document.getElementById("app");
+
+if (!appElement) {
+	throw new Error("Missing root element: #app");
+}
+
 render(
 	() => (
 		<HashRouter
@@ -40,5 +46,5 @@ render(
 			]}
 		/>
 	),
-	document.getElementById("app"),
+	appElement,
 );
