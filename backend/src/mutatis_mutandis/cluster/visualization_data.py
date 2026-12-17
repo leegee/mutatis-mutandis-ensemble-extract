@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import html
@@ -13,15 +12,13 @@ from mutatis_mutandis.lib.corpus_logging import logger
 def wrap_html(value: object, width: int = 60) -> str:
     """Wrap text for Plotly hover labels, escaping corpus text as HTML."""
     value = " ".join(str(value or "").split())
-    escaped = html.escape(value)
-    return "<br>".join(
-        textwrap.wrap(
-            escaped,
-            width=width,
-            break_long_words=True,
-            break_on_hyphens=False,
-        )
+    lines = textwrap.wrap(
+        value,
+        width=width,
+        break_long_words=True,
+        break_on_hyphens=False,
     )
+    return "<br>".join(html.escape(line) for line in lines)
 
 
 def fetch_cluster_interpretations(conn, run_id: str) -> dict[int, dict]:
@@ -180,19 +177,16 @@ def build_cluster_traces(
     traces: list[dict] = []
 
     # One entry per document, shared by all points.
-    docs: list[dict[str, str]] = []
+    docs: list[list[str]] = []
     doc_index: dict[tuple[str, str], int] = {}
 
     def doc_slot(m: dict) -> int:
         key = (m["corpus"], m["doc_id"])
         if key not in doc_index:
             doc_index[key] = len(docs)
-            docs.append({
-                "corpus": m["corpus"],
-                "doc_id": m["doc_id"],
-                "author": m["author"],
-                "title": m["title"],
-            })
+            # Order matters: the page JS reads d[0]=corpus, d[1]=doc_id,
+            # d[2]=author, d[3]=title.
+            docs.append([m["corpus"], m["doc_id"], m["author"], m["title"]])
         return doc_index[key]
 
     cluster_ids = sorted(c for c in set(labels.tolist()) if c >= 0)
@@ -210,36 +204,26 @@ def build_cluster_traces(
             occurrence_id = ids[i]
             m = metadata.get(occurrence_id)
             if m is None:
-                custom.append({
-                    "yearText": "?",
-                    "heading": "Unknown",
-                    "source": "No metadata",
-                    "passageHtml": "",
-                    "occurrenceId": occurrence_id,
-                    "membership": 0.0,
-                    "year": None,
-                    "docIndex": -1,
-                    "hitIdx": None,
-                })
+                custom.append([
+                    "?", "Unknown", "No metadata", "",
+                    occurrence_id, 0.0, None, -1, None,
+                ])
                 continue
 
             heading = f"{m['author']}, {m['title'][:100]}"
             passage = wrap_html(m["passage"], wrap_width)
 
-            custom.append({
-                "yearText": str(m["year"]) if m["year"] is not None else "Unknown",
-                "heading": wrap_html(heading, wrap_width),
-                "source": wrap_html(
-                    f"{m['corpus']} / {m['doc_id']}",
-                    wrap_width,
-                ),
-                "passageHtml": passage,
-                "occurrenceId": occurrence_id,
-                "membership": float(probs[i]),
-                "year": int(m["year"]) if m["year"] is not None else None,
-                "docIndex": doc_slot(m),
-                "hitIdx": int(m["hit_idx"]) if m["hit_idx"] is not None else None,
-            })
+            custom.append([
+                str(m["year"]) if m["year"] is not None else "Unknown",   # 0
+                wrap_html(heading, wrap_width),                           # 1
+                wrap_html(f"{m['corpus']} / {m['doc_id']}", wrap_width),  # 2
+                passage,                                                  # 3
+                occurrence_id,                                            # 4
+                float(probs[i]),                                          # 5
+                int(m["year"]) if m["year"] is not None else None,        # 6
+                doc_slot(m),                                              # 7
+                int(m["hit_idx"]) if m["hit_idx"] is not None else None,  # 8
+            ])
 
         is_noise = cluster == -1
         category = ""
@@ -249,7 +233,7 @@ def build_cluster_traces(
             colour = "#777777"
         else:
             interpretation = interpretations.get(cluster, {})
-            category = interpretation.get("category", "").strip()
+            category = str(interpretation.get("category") or "").strip()
             label = (
                 category
                 if category
@@ -287,4 +271,3 @@ def build_cluster_traces(
         })
 
     return traces, docs
-
