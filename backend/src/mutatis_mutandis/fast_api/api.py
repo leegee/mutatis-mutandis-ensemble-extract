@@ -86,6 +86,41 @@ def health():
     return {"status": "ok"}
 
 
+@router.get("/target-runs")
+def list_runs():
+    sql = """
+        SELECT r.run_id, r.created_at, r.params, r.metrics,
+               COALESCE(i.n_labelled, 0)
+        FROM target_projection_run r
+        LEFT JOIN (
+            SELECT run_id, count(DISTINCT cluster) AS n_labelled
+            FROM target_cluster_interpretation
+            GROUP BY run_id
+        ) i USING (run_id)
+        ORDER BY r.created_at DESC
+    """
+    def j(v): return json.loads(v) if isinstance(v, str) else (v or {})
+
+    with get_connection(application_name="api-runs") as conn, conn.cursor() as cur:
+        cur.execute(sql)
+        return [
+            {
+                "runId": run_id,
+                "createdAt": created.isoformat(),
+                "layer": j(params).get("layer"),
+                "role": j(params).get("role"),
+                "centre": j(params).get("centre"),
+                "minClusterSize": j(params).get("min_cluster_size"),
+                "selection": j(params).get("selection"),
+                "n": j(metrics).get("n"),
+                "nClusters": j(metrics).get("n_clusters"),
+                "noiseFraction": j(metrics).get("noise_fraction"),
+                "nLabelled": n_labelled,
+            }
+            for run_id, created, params, metrics, n_labelled in cur.fetchall()
+        ]
+
+
 @app.get("/representations")
 def representations():
     return {"representations": list(PASSAGE_REPRESENTATIONS)}
