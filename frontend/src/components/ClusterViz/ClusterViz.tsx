@@ -1,5 +1,6 @@
 // components/ClusterViz/ClusterViz.tsx
-import { type Component, createResource, Show } from "solid-js";
+import { type Component, createResource, type JSX, Show } from "solid-js";
+
 import { CONFIG } from "../../config";
 import type { ClusterVizPayload } from "../../types/cluster-viz";
 import { CopyBar } from "./CopyBar";
@@ -20,7 +21,10 @@ async function fetchViz(runId: string): Promise<ClusterVizPayload> {
 	return res.json();
 }
 
-export const ClusterViz: Component<{ runId: string }> = (props) => {
+export const ClusterViz: Component<{
+	runId: string;
+	runSelector?: JSX.Element;
+}> = (props) => {
 	console.log("Enter ClusterViz");
 	const [payload] = createResource(() => {
 		console.log("Resource source:", props.runId);
@@ -40,22 +44,30 @@ export const ClusterViz: Component<{ runId: string }> = (props) => {
 				</Show>
 			}
 		>
-			{(data) => <ClusterVizInner runId={props.runId} data={data()} />}
+			{(data) => (
+				<ClusterVizInner
+					runId={props.runId}
+					data={data()}
+					runSelector={props.runSelector}
+				/>
+			)}
 		</Show>
 	);
 };
 
-function ClusterVizInner(props: { runId: string; data: ClusterVizPayload }) {
+function ClusterVizInner(props: {
+	runId: string;
+	data: ClusterVizPayload;
+	runSelector?: JSX.Element;
+}) {
 	const filters = useClusterFilters(props.data);
 	const copy = useCopy(props.data, filters);
-
-	console.log(props.data);
 
 	return (
 		<div id="clusterviz-container">
 			<nav>
 				<div style="font-size: 10pt">
-					<span title="Run ID"> {props.data.runId} </span>
+					{props.runSelector ?? <span title="Run ID">{props.data.runId}</span>}
 					{/* <span>
 						{props.data.n_points.toLocaleString()} points
 						{" "}&middot;{" "}

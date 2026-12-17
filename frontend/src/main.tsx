@@ -2,6 +2,7 @@ import { HashRouter } from "@solidjs/router";
 import { render } from "solid-js/web";
 
 import { App } from "./components/App";
+import { ClusterPage } from "./components/ClusterViz/ClusterPage";
 import { ClusterViz } from "./components/ClusterViz/ClusterViz";
 import { NotFound } from "./components/NotFound";
 import { SearchView } from "./components/SearchView";
@@ -20,6 +21,12 @@ render(
 					path: "/text",
 					component: TextSearchView,
 				},
+
+				{
+					path: "/cluster/:runId?",
+					component: ClusterPage,
+				},
+
 				{
 					path: "/cluster",
 					component: () => (

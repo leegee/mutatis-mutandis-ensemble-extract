@@ -172,6 +172,11 @@ export function useClusterFilters(data: ClusterVizPayload) {
 		const counts = new Array(ts.length).fill(0);
 		const result: ClusterTrace[] = [];
 
+		console.log("[cluster filters] data:", data);
+		console.log("[cluster filters] traces:", data?.traces);
+		console.log("[cluster filters] traces type:", typeof data?.traces);
+		console.log("[cluster filters] isArray:", Array.isArray(data?.traces));
+
 		for (const trace of data.traces) {
 			const xs: number[] = [];
 			const ys: number[] = [];

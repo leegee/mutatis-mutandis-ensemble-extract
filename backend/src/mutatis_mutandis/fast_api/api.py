@@ -88,6 +88,8 @@ def health():
 
 @app.get("/target-runs")
 def list_runs():
+    from mutatis_mutandis.lib.corpus_db import get_connection
+
     sql = """
         SELECT r.run_id, r.created_at, r.params, r.metrics,
                COALESCE(i.n_labelled, 0)
