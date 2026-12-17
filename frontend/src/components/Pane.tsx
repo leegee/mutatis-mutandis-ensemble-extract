@@ -9,7 +9,11 @@ import { Results } from "./Results";
 import { SearchForm } from "./SearchForm";
 import { StatusBar } from "./StatusBar";
 
-export function Pane(props) {
+interface PaneProps {
+	id: string;
+}
+
+export function Pane(props: PaneProps) {
 	const id = props.id;
 	return (
 		<section class="pane">
