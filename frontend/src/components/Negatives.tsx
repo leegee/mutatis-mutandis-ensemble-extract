@@ -4,7 +4,11 @@ import { clearNegatives, removeNegative } from "../actions";
 import { snippet } from "../helpers";
 import { pane } from "../store";
 
-export function Negatives(props) {
+interface NegativesProps {
+	id: string;
+}
+
+export function Negatives(props: NegativesProps) {
 	const id = props.id;
 	const p = () => pane(id);
 	return (

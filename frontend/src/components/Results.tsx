@@ -18,9 +18,9 @@ export function Results(props: ResultsProps) {
 		<div>
 			<Show when={(p()?.hits.length ?? 0) > 0}>
 				<FilterBar
-					value={p()?.filter}
+					value={p()?.filter || ""}
 					shown={visible().length}
-					total={p()?.hits.length}
+					total={p()?.hits.length || 0}
 					onChange={(v: string) => update(id, "filter", v)}
 				/>
 			</Show>

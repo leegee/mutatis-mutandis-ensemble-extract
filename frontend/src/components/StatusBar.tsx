@@ -3,7 +3,11 @@ import { For, Show } from "solid-js";
 import { exportPane } from "../actions";
 import { pane } from "../store";
 
-export function StatusBar(props) {
+interface StatusBarProps {
+	id: string;
+}
+
+export function StatusBar(props: StatusBarProps) {
 	const id = props.id;
 	const p = () => pane(id);
 	return (
@@ -21,8 +25,8 @@ export function StatusBar(props) {
 			<Show when={!!p()?.lastRequest}>
 				<div class="meta">
 					<span>
-						{p().hits.length} result{p().hits.length === 1 ? "" : "s"} ·{" "}
-						{p().elapsedMs} ms
+						{p()?.hits.length} result{p()?.hits.length === 1 ? "" : "s"} ·{" "}
+						{p()?.elapsedMs} ms
 					</span>
 					<span class="spacer" />
 					<button
