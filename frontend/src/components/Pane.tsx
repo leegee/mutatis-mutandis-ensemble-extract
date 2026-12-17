@@ -1,13 +1,13 @@
 import { Show } from "solid-js";
 
-import { removePane } from "../actions";
-import { pane, store } from "../store";
+import { removePane } from "../actions.js";
+import { pane, store } from "../store.js";
 
-import { Histogram } from "./Histogram";
-import { Negatives } from "./Negatives.jsx";
-import { Results } from "./Results.jsx";
-import { SearchForm } from "./SearchForm.jsx";
-import { StatusBar } from "./StatusBar.jsx";
+import { Histogram } from "./Histogram.jsx";
+import { Negatives } from "./Negatives.tsx";
+import { Results } from "./Results";
+import { SearchForm } from "./SearchForm";
+import { StatusBar } from "./StatusBar";
 
 export function Pane(props) {
 	const id = props.id;

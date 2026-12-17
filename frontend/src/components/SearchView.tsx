@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 
-import { store } from "../store";
-import { Pane } from "./Pane.jsx";
+import { store } from "../store.js";
+import { Pane } from "./Pane";
 
 /**
  * The main multi-pane search UI. Rendered for `#/` and `#/search`.

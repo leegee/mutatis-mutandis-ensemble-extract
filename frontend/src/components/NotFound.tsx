@@ -1,4 +1,4 @@
-import { navigate } from "../router.js";
+import { navigate } from "../router";
 
 export function NotFound() {
 	return (
