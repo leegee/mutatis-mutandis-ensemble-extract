@@ -9,17 +9,13 @@ import {
 } from "./helpers";
 import { newPane, pane, setStore, store, update } from "./store";
 import { download } from "./toast.js";
-import {
-	canonicalParams,
-	routeSync,
-	semanticParamsFromPane,
-} from "./urlState.js";
+import { canonicalParams, routeSync, semanticParamsFromPane } from "./urlState";
 
 const inflight = new Map(); // pane id -> AbortController
 
 let routerNavigate = () => {};
 
-export function setRouterNavigate(fn) {
+export function setRouterNavigate(fn: () => {}) {
 	routerNavigate = fn;
 }
 

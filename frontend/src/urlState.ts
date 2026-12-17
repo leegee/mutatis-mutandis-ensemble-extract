@@ -1,41 +1,69 @@
-/**
- * Encode / decode search form state in the URL query string so the
- * browser back/forward buttons restore (and re-run) searches.
- *
- * Shared params (both modes):
- *   q, from, to, limit
- *
- * Semantic-only:
- *   vid, vl, rep, scale, beta, overfetch, neg
- *
- * Text-only:
- *   window
- *
- * Examples:
- *   #/search?q=white+hair&from=1500&to=1700&limit=30&rep=l8&beta=0.5&neg=…
- *   #/search?vid=<passage_id>&vl=…&from=1500&to=1700
- *   #/text?q=white+hair&from=1500&to=1700&limit=30&window=40
- *
- * Multi-pane: only the first pane is mirrored in the URL. Other panes stay
- * in localStorage only.
- */
-
-import { DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config.jsx";
+import { DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config";
 import { pane, store, update } from "./store";
 import { setTextStore, textStore } from "./textStore";
 
+// Derive types from the existing stores.
+type Pane = (typeof store.panes)[number];
+type PaneId = Pane["id"];
+type PaneForm = Pane["form"];
+type Negative = NonNullable<Pane["negatives"]>[number];
+type TextForm = typeof textStore.form;
+
+export type SearchMode = "text" | "semantic" | "cluster";
+type LeavingMode = SearchMode;
+
+type Navigate = (to: string) => void;
+
+interface SharedParams {
+	q?: string;
+	from?: string;
+	to?: string;
+	limit?: string;
+}
+
+interface SemanticParams extends SharedParams {
+	vid?: string;
+	vl?: string;
+	rep?: string;
+	scale?: string;
+	beta?: string;
+	overfetch?: string;
+	neg?: string[];
+}
+
+interface TextParams extends SharedParams {
+	window?: string;
+}
+
 /** When true, App should not re-apply route params (we just wrote them). */
-export const routeSync = { suppressApply: false };
+export const routeSync: { suppressApply: boolean } = {
+	suppressApply: false,
+};
 
 /** Param names used by both Semantic and Text modes. */
-export const SHARED_PARAM_KEYS = ["q", "from", "to", "limit"];
+export const SHARED_PARAM_KEYS: readonly string[] = [
+	"q",
+	"from",
+	"to",
+	"limit",
+];
 
-const DEFAULTS = {
-	from: DEFAULT_START_YEAR,
-	to: DEFAULT_END_YEAR,
+const DEFAULTS: {
+	from: string;
+	to: string;
+	limit: string;
+	rep: string;
+	scale: string;
+	exact: boolean;
+	beta: string;
+	overfetch: string;
+	window: string;
+} = {
+	from: String(DEFAULT_START_YEAR),
+	to: String(DEFAULT_END_YEAR),
 	limit: "30",
 	rep: "l8",
-	scale: "", // all scales
+	scale: "",
 	exact: true,
 	beta: "0.5",
 	overfetch: "5",
@@ -43,18 +71,25 @@ const DEFAULTS = {
 };
 
 /** Stable string form of URLSearchParams (sorted keys). */
-export function canonicalParams(sp) {
+export function canonicalParams(sp: URLSearchParams): string {
 	const keys = [...new Set([...sp.keys()])].sort();
 	const out = new URLSearchParams();
 
 	for (const k of keys) {
-		for (const v of sp.getAll(k)) out.append(k, v);
+		for (const v of sp.getAll(k)) {
+			out.append(k, v);
+		}
 	}
 
 	return out.toString();
 }
 
-function setIfNotDefault(sp, key, value, defaultValue) {
+function setIfNotDefault(
+	sp: URLSearchParams,
+	key: string,
+	value: unknown,
+	defaultValue: unknown,
+): void {
 	const v = value == null ? "" : String(value).trim();
 
 	if (!v) return;
@@ -64,7 +99,7 @@ function setIfNotDefault(sp, key, value, defaultValue) {
 }
 
 /** Copy only the shared keys from any params object. */
-export function pickSharedParams(params) {
+export function pickSharedParams(params: URLSearchParams): URLSearchParams {
 	const sp = new URLSearchParams();
 	const q = params.get("q")?.trim();
 
@@ -79,9 +114,8 @@ export function pickSharedParams(params) {
 
 /**
  * Shared fields from the mode we're leaving (so current form values win).
- * @param {"text"|"semantic"} leaving
  */
-export function sharedParamsFromStores(leaving) {
+export function sharedParamsFromStores(leaving: LeavingMode): URLSearchParams {
 	const sp = new URLSearchParams();
 	const first = store.panes[0];
 
@@ -106,8 +140,12 @@ export function sharedParamsFromStores(leaving) {
 			q = (textStore.form.query || "").trim();
 		}
 
-		from = first?.form?.startYear || textStore.form.startYear || DEFAULTS.from;
-		to = first?.form?.endYear || textStore.form.endYear || DEFAULTS.to;
+		from = String(
+			first?.form?.startYear || textStore.form.startYear || DEFAULTS.from,
+		);
+
+		to = String(first?.form?.endYear || textStore.form.endYear || DEFAULTS.to);
+
 		limit = first?.form?.limit || textStore.form.limit || DEFAULTS.limit;
 	}
 
@@ -123,15 +161,19 @@ export function sharedParamsFromStores(leaving) {
 /**
  * Switch Semantic ↔ Text while keeping shared params (q, from, to, limit).
  *
- * @param {"text"|"semantic"|"cluster"} mode
- * @param {string} currentPath Current pathname from useLocation().
- * @param {Function} navigate Router navigate function from useNavigate().
+ * @param mode Target mode.
+ * @param currentPath Current pathname from useLocation().
+ * @param navigate Router navigate function from useNavigate().
  */
-export function navigateMode(mode, currentPath, navigate) {
+export function navigateMode(
+	mode: SearchMode,
+	currentPath: string,
+	navigate: Navigate,
+): void {
 	const path =
 		mode === "text" ? "/text" : mode === "cluster" ? "/cluster" : "/search";
 
-	const leaving =
+	const leaving: LeavingMode =
 		currentPath === "/text"
 			? "text"
 			: currentPath === "/cluster"
@@ -140,8 +182,7 @@ export function navigateMode(mode, currentPath, navigate) {
 
 	const shared = sharedParamsFromStores(leaving);
 
-	// Keep the scale selection when returning to Semantic
-	// (it is not a shared param).
+	// Keep the scale selection when returning to Semantic.
 	if (mode === "semantic") {
 		const sc = store.panes[0]?.form.scale;
 		if (sc) shared.set("scale", sc);
@@ -157,8 +198,12 @@ export function navigateMode(mode, currentPath, navigate) {
 	navigate(target);
 }
 
-export function semanticParamsFromPane(p) {
+/**
+ * Build URL parameters from a semantic pane.
+ */
+export function semanticParamsFromPane(p: Pane | undefined): URLSearchParams {
 	const sp = new URLSearchParams();
+
 	if (!p) return sp;
 
 	if (p.source.mode === "vector" && p.source.vectorId) {
@@ -189,7 +234,10 @@ export function semanticParamsFromPane(p) {
 	return sp;
 }
 
-export function textParamsFromForm(form) {
+/**
+ * Build URL parameters from the text-search form.
+ */
+export function textParamsFromForm(form: TextForm): URLSearchParams {
 	const sp = new URLSearchParams();
 	const q = (form.query || "").trim();
 
@@ -203,18 +251,21 @@ export function textParamsFromForm(form) {
 	return sp;
 }
 
-export function hasSemanticQuery(params) {
+export function hasSemanticQuery(params: URLSearchParams): boolean {
 	return !!(params.get("q")?.trim() || params.get("vid")?.trim());
 }
 
-export function hasTextQuery(params) {
+export function hasTextQuery(params: URLSearchParams): boolean {
 	return !!params.get("q")?.trim();
 }
 
 /** Keep the other mode's shared form fields aligned with what we just applied. */
-function syncSharedToStores({ q, from, to, limit }, source) {
+function syncSharedToStores(
+	{ q, from, to, limit }: SharedParams,
+	source: "text" | "semantic",
+): void {
 	if (source !== "text") {
-		const patch = {};
+		const patch: Partial<TextForm> = {};
 
 		if (q !== undefined) patch.query = q;
 		if (from != null) patch.startYear = from;
@@ -234,7 +285,7 @@ function syncSharedToStores({ q, from, to, limit }, source) {
 			update(first.id, "source", { text: q });
 		}
 
-		const formPatch = {};
+		const formPatch: Partial<PaneForm> = {};
 
 		if (from != null) formPatch.startYear = from;
 		if (to != null) formPatch.endYear = to;
@@ -250,7 +301,10 @@ function syncSharedToStores({ q, from, to, limit }, source) {
  * Apply URL params to the first semantic pane.
  * Shared keys (q/from/to/limit) also update the text form.
  */
-export function applySemanticParams(params, paneId) {
+export function applySemanticParams(
+	params: URLSearchParams,
+	paneId: PaneId,
+): boolean {
 	const p = pane(paneId);
 	if (!p) return false;
 
@@ -274,26 +328,27 @@ export function applySemanticParams(params, paneId) {
 		});
 	}
 
-	const form = { ...p.form };
+	const form: PaneForm = { ...p.form };
 
-	if (params.has("rep")) form.representation = params.get("rep");
+	if (params.has("rep")) {
+		form.representation = params.get("rep")!;
+	}
 
-	// "All scales" is omitted from the URL, so absence must mean "",
-	// or history navigation could not get back to it.
+	// "All scales" is omitted from the URL, so absence means "".
 	form.scale = params.get("scale") ?? "";
 
-	if (params.has("from")) form.startYear = params.get("from");
-	if (params.has("to")) form.endYear = params.get("to");
-	if (params.has("limit")) form.limit = params.get("limit");
-	if (params.has("beta")) form.beta = params.get("beta");
-	if (params.has("overfetch")) form.overfetch = params.get("overfetch");
+	if (params.has("from")) form.startYear = params.get("from")!;
+	if (params.has("to")) form.endYear = params.get("to")!;
+	if (params.has("limit")) form.limit = params.get("limit")!;
+	if (params.has("beta")) form.beta = params.get("beta")!;
+	if (params.has("overfetch")) form.overfetch = params.get("overfetch")!;
 
 	update(paneId, "form", form);
 
 	if (params.has("neg")) {
 		const negIds = params.getAll("neg").filter(Boolean);
 
-		const negatives = negIds.map((id) => {
+		const negatives: Negative[] = negIds.map((id) => {
 			const existing = (p.negatives || []).find((n) => n.id === id);
 
 			return (
@@ -327,26 +382,26 @@ export function applySemanticParams(params, paneId) {
  * Apply URL params to the text-search form.
  * Shared keys also update the first semantic pane (years/limit; q if not vector mode).
  */
-export function applyTextParams(params) {
-	const form = {
+export function applyTextParams(params: URLSearchParams): boolean {
+	const form: TextForm = {
 		query: params.has("q")
 			? params.get("q")?.trim() || ""
 			: textStore.form.query,
 
 		startYear: params.has("from")
-			? params.get("from")
+			? params.get("from")!
 			: textStore.form.startYear || DEFAULTS.from,
 
 		endYear: params.has("to")
-			? params.get("to")
+			? params.get("to")!
 			: textStore.form.endYear || DEFAULTS.to,
 
 		limit: params.has("limit")
-			? params.get("limit")
+			? params.get("limit")!
 			: textStore.form.limit || DEFAULTS.limit,
 
 		windowTokens: params.has("window")
-			? params.get("window")
+			? params.get("window")!
 			: textStore.form.windowTokens || DEFAULTS.window,
 	};
 
@@ -362,5 +417,5 @@ export function applyTextParams(params) {
 		"text",
 	);
 
-	return !!(form.query || "").trim();
+	return !!form.query.trim();
 }

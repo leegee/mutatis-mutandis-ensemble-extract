@@ -3,8 +3,6 @@ import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers";
 import { persistTextForm, setTextStore, textStore } from "./textStore";
 import { download } from "./toast";
 
-// import { canonicalParams, routeSync, textParamsFromForm } from "./urlState.js";
-
 let inflight: typeof AbortController | null = null;
 
 function buildTextRequest() {
