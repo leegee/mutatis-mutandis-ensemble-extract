@@ -42,19 +42,29 @@ function plain(html: string) {
 
 function record(trace: ClusterTrace, i: number, docs: DocMeta[]) {
 	const cd = trace.customdata[i];
-	const d = docs[cd.docIndex] ?? {
-		corpus: "",
-		doc_id: "",
-		author: "",
-		title: "",
-	};
+	const doc = docs[cd.docIndex];
+
+	const d = doc
+		? {
+				corpus: doc[0],
+				doc_id: doc[1],
+				author: doc[2],
+				title: doc[3],
+			}
+		: {
+				corpus: "",
+				doc_id: "",
+				author: "",
+				title: "",
+			};
+
 	const p = plain(cd.passageHtml || "");
 	const a = p.indexOf("«");
 	const b = p.indexOf("»");
 	return {
 		occurrence_id: cd.occurrenceId,
-		cluster: trace.cluster,
-		category: trace.category,
+		cluster: trace.meta.cluster,
+		category: trace.meta.category,
 		year: cd.year ?? cd.yearText,
 		author: d.author,
 		title: d.title,
