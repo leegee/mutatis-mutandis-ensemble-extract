@@ -1,9 +1,9 @@
 import { CONFIG } from "./config.jsx";
 import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers";
-import { hrefFor, navigate, ROUTES } from "./router.js";
 import { persistTextForm, setTextStore, textStore } from "./textstore.js";
 import { download } from "./toast";
-import { canonicalParams, routeSync, textParamsFromForm } from "./urlState.js";
+
+// import { canonicalParams, routeSync, textParamsFromForm } from "./urlState.js";
 
 let inflight: typeof AbortController | null = null;
 
@@ -26,8 +26,9 @@ function buildTextRequest() {
 /**
  * @param {{ updateUrl?: boolean, replaceUrl?: boolean }} [opts]
  */
+
 export async function runTextSearch(opts = {}) {
-	const { updateUrl = true, replaceUrl = false } = opts;
+	const { navigate, updateUrl = true, replaceUrl = false } = opts;
 
 	let req;
 	try {
@@ -37,13 +38,12 @@ export async function runTextSearch(opts = {}) {
 		return;
 	}
 
-	if (updateUrl) {
-		const qs = canonicalParams(textParamsFromForm(textStore.form));
-		const target = hrefFor(ROUTES.text, qs);
-		if (location.hash !== `#${target}`) {
-			routeSync.suppressApply = true;
-			navigate(target, { replace: replaceUrl });
-		}
+	if (updateUrl && navigate) {
+		const params = textParamsFromForm(textStore.form);
+
+		navigate(`/text?${new URLSearchParams(params)}`, {
+			replace: replaceUrl,
+		});
 	}
 
 	inflight?.abort();
@@ -60,9 +60,11 @@ export async function runTextSearch(opts = {}) {
 			body: JSON.stringify(req),
 			signal: ctrl.signal,
 		});
+
 		const body = await res.json().catch(() => null);
 		if (!res.ok) throw new Error(formatDetail(body, res));
 		if (inflight !== ctrl) return;
+
 		setTextStore({
 			status: "ok",
 			error: "",
@@ -73,10 +75,12 @@ export async function runTextSearch(opts = {}) {
 		});
 	} catch (e) {
 		if (e.name === "AbortError" || inflight !== ctrl) return;
+
 		const msg =
 			e instanceof TypeError
 				? `Cannot reach the API at ${CONFIG.apiBase || location.origin}`
 				: e.message || String(e);
+
 		setTextStore({ status: "error", error: msg });
 	} finally {
 		if (inflight === ctrl) inflight = null;
