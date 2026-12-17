@@ -41,10 +41,9 @@ export function CopyBar(props: { copy: CopyControls }) {
 				</button>
 
 				<Show when={open()}>
-					<div
-						class="copy-options"
-						onClick={(e) => e.stopPropagation()}
-					>
+					{/** biome-ignore lint/a11y/noStaticElementInteractions: <because> */}
+					{/** biome-ignore lint/a11y/useKeyWithClickEvents: <because> */}
+					<div class="copy-options" onClick={(e) => e.stopPropagation()}>
 						<div class="copy-options-title">Copy format</div>
 						<div class="copy-format-options">
 							<label class="copy-label">

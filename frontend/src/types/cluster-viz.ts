@@ -20,6 +20,10 @@ export interface PointCustom {
 }
 
 export interface ClusterTrace {
+	cluster: number; // -1 = noise
+	label: string; // "Cluster 3 · bodily whiteness" etc.
+	category: string;
+	// Still using meta?
 	meta: {
 		cluster: number; // -1 = noise
 		label: string; // "Cluster 3 · bodily whiteness" etc.

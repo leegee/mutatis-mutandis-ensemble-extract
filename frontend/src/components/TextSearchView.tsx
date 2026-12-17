@@ -1,3 +1,4 @@
+import type { JSX } from "solid-js";
 import { createEffect, createMemo, For, Show } from "solid-js";
 
 import { filterHits } from "../helpers.js";
@@ -7,33 +8,40 @@ import { setTextStore, textStore } from "../textStore";
 import { FilterBar } from "./FilterBar";
 import { TextHitCard } from "./TextHitCard";
 
+type TextFormKey = keyof typeof textStore.form;
+
 export function TextSearchView() {
-	const val = (key) => textStore.form[key] ?? "";
-	const setField = (key) => (e) =>
-		setTextStore("form", { [key]: e.currentTarget.value });
+	const val = (key: TextFormKey): string => textStore.form[key] ?? "";
+
+	const setField =
+		(key: TextFormKey): JSX.EventHandler<HTMLInputElement, InputEvent> =>
+		(e) => {
+			setTextStore("form", key, e.currentTarget.value);
+		};
 
 	const visible = createMemo(() =>
 		filterHits(textStore.hits, textStore.filter),
 	);
 
 	// Uncontrolled query input (see SearchForm for the rationale).
-	let queryInput;
+	let queryInput: HTMLInputElement | undefined;
 	let committed = textStore.form.query ?? "";
 
 	createEffect(() => {
 		const fromStore = textStore.form.query ?? "";
 		if (fromStore !== committed) {
 			committed = fromStore;
-			if (queryInput && queryInput.value !== fromStore)
+			if (queryInput && queryInput.value !== fromStore) {
 				queryInput.value = fromStore;
+			}
 		}
 	});
 
-	function onSubmit(e) {
+	function onSubmit(e: SubmitEvent): void {
 		e.preventDefault();
 		const q = (queryInput?.value ?? "").trim();
-		committed = q; // set BEFORE the store write
-		setTextStore("form", { query: q });
+		committed = q;
+		setTextStore("form", "query", q);
 		runTextSearch();
 	}
 
@@ -147,7 +155,7 @@ export function TextSearchView() {
 						value={textStore.filter}
 						shown={visible().length}
 						total={textStore.hits.length}
-						onChange={(v) => setTextStore("filter", v)}
+						onChange={(v: string) => setTextStore("filter", v)}
 					/>
 				</Show>
 				<ol class={`hits${textStore.status === "loading" ? " dim" : ""}`}>

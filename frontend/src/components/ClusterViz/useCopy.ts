@@ -81,7 +81,7 @@ function csvCell(v: unknown) {
 function toCSV(recs: ReturnType<typeof record>[]) {
 	const lines = [COLS.join(",")];
 	for (const r of recs) {
-		lines.push(COLS.map((c) => csvCell((r as any)[c])).join(","));
+		lines.push(COLS.map((c) => csvCell(r[c])).join(","));
 	}
 	return `${lines.join("\n")}\n`;
 }
