@@ -58,6 +58,8 @@ Install:
 
 
 import argparse
+import html
+import json
 from pathlib import Path
 
 import numpy as np
@@ -602,16 +604,6 @@ COPY_JS = r"""
   syncOpts();
 })();
 """
-
-
-def wrap_html(value: object, width: int = 60) -> str:
-    """Wrap text for Plotly hover labels, escaping corpus text as HTML."""
-    value = " ".join(str(value or "").split())
-    escaped = html.escape(value)
-    return "<br>".join(
-        textwrap.wrap(escaped, width=width, break_long_words=True,
-                      break_on_hyphens=False)
-    )
 
 
 def _js_json(value) -> str:
