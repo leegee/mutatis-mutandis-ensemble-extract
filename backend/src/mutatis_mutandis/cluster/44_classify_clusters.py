@@ -492,6 +492,22 @@ def make_samples(
     return samples
 
 
+# Function words plus common early-modern forms. sklearn's English list covers
+# "for / now / am / what / an / has / are"; the extras cover older usage.
+_HISTORICAL_STOPWORDS = frozenset("""
+    thou thee thy thine thyself ye hath doth dost hast art wilt shalt shouldst
+    wouldst couldst unto hither thither whither hence thence whence wherein
+    whereof whereby wherefore therein thereof thereby therefore herein hereof
+    hereby whilst amongst amidst ere oft yea nay lo behold said saith quoth
+    shall will may might must also one two upon yet thus
+""".split())
+
+
+def KEYWORD_STOPWORDS() -> frozenset[str]:
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+    return frozenset(ENGLISH_STOP_WORDS) | _HISTORICAL_STOPWORDS
+
+
 def _fold(word: str) -> str:
     """Lower-case and strip accents, matching CountVectorizer's normalisation."""
     word = unicodedata.normalize("NFKD", word.lower())
@@ -572,12 +588,16 @@ def compute_cluster_keywords(
     top_k: int = 12,
 ) -> dict[int, list[str]]:
     """
-    c-TF-IDF keywords per cluster.
+    Distinctive words per cluster.
 
-    A word counts once per (cluster, document), so a name repeated through
-    a single long work cannot dominate a cluster. Words must appear in at
-    least two documents of the cluster to be listed. The target forms are
-    excluded, and very common words are dropped (max_df).
+    Counts are per (cluster, document): a word counts once per document, so a
+    name repeated through one long work cannot dominate. Each cluster is then
+    compared with all the others by a log-odds ratio with an informative
+    Dirichlet prior (Monroe, Colaresi & Quinn, "Fightin' Words"), scored as a
+    z-value. A word that is simply common everywhere scores near zero however
+    often it occurs, which plain c-TF-IDF does not guarantee. Words must occur
+    in at least two documents of the cluster. Stopwords, very common words and
+    the target forms themselves are excluded.
     """
     import numpy as np
     import scipy.sparse as sp
@@ -620,17 +640,31 @@ def compute_cluster_keywords(
     )
 
     counts = (C @ Xg).toarray()                   # clusters x terms: documents
-    counts[:, [t in forms for t in vocab]] = 0    # never list the target forms
+    drop = forms | KEYWORD_STOPWORDS()
+    counts[:, [t in drop for t in vocab]] = 0     # target forms and stopwords
 
-    tf = counts / np.maximum(counts.sum(axis=1, keepdims=True), 1)
-    avg_words = counts.sum() / len(cluster_ids)
-    idf = np.log(1 + avg_words / np.maximum(counts.sum(axis=0), 1))
-    scores = tf * idf
+    total_t = counts.sum(axis=0)
+    n_total = counts.sum()
+    if n_total == 0:
+        return {}
+
+    alpha0 = 500.0                                # prior strength
+    a = alpha0 * total_t / n_total                # prior follows overall use
 
     result: dict[int, list[str]] = {}
     for c, i in row_of.items():
-        order = np.argsort(scores[i])[::-1][:top_k]
-        result[c] = [str(vocab[j]) for j in order if counts[i, j] >= 2]
+        y_i = counts[i]
+        y_r = total_t - y_i                       # all other clusters
+        n_i, n_r = y_i.sum(), n_total - y_i.sum()
+        with np.errstate(divide="ignore", invalid="ignore"):
+            delta = (
+                np.log((y_i + a) / (n_i + alpha0 - y_i - a))
+                - np.log((y_r + a) / (n_r + alpha0 - y_r - a))
+            )
+            z = delta / np.sqrt(1 / (y_i + a) + 1 / (y_r + a))
+        z = np.where((y_i >= 2) & np.isfinite(z) & (z > 0), z, -np.inf)
+        order = np.argsort(z)[::-1][:top_k]
+        result[c] = [str(vocab[j]) for j in order if np.isfinite(z[j])]
     return result
 
 
@@ -647,9 +681,10 @@ def make_user_prompt(
 
     if keywords:
         parts.extend([
-            "DISTINCTIVE WORDS for this cluster (c-TF-IDF over a larger "
-            "sample of its passages; the target word is excluded; each word "
-            "counted once per document):",
+            "DISTINCTIVE WORDS for this cluster (words over-represented "
+            "compared with the other clusters, from a larger sample of its "
+            "passages; the target word and common function words are "
+            "excluded; each word counted once per document):",
             ", ".join(keywords),
             "",
         ])
@@ -898,7 +933,7 @@ def main() -> None:
         "--no-keywords",
         dest="keywords",
         action="store_false",
-        help="Do not add c-TF-IDF keywords to the prompt.",
+        help="Do not add distinctive-word keywords to the prompt.",
     )
 
     parser.add_argument(
@@ -1015,7 +1050,7 @@ def main() -> None:
 
                 if args.keywords and keywords_by_cluster is None:
                     logger.info(
-                        f"\nComputing c-TF-IDF keywords "
+                        f"\nComputing distinctive words "
                         f"(up to {args.keyword_sample} passages per cluster)"
                     )
                     kw_clusters, kw_docs, kw_texts, kw_forms = (
