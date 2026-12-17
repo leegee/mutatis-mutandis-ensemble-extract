@@ -54,9 +54,13 @@ function toPlotlyTrace(t: ClusterTrace, name?: string): Data {
 		name: name ?? `${t.meta.label} (n=${t.x.length.toLocaleString()})`,
 		meta: t.meta,
 		marker: {
-			size: t.isNoise ? 3 : markerSize,
-			color: t.color,
-			opacity: t.isNoise ? 0.25 : 0.78,
+			size: t.isNoise ? 4 : markerSize,
+			color: t.isNoise ? "#858b98b7" : t.color,
+			opacity: t.isNoise ? 0.45 : 0.95,
+			// line: {
+			// 	width: t.isNoise ? 0 : 0.6,
+			// 	color: "rgba(255,255,255,0.65)",
+			// },
 		},
 		hovertemplate:
 			"<b>%{customdata[0]}</b><br>" +

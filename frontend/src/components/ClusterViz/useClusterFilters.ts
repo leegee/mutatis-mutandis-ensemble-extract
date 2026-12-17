@@ -1,4 +1,6 @@
+// useClusterFilters.ts
 import { createEffect, createMemo, createSignal } from "solid-js";
+
 import type {
 	ClusterTrace,
 	ClusterVizPayload,

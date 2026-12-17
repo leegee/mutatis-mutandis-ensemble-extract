@@ -1,4 +1,5 @@
 // types/cluster-viz.ts
+
 export interface DocMeta {
 	corpus: string;
 	doc_id: string;
@@ -7,11 +8,10 @@ export interface DocMeta {
 }
 
 export interface PointCustom {
-	// mirrors the original customdata columns
 	yearText: string;
 	heading: string;
 	source: string;
-	passageHtml: string; // with «hit»
+	passageHtml: string;
 	occurrenceId: string;
 	membership: number;
 	year: number | null;
@@ -19,22 +19,37 @@ export interface PointCustom {
 	hitIdx: number | null;
 }
 
+export type PointCustomRow = [
+	yearText: string,
+	heading: string,
+	source: string,
+	passageHtml: string,
+	occurrenceId: string,
+	membership: number,
+	year: number | null,
+	docIndex: number,
+	hitIdx: number | null,
+];
+
 export interface ClusterTrace {
-	cluster: number; // -1 = noise
-	label: string; // "Cluster 3 · bodily whiteness" etc.
+	cluster: number;
+	label: string;
 	category: string;
-	// Still using meta?
 	meta: {
-		cluster: number; // -1 = noise
-		label: string; // "Cluster 3 · bodily whiteness" etc.
+		cluster: number;
+		label: string;
 		category: string;
 	};
 	x: number[];
 	y: number[];
-	customdata: PointCustom[];
+	customdata: PointCustom[]; // Normalised objects
 	color: string;
 	isNoise: boolean;
 }
+
+export type ClusterTraceApi = Omit<ClusterTrace, "customdata"> & {
+	customdata: PointCustomRow[]; // Raw API tuples
+};
 
 export interface ClusterVizPayload {
 	runId: string;
@@ -43,20 +58,23 @@ export interface ClusterVizPayload {
 	yearBounds: [number, number] | null;
 	docs: DocMeta[];
 	traces: ClusterTrace[];
-	// optional seed for the term list
 	seedTerms?: string[];
 }
 
-export interface RunSummary {
-	runId: string;
-	createdAt: string;
-	layer?: string;
-	role?: string;
-	centre?: string;
-	minClusterSize?: number;
-	selection?: string;
-	n?: number;
-	nClusters?: number;
-	noiseFraction?: number;
-	nLabelled: number;
+export type ClusterVizApiPayload = Omit<ClusterVizPayload, "traces"> & {
+	traces: ClusterTraceApi[];
+};
+
+export function normalisePointCustom(p: PointCustomRow): PointCustom {
+	return {
+		yearText: p[0],
+		heading: p[1],
+		source: p[2],
+		passageHtml: p[3],
+		occurrenceId: p[4],
+		membership: p[5],
+		year: p[6],
+		docIndex: p[7],
+		hitIdx: p[8],
+	};
 }

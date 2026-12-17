@@ -2,7 +2,11 @@
 import { type Component, createResource, type JSX, Show } from "solid-js";
 
 import { CONFIG } from "../../config";
-import type { ClusterVizPayload } from "../../types/cluster-viz";
+import {
+	type ClusterVizApiPayload,
+	type ClusterVizPayload,
+	normalisePointCustom,
+} from "../../types/cluster-viz";
 import { CopyBar } from "./CopyBar";
 import { FilterBar } from "./FilterBar";
 import { PlotCanvas } from "./PlotCanvas";
@@ -12,13 +16,21 @@ import { useCopy } from "./useCopy";
 import "./ClusterViz.css";
 
 async function fetchViz(runId: string): Promise<ClusterVizPayload> {
-	console.log("Enter fetchViz", runId);
 	const res = await fetch(
 		`${CONFIG.apiBase}/target-runs/${runId}/visualization`,
 	);
+
 	if (!res.ok) throw new Error(await res.text());
-	console.log("Leave fetchViz");
-	return res.json();
+
+	const payload: ClusterVizApiPayload = await res.json();
+
+	return {
+		...payload,
+		traces: payload.traces.map((trace) => ({
+			...trace,
+			customdata: trace.customdata.map(normalisePointCustom),
+		})),
+	};
 }
 
 export const ClusterViz: Component<{
