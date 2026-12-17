@@ -10,20 +10,39 @@ import { textStore } from "../textStore.js";
 import { copyText } from "../toast.js";
 import { FilterMark } from "./FilterMark.jsx";
 
-interface TextHighlight {
+interface HighlightSegment {
+	t: string;
+	m: boolean;
+	f: boolean;
+}
+
+interface TextHighlightProps {
 	text: string;
 }
 
-function TextHighlight(props: TextHighlight) {
-	const parts = createMemo(() => {
+function TextHighlight(props: TextHighlightProps) {
+	const parts = createMemo<HighlightSegment[]>(() => {
 		const q = textStore.lastRequest?.query;
 		const base = splitHighlight(props.text, q ? queryTerms(q) : []);
 		const f = textStore.filter.trim();
-		if (!f) return base;
+
+		if (!f) {
+			return base.map((seg) => ({
+				t: seg.t,
+				m: seg.m,
+				f: false,
+			}));
+		}
+
 		return base.flatMap((seg) =>
-			splitFilter(seg.t, f).map((s) => ({ t: s.t, m: seg.m, f: s.m })),
+			splitFilter(seg.t, f).map((s) => ({
+				t: s.t,
+				m: seg.m,
+				f: s.m,
+			})),
 		);
 	});
+
 	return (
 		<span>
 			{parts().map((s) =>
