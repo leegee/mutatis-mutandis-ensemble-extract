@@ -44,6 +44,8 @@ export type SearchHit = {
 	year: number; // ?
 	sim_q: number;
 	sim_neg: number;
+	match_start: number;
+	match_end: number;
 } & CorpusRecord;
 
 // TODO: refine against the actual API request schema.

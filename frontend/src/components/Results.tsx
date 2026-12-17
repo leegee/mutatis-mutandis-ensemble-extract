@@ -1,10 +1,14 @@
 import { createMemo, For, Show } from "solid-js";
 import { filterHits } from "../helpers.js";
-import { pane, update } from "../store.js";
-import { FilterBar } from "./FilterBar.jsx";
-import { HitCard } from "./HitCard.jsx";
+import { pane, update } from "../store";
+import { FilterBar } from "./FilterBar";
+import { HitCard } from "./HitCard";
 
-export function Results(props) {
+interface ResultsProps {
+	id: string;
+}
+
+export function Results(props: ResultsProps) {
 	const id = props.id;
 	const p = () => pane(id);
 	const visible = createMemo(() =>
@@ -14,10 +18,10 @@ export function Results(props) {
 		<div>
 			<Show when={(p()?.hits.length ?? 0) > 0}>
 				<FilterBar
-					value={p().filter}
+					value={p()?.filter}
 					shown={visible().length}
-					total={p().hits.length}
-					onChange={(v) => update(id, "filter", v)}
+					total={p()?.hits.length}
+					onChange={(v: string) => update(id, "filter", v)}
 				/>
 			</Show>
 			<ol class={`hits${p()?.status === "loading" ? " dim" : ""}`}>
@@ -25,12 +29,14 @@ export function Results(props) {
 			</ol>
 			<Show
 				when={
-					p()?.status === "ok" && p().hits.length > 0 && visible().length === 0
+					p()?.status === "ok" &&
+					(p()?.hits || []).length > 0 &&
+					visible().length === 0
 				}
 			>
 				<p class="empty">No results match the filter.</p>
 			</Show>
-			<Show when={p()?.status === "ok" && p().hits.length === 0}>
+			<Show when={p()?.status === "ok" && p()?.hits.length === 0}>
 				<p class="empty">No passages found for this query and year range.</p>
 			</Show>
 			<Show when={p()?.status === "idle"}>

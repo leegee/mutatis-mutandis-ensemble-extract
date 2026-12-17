@@ -1,10 +1,17 @@
 import { Show } from "solid-js";
 
+interface FilterBarProps {
+	value: string;
+	onChange: (value: string) => void;
+	shown: number;
+	total: number;
+}
+
 /**
  * Live client-side filter over already-fetched results.
  * Deliberately NOT inside the search <form>, so Enter never re-runs a search.
  */
-export function FilterBar(props) {
+export function FilterBar(props: FilterBarProps) {
 	const active = () => props.value.trim() !== "";
 	return (
 		<div class="filterbar">
@@ -21,7 +28,11 @@ export function FilterBar(props) {
 				<span class="muted">
 					{props.shown} of {props.total}
 				</span>
-				<button class="btn small ghost" type="button" onClick={() => props.onChange("")}>
+				<button
+					class="btn small ghost"
+					type="button"
+					onClick={() => props.onChange("")}
+				>
 					Clear
 				</button>
 			</Show>

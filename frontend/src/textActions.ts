@@ -1,6 +1,6 @@
 import { CONFIG } from "./config.jsx";
 import { CSV_COLS, csvCell, formatDetail, toInt } from "./helpers";
-import { persistTextForm, setTextStore, textStore } from "./textstore.js";
+import { persistTextForm, setTextStore, textStore } from "./textStore";
 import { download } from "./toast";
 
 // import { canonicalParams, routeSync, textParamsFromForm } from "./urlState.js";

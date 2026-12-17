@@ -1,10 +1,20 @@
 import { createMemo, Show } from "solid-js";
-import { queryTerms, shortId, splitFilter, splitHighlight } from "../helpers";
-import { textStore } from "../textstore";
+import {
+	queryTerms,
+	shortId,
+	splitFilter,
+	splitHighlight,
+} from "../helpers.js";
+import type { SearchHit } from "../store.js";
+import { textStore } from "../textStore.js";
 import { copyText } from "../toast.js";
 import { FilterMark } from "./FilterMark.jsx";
 
-function TextHighlight(props) {
+interface TextHighlight {
+	text: string;
+}
+
+function TextHighlight(props: TextHighlight) {
 	const parts = createMemo(() => {
 		const q = textStore.lastRequest?.query;
 		const base = splitHighlight(props.text, q ? queryTerms(q) : []);
@@ -29,7 +39,11 @@ function TextHighlight(props) {
 	);
 }
 
-export function TextHitCard(props) {
+interface TextHitCard {
+	hit: SearchHit;
+}
+
+export function TextHitCard(props: TextHitCard) {
 	const hit = props.hit;
 
 	return (

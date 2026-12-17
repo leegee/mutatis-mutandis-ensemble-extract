@@ -1,6 +1,6 @@
 import { createMemo } from "solid-js";
 import { queryTerms, splitFilter, splitHighlight } from "../helpers";
-import { pane } from "../store.js";
+import { pane } from "../store";
 
 interface HighlightProps {
 	paneId: string;

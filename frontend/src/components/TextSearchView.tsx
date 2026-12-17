@@ -1,11 +1,11 @@
 import { createEffect, createMemo, For, Show } from "solid-js";
 
-import { filterHits } from "../helpers";
-import { exportTextResults, runTextSearch } from "../textactions";
-import { setTextStore, textStore } from "../textstore";
+import { filterHits } from "../helpers.js";
+import { exportTextResults, runTextSearch } from "../textActions";
+import { setTextStore, textStore } from "../textStore";
 
-import { FilterBar } from "./FilterBar.jsx";
-import { TextHitCard } from "./TextHitCard.jsx";
+import { FilterBar } from "./FilterBar";
+import { TextHitCard } from "./TextHitCard";
 
 export function TextSearchView() {
 	const val = (key) => textStore.form[key] ?? "";

@@ -1,7 +1,8 @@
 import { createStore } from "solid-js/store";
 import { CONFIG, DEFAULT_END_YEAR, DEFAULT_START_YEAR } from "./config";
+import { LastRequest } from "./store";
 
-const TEXT_KEY = CONFIG.storageKey + ":text";
+const TEXT_KEY = `${CONFIG.storageKey}:text`;
 
 function loadTextForm() {
 	try {
@@ -33,9 +34,9 @@ export const [textStore, setTextStore] = createStore({
 	status: "idle", // idle | loading | ok | error
 	error: "",
 	warnings: [],
-	hits: [],
+	hits: [], // SearchHit[]
 	elapsedMs: 0,
-	lastRequest: null,
+	lastRequest: null, // TODO LastRequest
 });
 
 export function persistTextForm() {
