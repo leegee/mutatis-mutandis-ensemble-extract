@@ -14,7 +14,7 @@ from plotly.colors import qualitative
 
 from mutatis_mutandis.lib.corpus_config import OUT_DIR
 from mutatis_mutandis.lib.corpus_db import get_connection
-from mutatis_mutandis.cluster.visualization_data import (
+from mutatis_mutandis.cluster.visualisation_data import (
     build_cluster_traces,
     fetch_cluster_interpretations,
     fetch_occurrences,

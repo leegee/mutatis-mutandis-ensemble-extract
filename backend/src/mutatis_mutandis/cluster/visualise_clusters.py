@@ -67,11 +67,12 @@ import plotly.graph_objects as go
 
 from mutatis_mutandis.lib.corpus_config import OUT_DIR
 from mutatis_mutandis.lib.corpus_db import get_connection
-from mutatis_mutandis.cluster.visualization_data import (
+from mutatis_mutandis.cluster.visualisation_data import (
     build_cluster_traces,
     fetch_cluster_interpretations,
     fetch_occurrences,
 )
+from mutatis_mutandis.cluster.latest_run_id import latest_run_id
 
 PLOT_DIV_ID = "cluster-plot"
 
@@ -718,28 +719,22 @@ def build_page(fig, run_id: str, n_points: int, n_clusters: int,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--run-id", required=True)
-    parser.add_argument("--words", type=int, default=20,
-                        help="tokens of context on either side of the hit "
-                             "(also the window the term filter searches)")
-    parser.add_argument("--wrap", type=int, default=60,
-                        help="hover-passage wrap width in characters")
+    parser.add_argument("--run-id", default=None, help="default: the most recent run")
+    parser.add_argument("--words", type=int, default=20, help="tokens of context on either side of the hit (also the window the term filter searches)")
+    parser.add_argument("--wrap", type=int, default=60, help="hover-passage wrap width in characters")
     parser.add_argument("--out", default=None, help="output HTML path")
     parser.add_argument("--point-size", type=float, default=5.0)
-    parser.add_argument("--min-year", type=int, default=None,
-                        help="drop occurrences published before this year")
-    parser.add_argument("--max-year", type=int, default=None,
-                        help="drop occurrences published after this year")
-    parser.add_argument("--term", action="append", default=[],
-                        help="preload a term (repeatable). Replaces any list saved "
-                             "in the browser.")
-    parser.add_argument("--exclude", action="append", default=[],
-                        help="preload an excluded term (repeatable)")
-    parser.add_argument("--noise", action="store_true",
-                        help="include HDBSCAN noise (shown in grey)")
-    parser.add_argument("--cdn", action="store_true",
-                        help="load Plotly from CDN instead of embedding it")
+    parser.add_argument("--min-year", type=int, default=None, help="drop occurrences published before this year")
+    parser.add_argument("--max-year", type=int, default=None, help="drop occurrences published after this year")
+    parser.add_argument("--term", action="append", default=[], help="preload a term (repeatable). Replaces any list saved in the browser.")
+    parser.add_argument("--exclude", action="append", default=[], help="preload an excluded term (repeatable)")
+    parser.add_argument("--noise", action="store_true", help="include HDBSCAN noise (shown in grey)")
+    parser.add_argument("--cdn", action="store_true", help="load Plotly from CDN instead of embedding it")
     args = parser.parse_args()
+
+    if args.run_id is None:
+        args.run_id = latest_run_id()
+        print(f"No --run-id given; using latest run: {args.run_id}")
 
     npz_path = Path(OUT_DIR) / "target_runs" / f"{args.run_id}.npz"
     if not npz_path.exists():
