@@ -44,7 +44,7 @@ Overview:
         classification->>'description' AS description
     FROM target_cluster_interpretation
     WHERE run_id = 'l8-target-form-20261118-083730'
-    AND prompt_version = 'cluster-interpretation-v1'
+    AND prompt_version = 'cluster-interpretation-v2'
     ORDER BY cluster;
 
 """
@@ -58,6 +58,7 @@ import json
 import math
 import os
 import time
+import unicodedata
 
 from groq import Groq
 import tiktoken
@@ -67,7 +68,7 @@ from mutatis_mutandis.lib.corpus_logging import logger
 
 
 MODEL = "openai/gpt-oss-20b"
-PROMPT_VERSION = "cluster-interpretation-v1"
+PROMPT_VERSION = "cluster-interpretation-v2"
 
 DEFAULT_TPM_BUDGET = 6000
 DEFAULT_MAX_COMPLETION_TOKENS = 500
@@ -148,6 +149,15 @@ Important principles:
 
 10. The description should explain the shared theme in one or two
     sentences, not provide a separate analysis of every passage.
+
+11. You may also be given DISTINCTIVE WORDS for the cluster. They are
+    computed over a much larger sample of the cluster's passages than
+    the few shown, so use them as a check on whether the shown passages
+    are typical. Base the category on the passages and these words
+    together; do not simply restate the words. If the words point to a
+    theme the shown passages do not, say so in the description. Words
+    that look like personal or place names may reflect one work rather
+    than a shared theme.
 
 Evidence:
 - Select two to four representative passages from the supplied sample.
@@ -283,23 +293,25 @@ def selected_clusters(
     run_id: str,
     requested: list[int],
     top: int,
+    all_clusters: bool = False,
 ) -> list[int]:
 
     clusters = list(dict.fromkeys(requested))
 
-    if top:
-        cur.execute(
-            """
+    if all_clusters or top:
+        sql = """
             SELECT cluster
             FROM target_cluster_summary
             WHERE run_id = %s
               AND cluster >= 0
             ORDER BY n DESC
-            LIMIT %s
-            """,
-            (run_id, top),
-        )
+        """
+        params: list = [run_id]
+        if not all_clusters:
+            sql += " LIMIT %s"
+            params.append(top)
 
+        cur.execute(sql, params)
         clusters.extend(
             cluster
             for (cluster,) in cur.fetchall()
@@ -308,7 +320,7 @@ def selected_clusters(
 
     if not clusters:
         raise SystemExit(
-            "Specify at least one --cluster or use --top."
+            "Specify at least one --cluster, or use --top or --all."
         )
 
     return clusters
@@ -480,13 +492,167 @@ def make_samples(
     return samples
 
 
-def make_user_prompt(samples: list[dict]) -> str:
+def _fold(word: str) -> str:
+    """Lower-case and strip accents, matching CountVectorizer's normalisation."""
+    word = unicodedata.normalize("NFKD", word.lower())
+    return "".join(ch for ch in word if not unicodedata.combining(ch))
+
+
+def fetch_keyword_sample(
+    cur,
+    run_id: str,
+    per_cluster: int,
+    words: int,
+) -> tuple[list[int], list[int], list[str], list[str], set[str]]:
+    """
+    Take a deterministic sample of up to `per_cluster` passages from EVERY
+    non-noise cluster (c-TF-IDF compares clusters, so it needs all of them).
+
+    The target token itself is left out of each passage. Returns parallel
+    lists (cluster, ..., doc key, text) plus the set of folded target forms.
+    """
+    cur.execute(
+        """
+        SELECT occurrence_id, cluster
+        FROM (
+            SELECT occurrence_id, cluster,
+                   row_number() OVER (
+                       PARTITION BY cluster ORDER BY md5(occurrence_id)
+                   ) AS rn
+            FROM target_projection
+            WHERE run_id = %s
+              AND cluster >= 0
+        ) s
+        WHERE rn <= %s
+        """,
+        (run_id, per_cluster),
+    )
+    cluster_of = {str(oid): int(c) for oid, c in cur.fetchall()}
+    ids = list(cluster_of)
+
+    clusters: list[int] = []
+    docs: list[str] = []
+    texts: list[str] = []
+    forms: set[str] = set()
+
+    batch_size = 5000
+    for start in range(0, len(ids), batch_size):
+        cur.execute(
+            """
+            SELECT o.occurrence_id, o.corpus, o.doc_id, o.matched_token,
+                   string_agg(t.token, ' ' ORDER BY t.token_idx)
+            FROM target_occurrence o
+            JOIN tokens t
+              ON t.corpus = o.corpus
+             AND t.doc_id = o.doc_id
+             AND t.token_idx BETWEEN o.hit_idx - %s AND o.hit_idx + %s
+             AND t.token_idx <> o.hit_idx
+            WHERE o.occurrence_id = ANY(%s)
+            GROUP BY o.occurrence_id, o.corpus, o.doc_id, o.matched_token
+            """,
+            (words, words, ids[start:start + batch_size]),
+        )
+        for oid, corpus, doc_id, token, text in cur.fetchall():
+            if not text:
+                continue
+            clusters.append(cluster_of[str(oid)])
+            docs.append(f"{corpus}/{doc_id}")
+            texts.append(text)
+            if token:
+                forms.add(_fold(str(token)))
+
+    return clusters, docs, texts, forms
+
+
+def compute_cluster_keywords(
+    clusters: list[int],
+    docs: list[str],
+    texts: list[str],
+    forms: set[str],
+    top_k: int = 12,
+) -> dict[int, list[str]]:
+    """
+    c-TF-IDF keywords per cluster.
+
+    A word counts once per (cluster, document), so a name repeated through
+    a single long work cannot dominate a cluster. Words must appear in at
+    least two documents of the cluster to be listed. The target forms are
+    excluded, and very common words are dropped (max_df).
+    """
+    import numpy as np
+    import scipy.sparse as sp
+    from sklearn.feature_extraction.text import CountVectorizer
+
+    cluster_ids = sorted(set(clusters))
+    if len(cluster_ids) < 2 or not texts:
+        return {}
+
+    cv = CountVectorizer(
+        lowercase=True,
+        strip_accents="unicode",
+        binary=True,
+        min_df=3,
+        max_df=0.3,
+    )
+    try:
+        X = cv.fit_transform(texts)               # passages x terms, 0/1
+    except ValueError:                            # empty vocabulary
+        return {}
+    vocab = cv.get_feature_names_out()
+
+    # Collapse passages to one row per (cluster, document).
+    group_of: dict[tuple[int, str], int] = {}
+    g = [group_of.setdefault((c, d), len(group_of)) for c, d in zip(clusters, docs)]
+    G = sp.csr_matrix(
+        (np.ones(len(g)), (g, np.arange(len(g)))),
+        shape=(len(group_of), len(g)),
+    )
+    Xg = (G @ X).tocsr()
+    Xg.data[:] = 1
+
+    row_of = {c: i for i, c in enumerate(cluster_ids)}
+    group_cluster = np.empty(len(group_of), dtype=int)
+    for (c, _), gi in group_of.items():
+        group_cluster[gi] = row_of[c]
+    C = sp.csr_matrix(
+        (np.ones(len(group_of)), (group_cluster, np.arange(len(group_of)))),
+        shape=(len(cluster_ids), len(group_of)),
+    )
+
+    counts = (C @ Xg).toarray()                   # clusters x terms: documents
+    counts[:, [t in forms for t in vocab]] = 0    # never list the target forms
+
+    tf = counts / np.maximum(counts.sum(axis=1, keepdims=True), 1)
+    avg_words = counts.sum() / len(cluster_ids)
+    idf = np.log(1 + avg_words / np.maximum(counts.sum(axis=0), 1))
+    scores = tf * idf
+
+    result: dict[int, list[str]] = {}
+    for c, i in row_of.items():
+        order = np.argsort(scores[i])[::-1][:top_k]
+        result[c] = [str(vocab[j]) for j in order if counts[i, j] >= 2]
+    return result
+
+
+def make_user_prompt(
+    samples: list[dict],
+    keywords: list[str] | None = None,
+) -> str:
 
     parts = [
         "Interpret the following cluster of historical passages.",
         "Read them together and identify their general shared theme.",
         "",
     ]
+
+    if keywords:
+        parts.extend([
+            "DISTINCTIVE WORDS for this cluster (c-TF-IDF over a larger "
+            "sample of its passages; the target word is excluded; each word "
+            "counted once per document):",
+            ", ".join(keywords),
+            "",
+        ])
 
     for i, sample in enumerate(samples, start=1):
         author = sample.get("author") or "Unknown author"
@@ -543,9 +709,10 @@ def classify_with_groq(
     model: str,
     max_tokens: int,
     limiter: TokenWindow,
+    keywords: list[str] | None = None,
 ) -> tuple[dict, str, dict]:
 
-    user_prompt = make_user_prompt(samples)
+    user_prompt = make_user_prompt(samples, keywords)
 
     combined_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
 
@@ -720,6 +887,34 @@ def main() -> None:
         help="Interpret samples from the N largest clusters.",
     )
 
+    parser.add_argument(
+        "--all",
+        dest="all_clusters",
+        action="store_true",
+        help="Interpret every non-noise cluster, largest first.",
+    )
+
+    parser.add_argument(
+        "--no-keywords",
+        dest="keywords",
+        action="store_false",
+        help="Do not add c-TF-IDF keywords to the prompt.",
+    )
+
+    parser.add_argument(
+        "--keyword-sample",
+        type=int,
+        default=200,
+        help="Passages sampled per cluster to compute keywords (default 200).",
+    )
+
+    parser.add_argument(
+        "--keyword-top",
+        type=int,
+        default=12,
+        help="Keywords given to the model per cluster (default 12).",
+    )
+
     parser.add_argument("--n", type=int, default=8)
     parser.add_argument("--words", type=int, default=30)
 
@@ -780,6 +975,7 @@ def main() -> None:
     interpreted = 0
     skipped = 0
     failed = 0
+    keywords_by_cluster: dict[int, list[str]] | None = None
 
     try:
         with conn.cursor() as cur:
@@ -794,6 +990,7 @@ def main() -> None:
                 run_id,
                 args.cluster,
                 args.top,
+                args.all_clusters,
             )
 
             logger.info(f"Run: {run_id}")
@@ -815,6 +1012,27 @@ def main() -> None:
                     )
                     skipped += 1
                     continue
+
+                if args.keywords and keywords_by_cluster is None:
+                    logger.info(
+                        f"\nComputing c-TF-IDF keywords "
+                        f"(up to {args.keyword_sample} passages per cluster)"
+                    )
+                    kw_clusters, kw_docs, kw_texts, kw_forms = (
+                        fetch_keyword_sample(
+                            cur, run_id, args.keyword_sample, args.words,
+                        )
+                    )
+                    keywords_by_cluster = compute_cluster_keywords(
+                        kw_clusters, kw_docs, kw_texts, kw_forms,
+                        args.keyword_top,
+                    )
+                    logger.info(
+                        f"  {len(kw_texts):,} passages, "
+                        f"{len(keywords_by_cluster)} clusters with keywords"
+                    )
+
+                keywords = (keywords_by_cluster or {}).get(cluster, [])
 
                 ids = get_sample_ids(
                     cur,
@@ -860,7 +1078,10 @@ def main() -> None:
                     )
                     logger.info(f"  {sample['passage']}")
 
-                user_prompt = make_user_prompt(samples)
+                if keywords:
+                    logger.info(f"\n  Keywords: {', '.join(keywords)}")
+
+                user_prompt = make_user_prompt(samples, keywords)
 
                 if args.dry_run:
                     combined_prompt = (
@@ -883,7 +1104,11 @@ def main() -> None:
                         args.model,
                         args.max_tokens,
                         limiter,
+                        keywords,
                     )
+
+                    if keywords:
+                        interpretation["keywords"] = keywords
 
                     store_interpretation(
                         cur,
