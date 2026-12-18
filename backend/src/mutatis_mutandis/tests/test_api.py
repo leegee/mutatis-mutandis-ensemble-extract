@@ -11,11 +11,11 @@ real service) does not run; get_service is overridden instead.
 import pytest
 from fastapi.testclient import TestClient
 
-from mutatis_mutandis.api import app, get_service
-from mutatis_mutandis.core import VectorNotFoundError
 from mutatis_mutandis.lib.corpus_config import PASSAGE_SCALES
+from mutatis_mutandis.core import VectorNotFoundError
 from mutatis_mutandis.years import current_year
 from mutatis_mutandis.service import SearchOutcome
+from mutatis_mutandis.fast_api.api import app, get_service
 
 PID = "ef2f4aaf68dc6c924a2f1218e470a555060be2cb886a0ef1ebf169b800508f8a"
 

@@ -24,10 +24,10 @@ def iter_canonical_passages(
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
 
-    from mutatis_mutandis.fast_api.core import candidate_tables
-    from mutatis_mutandis.fast_api.texts import fetch_passage_texts
     from mutatis_mutandis.lib.corpus_config import PASSAGE_SCALES
     from mutatis_mutandis.lib.corpus_db import get_connection
+    from mutatis_mutandis.core import candidate_tables
+    from mutatis_mutandis.texts import fetch_passage_texts
 
     if scale not in PASSAGE_SCALES:
         raise ValueError(f"scale must be one of {list(PASSAGE_SCALES)}")

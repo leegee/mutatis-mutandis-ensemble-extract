@@ -4,7 +4,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mutatis_mutandis.fast_api.service import PassageSearchService
+from mutatis_mutandis.service import PassageSearchService
 from mutatis_mutandis.lib.corpus_config import LANCE_INDEXES_DIR
 from mutatis_mutandis.lib.corpus_logging import get_logger
 

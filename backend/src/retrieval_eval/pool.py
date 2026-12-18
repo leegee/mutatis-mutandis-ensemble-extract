@@ -14,7 +14,7 @@ import json
 from collections import OrderedDict
 from pathlib import Path
 
-from mutatis_mutandis.fast_api.service import PassageSearchService
+from mutatis_mutandis.service import PassageSearchService
 from mutatis_mutandis.lib.corpus_config import LANCE_INDEXES_DIR
 
 from retrieval_eval import BM25Index, load_queries

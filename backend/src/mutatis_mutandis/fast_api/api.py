@@ -1,5 +1,5 @@
 """
-mutatis_mutandis/api.py
+mutatis_mutandis/fast_api/api.py
 
 FastAPI application.
 
@@ -27,21 +27,20 @@ from fastapi.staticfiles import StaticFiles
 from mutatis_mutandis.lib.corpus_config import CORPUS_INPUT_DIRS, CORPUS_ROOT_DIR, LANCE_INDEXES_DIR, PASSAGE_SCALES
 from mutatis_mutandis.lib.macberth import PASSAGE_REPRESENTATIONS
 
-from mutatis_mutandis.fast_api.target_runs import router as target_runs_router
-from mutatis_mutandis.fast_api.xml_texts import router as xml_text_router
-
-from mutatis_mutandis.fast_api.core import VectorNotFoundError
-from mutatis_mutandis.fast_api.schemas import (
-    SearchRequest,
-    SearchResponse,
-    TextSearchRequest,
-)
-from mutatis_mutandis.fast_api.service import (
+from mutatis_mutandis.core import VectorNotFoundError
+from mutatis_mutandis.service import (
     PassageSearchService,
     SearchParams,
     TextSearchParams,
 )
+from mutatis_mutandis.xml_texts import router as xml_text_router
+from mutatis_mutandis.schemas import (
+    SearchRequest,
+    SearchResponse,
+    TextSearchRequest,
+)
 
+from mutatis_mutandis.fast_api.target_runs import router as target_runs_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

@@ -2,9 +2,9 @@ from collections import defaultdict
 
 from mutatis_mutandis.lib.corpus_config import LANCE_INDEXES_DIR
 from mutatis_mutandis.lib.corpus_db import get_connection
-from mutatis_mutandis.fast_api.service import PassageSearchService
-from mutatis_mutandis.fast_api.texts import fetch_passage_texts
-from mutatis_mutandis.fast_api.core import candidate_tables
+from mutatis_mutandis.service import PassageSearchService
+from mutatis_mutandis.texts import fetch_passage_texts
+from mutatis_mutandis.core import candidate_tables
 
 START_YEAR = 1400
 END_YEAR = 1600

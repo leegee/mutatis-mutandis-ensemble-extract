@@ -1,17 +1,25 @@
 #!/usr/bin/env python
 
 """
-44_classify_clusters.py - interpret sampled clusters using Groq.
+44_classify_clusters.py - interpret sampled clusters using Groq or Gemini.
 
 Selects nearest-to-centre or random exemplars from target_cluster_summary,
-retrieves their passages from Postgres, sends the passages TOGETHER to Groq,
-and stores one general interpretation per cluster in
+retrieves their passages from Postgres, sends the passages TOGETHER to the
+model, and stores one general interpretation per cluster in
 target_cluster_interpretation.
 
 Examples:
 
-    # Interpret cluster 4 using 8 nearest exemplars
+    # Interpret cluster 4 using 8 nearest exemplars (Groq default)
     uv run python -m mutatis_mutandis.cluster.44_classify_clusters --cluster 4
+
+    # Use Gemini 3.8 Flash
+    uv run python -m mutatis_mutandis.cluster.44_classify_clusters \
+        --cluster 4 --model gemini-3.8-flash
+
+    # Explicit provider
+    uv run python -m mutatis_mutandis.cluster.44_classify_clusters \
+        --cluster 4 --provider gemini --model gemini-3.8-flash
 
     # Use random exemplars instead
     uv run python -m mutatis_mutandis.cluster.44_classify_clusters --cluster 4 --sample
@@ -24,7 +32,7 @@ Examples:
     uv run python -m mutatis_mutandis.cluster.44_classify_clusters \
         --top 10 --n 8
 
-    # Inspect the passages and prompt without calling Groq
+    # Inspect the passages and prompt without calling the model
     uv run python -m mutatis_mutandis.cluster.44_classify_clusters \
         --cluster 4 --dry-run
 
@@ -33,7 +41,8 @@ Examples:
         --cluster 4 --force
 
 Environment:
-    GROQ_API_KEY
+    GROQ_API_KEY          (when using provider=groq)
+    GEMINI_API_KEY or GOOGLE_API_KEY  (when using provider=gemini)
 
 Overview:
 
@@ -52,7 +61,7 @@ Overview:
 from __future__ import annotations
 
 from collections import deque
-from typing import Any
+from typing import Any, Literal
 import argparse
 import json
 import math
@@ -67,11 +76,15 @@ from mutatis_mutandis.lib.corpus_db import get_connection
 from mutatis_mutandis.lib.corpus_logging import logger
 
 
-MODEL = "openai/gpt-oss-20b"
+MODEL_GROQ = "openai/gpt-oss-20b"
+MODEL_GEMINI = "gemini-3.8-flash"
+MODEL = MODEL_GROQ  # default when --provider is not forced
 PROMPT_VERSION = "cluster-interpretation-v2"
 
 DEFAULT_TPM_BUDGET = 6000
 DEFAULT_MAX_COMPLETION_TOKENS = 500
+
+Provider = Literal["groq", "gemini"]
 
 
 CLASSIFICATION_SCHEMA = {
@@ -100,6 +113,31 @@ CLASSIFICATION_SCHEMA = {
         ],
         "additionalProperties": False,
     },
+}
+
+
+# Pydantic-free JSON Schema suitable for Gemini with_structured_output
+GEMINI_SCHEMA = {
+    "title": "cluster_interpretation",
+    "description": "Cluster-level interpretation of historical passages",
+    "type": "object",
+    "properties": {
+        "category": {
+            "type": "string",
+            "description": "A concise general category for the shared theme",
+        },
+        "description": {
+            "type": "string",
+            "description": "A short explanation of the shared theme",
+        },
+        "evidence": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Two to four representative quotations with author and date",
+        },
+    },
+    "required": ["category", "description", "evidence"],
+    "additionalProperties": False,
 }
 
 
@@ -738,6 +776,50 @@ def validate_interpretation(data: dict) -> dict:
     }
 
 
+def resolve_provider_and_model(
+    model: str,
+    provider: str | None,
+) -> tuple[Provider, str]:
+    """
+    Decide provider and normalise the model name.
+
+    - Explicit --provider wins.
+    - Otherwise infer from the model name (gemini-* → gemini).
+    - If provider is gemini but the model is still the Groq default
+      (or any non-gemini name), switch to MODEL_GEMINI.
+    - If provider is groq but the model looks like a Gemini model,
+      raise a clear error.
+    """
+    if provider is not None:
+        resolved: Provider = provider  # type: ignore[assignment]
+    elif model.lower().startswith("gemini"):
+        resolved = "gemini"
+    else:
+        resolved = "groq"
+
+    if resolved == "gemini":
+        if not model.lower().startswith("gemini"):
+            # User forced --provider gemini but left the Groq default
+            # (or passed some other non-Gemini name).
+            if model == MODEL_GROQ or model == MODEL:
+                model = MODEL_GEMINI
+            else:
+                raise SystemExit(
+                    f"--provider gemini was set but --model '{model}' "
+                    f"does not look like a Gemini model. "
+                    f"Use e.g. --model {MODEL_GEMINI}"
+                )
+    elif resolved == "groq":
+        if model.lower().startswith("gemini"):
+            raise SystemExit(
+                f"--provider groq was set but --model '{model}' "
+                f"looks like a Gemini model. "
+                f"Omit --provider or use --provider gemini."
+            )
+
+    return resolved, model
+
+
 def classify_with_groq(
     client: Groq,
     samples: list[dict],
@@ -826,6 +908,110 @@ def classify_with_groq(
             time.sleep(delay)
 
     raise RuntimeError("Groq retry loop exhausted")
+
+
+def classify_with_gemini(
+    samples: list[dict],
+    model: str,
+    max_tokens: int,
+    limiter: TokenWindow,
+    keywords: list[str] | None = None,
+) -> tuple[dict, str, dict]:
+    """Call Gemini via langchain_google_genai.ChatGoogleGenerativeAI."""
+    from langchain_google_genai import ChatGoogleGenerativeAI
+
+    user_prompt = make_user_prompt(samples, keywords)
+    combined_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
+
+    estimated_prompt_tokens = token_count(combined_prompt) + 50
+    reserve = estimated_prompt_tokens + max_tokens
+    limiter.wait(reserve)
+
+    # Prefer GEMINI_API_KEY as requested; fall back to GOOGLE_API_KEY
+    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not api_key:
+        raise SystemExit(
+            "GEMINI_API_KEY or GOOGLE_API_KEY environment variable is missing"
+        )
+
+    llm = ChatGoogleGenerativeAI(
+        model=model,
+        temperature=0,
+        max_output_tokens=max_tokens,
+        api_key=api_key,
+    )
+
+    structured = llm.with_structured_output(
+        GEMINI_SCHEMA,
+        method="json_schema",
+    )
+
+    for attempt in range(5):
+        try:
+            result = structured.invoke(combined_prompt)
+
+            # result is a dict when schema is a plain JSON Schema dict
+            if hasattr(result, "model_dump"):
+                data = result.model_dump()
+            elif isinstance(result, dict):
+                data = result
+            else:
+                data = dict(result)
+
+            parsed = validate_interpretation(data)
+            raw = json.dumps(parsed, ensure_ascii=False)
+
+            # LangChain / Gemini usage metadata is not always exposed the same
+            # way; fall back to the estimate so the TPM window still advances.
+            usage = {
+                "prompt_tokens": estimated_prompt_tokens,
+                "completion_tokens": None,
+                "total_tokens": reserve,
+            }
+
+            # Try to pull real usage if the underlying response carried it
+            try:
+                # Some versions attach usage_metadata on the raw message
+                meta = getattr(result, "usage_metadata", None) or {}
+                if meta:
+                    usage["prompt_tokens"] = meta.get(
+                        "input_tokens", usage["prompt_tokens"]
+                    )
+                    usage["completion_tokens"] = meta.get("output_tokens")
+                    pt = usage["prompt_tokens"] or 0
+                    ct = usage["completion_tokens"] or 0
+                    usage["total_tokens"] = pt + ct
+            except Exception:
+                pass
+
+            limiter.record(usage["total_tokens"] or reserve)
+            return parsed, raw, usage
+
+        except Exception as exc:
+            status = getattr(exc, "status_code", None) or getattr(
+                exc, "code", None
+            )
+            # Google client exceptions vary; treat rate-limit / server errors
+            # as retryable when we can recognise them.
+            msg = str(exc).lower()
+            retryable = (
+                status in {429, 500, 502, 503, 504}
+                or "resource exhausted" in msg
+                or "rate limit" in msg
+                or "quota" in msg
+            )
+
+            if not retryable or attempt == 4:
+                raise
+
+            delay = min(60, 5 * (2 ** attempt))
+            logger.info(
+                f"  Gemini error ({status or type(exc).__name__}); "
+                f"retrying in {delay:.1f}s"
+            )
+            time.sleep(delay)
+
+    raise RuntimeError("Gemini retry loop exhausted")
 
 
 def store_interpretation(
@@ -959,7 +1145,22 @@ def main() -> None:
         help="Use random members instead of nearest-to-centre.",
     )
 
-    parser.add_argument("--model", default=MODEL)
+    parser.add_argument(
+        "--model",
+        default=None,
+        help=f"Model name. Defaults to {MODEL_GROQ} (groq) or "
+             f"{MODEL_GEMINI} (gemini) depending on --provider.",
+    )
+
+    parser.add_argument(
+        "--provider",
+        choices=["groq", "gemini"],
+        default=None,
+        help="Force provider. Default: infer from --model "
+             "(gemini-* → gemini, otherwise groq). "
+             "When set to gemini with no --model, uses "
+             f"{MODEL_GEMINI}.",
+    )
 
     parser.add_argument(
         "--max-tokens",
@@ -982,7 +1183,7 @@ def main() -> None:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Show passages and prompt without calling Groq.",
+        help="Show passages and prompt without calling the model.",
     )
 
     args = parser.parse_args()
@@ -993,12 +1194,29 @@ def main() -> None:
     if args.words < 1:
         raise SystemExit("--words must be at least 1")
 
-    if not args.dry_run and not os.getenv("GROQ_API_KEY"):
-        raise SystemExit("GROQ_API_KEY environment variable is missing")
+    # Resolve model default once we know the intended provider.
+    if args.model is None:
+        if args.provider == "gemini":
+            args.model = MODEL_GEMINI
+        else:
+            args.model = MODEL_GROQ
 
-    client = None if args.dry_run else Groq(
-        api_key=os.environ["GROQ_API_KEY"]
-    )
+    provider, model = resolve_provider_and_model(args.model, args.provider)
+    args.model = model  # normalised (may have been switched to MODEL_GEMINI)
+
+    if not args.dry_run:
+        if provider == "groq" and not os.getenv("GROQ_API_KEY"):
+            raise SystemExit("GROQ_API_KEY environment variable is missing")
+        if provider == "gemini" and not (
+            os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        ):
+            raise SystemExit(
+                "GEMINI_API_KEY or GOOGLE_API_KEY environment variable is missing"
+            )
+
+    client = None
+    if not args.dry_run and provider == "groq":
+        client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
     limiter = TokenWindow(args.tpm_budget)
     sample_kind = "random" if args.sample else "nearest"
@@ -1029,6 +1247,7 @@ def main() -> None:
             )
 
             logger.info(f"Run: {run_id}")
+            logger.info(f"Provider: {provider}")
             logger.info(f"Model: {args.model}")
             logger.info(f"Sample type: {sample_kind}")
             logger.info(f"Prompt version: {PROMPT_VERSION}")
@@ -1133,14 +1352,23 @@ def main() -> None:
                     continue
 
                 try:
-                    interpretation, raw, usage = classify_with_groq(
-                        client,
-                        samples,
-                        args.model,
-                        args.max_tokens,
-                        limiter,
-                        keywords,
-                    )
+                    if provider == "gemini":
+                        interpretation, raw, usage = classify_with_gemini(
+                            samples,
+                            args.model,
+                            args.max_tokens,
+                            limiter,
+                            keywords,
+                        )
+                    else:
+                        interpretation, raw, usage = classify_with_groq(
+                            client,
+                            samples,
+                            args.model,
+                            args.max_tokens,
+                            limiter,
+                            keywords,
+                        )
 
                     if keywords:
                         interpretation["keywords"] = keywords

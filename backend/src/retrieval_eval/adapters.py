@@ -10,7 +10,7 @@ class Retriever(Protocol):
 
 
 class MacBERThRetriever:
-    """Thin adapter around mutatis_mutandis.fast_api.service.PassageSearchService."""
+    """Thin adapter around mutatis_mutandis.service.PassageSearchService."""
     def __init__(self, service, *, representation: str = "l8"):
         self.service = service
         self.representation = representation
@@ -18,7 +18,7 @@ class MacBERThRetriever:
     def describe(self) -> dict:
         return {
             "name": "MacBERTh",
-            "adapter": "mutatis_mutandis.fast_api.service.PassageSearchService",
+            "adapter": "mutatis_mutandis.service.PassageSearchService",
             "representation": self.representation,
             "exact": True,
         }
@@ -26,7 +26,7 @@ class MacBERThRetriever:
     def search(self, query: str, *, limit: int = 30, start_year: int = 0,
                end_year: int = 9999, scale: str) -> list[dict]:
         # Lazy import keeps retrieval_eval independent of the application.
-        from mutatis_mutandis.fast_api.service import SearchParams
+        from mutatis_mutandis.service import SearchParams
         outcome = self.service.search(SearchParams(
             query=query,
             representation=self.representation,
@@ -70,7 +70,7 @@ class PhraseSearchRetriever:
                end_year: int = 9999, scale: str | None = None) -> list[dict]:
         if scale is not None:
             raise ValueError("phrase search has no passage-scale filter; evaluate separately")
-        from mutatis_mutandis.fast_api.service import TextSearchParams
+        from mutatis_mutandis.service import TextSearchParams
         return self.service.text_search(TextSearchParams(
             query=query, start_year=start_year, end_year=end_year,
             limit=limit, window_tokens=self.window_tokens,

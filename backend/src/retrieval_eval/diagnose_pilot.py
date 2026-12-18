@@ -4,7 +4,7 @@
 import math
 
 from mutatis_mutandis.lib.corpus_config import LANCE_INDEXES_DIR
-from mutatis_mutandis.fast_api.service import PassageSearchService
+from mutatis_mutandis.service import PassageSearchService
 
 from retrieval_eval import BM25Index
 from retrieval_eval.bm25 import default_tokenize
