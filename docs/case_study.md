@@ -6,6 +6,10 @@
 
 ## A research demonstration using contextual embeddings
 
+> [!NOTE]
+> This study used the standard off-the-shelf MacBERTh model, not
+> the recently continued-pretrained,  domain-adapted version.
+
 ### Research problem
 
 How can researchers find historically significant passages when the language used to describe a subject changes over time?

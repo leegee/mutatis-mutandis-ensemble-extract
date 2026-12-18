@@ -623,7 +623,9 @@ WordPieces	| 24,820,549	| 3,255,492
 
 ### Training Progress
 
-Checkpoints: https://huggingface.co/datasets/leegee23/albinism-passages/tree/main/macberth-mlm/runs/control/checkpoints
+Runs: https://huggingface.co/datasets/leegee23/albinism-passages/tree/main/macberth-mlm/runs/
+
+    python macberth_mlm_colab.py --conditions control --epochs 10 --resume
 
 {"timestamp": "2026-12-15T11:09:30.449740+00:00", "epoch": 1, "training_loss": 2.6269721313283436, "training_masked_tokens": 3724740, "validation_loss": 2.289981823154706, "validation_masked_tokens": 489914, "validation_is_fixed_masking": true, "global_step": 6158, "learning_rate": 1.9150104467045398e-05, "epoch_seconds": 2338.33, "training_sequences": 197129, "validation_sequences": 25847, "optimizer_steps_this_epoch": 6158, "estimated_optimizer_steps_this_epoch": 6161, "best_validation_so_far": 2.289981823154706}
 {"timestamp": "2026-12-15T11:48:40.668553+00:00", "epoch": 2, "training_loss": 2.231078111573206, "training_masked_tokens": 3722211, "validation_loss": 2.070887404377529, "validation_masked_tokens": 489914, "validation_is_fixed_masking": true, "global_step": 12318, "learning_rate": 1.7022775542624282e-05, "epoch_seconds": 2334.29, "training_sequences": 197129, "validation_sequences": 25847, "optimizer_steps_this_epoch": 6160, "estimated_optimizer_steps_this_epoch": 6161, "best_validation_so_far": 2.070887404377529}
@@ -634,8 +636,8 @@ Checkpoints: https://huggingface.co/datasets/leegee23/albinism-passages/tree/mai
 {"timestamp": "2026-12-16T12:38:32.089034+00:00", "epoch": 7, "training_loss": 1.824063567097008, "training_masked_tokens": 3723269, "validation_loss": 1.8425415619297318, "validation_masked_tokens": 489914, "validation_is_fixed_masking": true, "global_step": 43112, "learning_rate": 6.388202994146393e-06, "epoch_seconds": 2807.22, "training_sequences": 197129, "validation_sequences": 25847, "optimizer_steps_this_epoch": 6159, "estimated_optimizer_steps_this_epoch": 6161, "best_validation_so_far": 1.8425415619297318}
 {"timestamp": "2026-12-18T09:01:36.600446+00:00", "epoch": 8, "training_loss": 1.7918055834244428, "training_masked_tokens": 3724785, "validation_loss": 1.8113905492817244, "validation_masked_tokens": 489914, "validation_is_fixed_masking": true, "global_step": 49269, "learning_rate": 4.261910106539119e-06, "epoch_seconds": 1519.56, "training_sequences": 197129, "validation_sequences": 25847, "optimizer_steps_this_epoch": 3269, "estimated_optimizer_steps_this_epoch": 6161, "best_validation_so_far": 1.8113905492817244}
 {"timestamp": "2026-12-18T09:46:22.900702+00:00", "epoch": 9, "training_loss": 1.7730750867383882, "training_masked_tokens": 3724861, "validation_loss": 1.7906647623199696, "validation_masked_tokens": 489914, "validation_is_fixed_masking": true, "global_step": 55430, "learning_rate": 2.1342358365133907e-06, "epoch_seconds": 2649.98, "training_sequences": 197129, "validation_sequences": 25847, "optimizer_steps_this_epoch": 6161, "estimated_optimizer_steps_this_epoch": 6161, "best_validation_so_far": 1.7906647623199696}
+{"timestamp": "2026-12-18T13:09:49.659611+00:00", "epoch": 10, "training_loss": 1.762295267208144, "training_masked_tokens": 3724775, "validation_loss": 1.7842406534631843, "validation_masked_tokens": 489914, "validation_is_fixed_masking": true, "global_step": 61589, "learning_rate": 7.252257696890164e-09, "epoch_seconds": 2652.58, "training_sequences": 197129, "validation_sequences": 25847, "optimizer_steps_this_epoch": 6089, "estimated_optimizer_steps_this_epoch": 6161, "best_validation_so_far": 1.7842406534631843}
 
-    python macberth_mlm_colab.py --conditions control --resume --epochs 10
 
 ### Next steps
 
