@@ -1,5 +1,6 @@
--- Literary knowledge graph, schema v0 (PostgreSQL 14+).
--- Apply to an empty database:  psql -d litkg -v ON_ERROR_STOP=1 -f 001_schema.sql
+-- Literary knowledge graph, schema v0.1 (PostgreSQL 14+). Text stays in public.tokens.
+-- The only kg schema file. Run once, in the corpus database:
+--   psql -v ON_ERROR_STOP=1 -f kg_schema.sql
 BEGIN;
 CREATE SCHEMA kg;
 SET LOCAL search_path = kg;
@@ -8,7 +9,6 @@ CREATE TYPE node_type   AS ENUM ('work','edition','text_span','lemma','form','mo
 CREATE TYPE edge_type   AS ENUM ('appears_in','instantiates','collocates_with','describes','contrasts_with','alludes_to','metaphorises_as','contains','associated_with');
 CREATE TYPE provenance  AS ENUM ('structural','reference','pattern','embedding','ai-gated','hand');
 CREATE TYPE edge_status AS ENUM ('candidate','accepted','rejected');
-CREATE TYPE span_kind   AS ENUM ('div','paragraph','line_group','line','speech','note','head');
 
 CREATE TABLE node (
   id     bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -26,23 +26,17 @@ CREATE TABLE edition (
   year      int,                     -- year of this printing, not of composition
   genre     text NOT NULL,
   licence   text NOT NULL,
-  sha256    text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$')
+  doc_id    text NOT NULL UNIQUE      -- public.documents.doc_id; deliberately no FK
 );
 
-CREATE TABLE text_span (
-  node_id     bigint PRIMARY KEY REFERENCES node,
+-- A passage is only a token range: no text is copied.
+CREATE TABLE passage (
+  node_id     bigint PRIMARY KEY REFERENCES node,   -- node.type = 'text_span'
   edition_id  bigint NOT NULL REFERENCES edition,
-  parent_id   bigint REFERENCES text_span,
-  kind        span_kind NOT NULL,
-  seq         int NOT NULL,          -- document order within the edition
-  xml_path    text NOT NULL,
-  page_ref    text,
-  text        text NOT NULL,         -- diplomatic transcription; quotations are checked against this
-  norm_text   text NOT NULL,         -- search copy only (long s, line-end hyphens, etc.)
-  UNIQUE (edition_id, seq)
+  first_idx   int NOT NULL,
+  last_idx    int NOT NULL CHECK (last_idx >= first_idx),
+  UNIQUE (edition_id, first_idx, last_idx)
 );
-CREATE INDEX ON text_span (parent_id);
-CREATE INDEX text_span_fts ON text_span USING gin (to_tsvector('simple', norm_text));
 
 CREATE TABLE method (
   id          int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -91,17 +85,15 @@ CREATE TABLE edge (
 );
 CREATE INDEX ON edge (dst_id, type);
 
+-- quote = the passage's tokens joined by single spaces.
 CREATE TABLE evidence (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   edge_id     bigint NOT NULL REFERENCES edge ON DELETE CASCADE,
-  span_id     bigint NOT NULL REFERENCES text_span,
-  start_char  int NOT NULL CHECK (start_char >= 0),   -- 0-based, in code points
-  end_char    int NOT NULL,                           -- exclusive
-  quote       text NOT NULL CHECK (char_length(quote) >= 20),
-  CHECK (end_char - start_char = char_length(quote))
+  passage_id  bigint NOT NULL REFERENCES passage,
+  quote       text NOT NULL CHECK (char_length(quote) >= 20)
 );
 CREATE INDEX ON evidence (edge_id);
-CREATE INDEX ON evidence (span_id);
+CREATE INDEX ON evidence (passage_id);
 
 CREATE TABLE alias (
   alias       text NOT NULL,
@@ -123,29 +115,45 @@ END $$;
 CREATE TRIGGER edge_types BEFORE INSERT OR UPDATE ON edge
   FOR EACH ROW EXECUTE FUNCTION check_edge_types();
 
--- Gate 2: the quotation must be exactly what is at those offsets.
+CREATE FUNCTION passage_text(p bigint) RETURNS text LANGUAGE sql STABLE AS $$
+  SELECT string_agg(t.token, ' ' ORDER BY t.token_idx)
+    FROM kg.passage s
+    JOIN kg.edition e ON e.node_id = s.edition_id
+    JOIN public.tokens t ON t.doc_id = e.doc_id AND t.token_idx BETWEEN s.first_idx AND s.last_idx
+   WHERE s.node_id = p
+  HAVING count(*) = max(s.last_idx - s.first_idx + 1)     -- NULL if any token is absent
+$$;
+
+-- Gate 2: the quotation must match the tokens when it is written.
 CREATE FUNCTION check_quote() RETURNS trigger LANGUAGE plpgsql SET search_path = kg AS $$
 BEGIN
-  IF NEW.quote IS DISTINCT FROM
-     (SELECT substr(text, NEW.start_char + 1, NEW.end_char - NEW.start_char)
-        FROM text_span WHERE node_id = NEW.span_id) THEN
-    RAISE EXCEPTION 'quotation does not match span % at [%, %)', NEW.span_id, NEW.start_char, NEW.end_char;
+  IF NEW.quote IS DISTINCT FROM passage_text(NEW.passage_id) THEN
+    RAISE EXCEPTION 'quotation does not match the tokens of passage %', NEW.passage_id;
   END IF;
   RETURN NEW;
 END $$;
 CREATE TRIGGER quote_matches BEFORE INSERT OR UPDATE ON evidence
   FOR EACH ROW EXECUTE FUNCTION check_quote();
 
--- Gate 3: cited text cannot change underneath its evidence.
-CREATE FUNCTION protect_cited_text() RETURNS trigger LANGUAGE plpgsql SET search_path = kg AS $$
+-- Gate 3: a cited passage cannot be moved. Changes to tokens are found by stale_evidence().
+CREATE FUNCTION protect_passage() RETURNS trigger LANGUAGE plpgsql SET search_path = kg AS $$
 BEGIN
-  IF NEW.text IS DISTINCT FROM OLD.text AND EXISTS (SELECT 1 FROM evidence WHERE span_id = OLD.node_id) THEN
-    RAISE EXCEPTION 'span % is cited by evidence; its text is frozen', OLD.node_id;
+  IF EXISTS (SELECT 1 FROM evidence WHERE passage_id = OLD.node_id) THEN
+    RAISE EXCEPTION 'passage % is cited by evidence; its range is frozen', OLD.node_id;
   END IF;
   RETURN NEW;
 END $$;
-CREATE TRIGGER cited_text BEFORE UPDATE ON text_span
-  FOR EACH ROW EXECUTE FUNCTION protect_cited_text();
+CREATE TRIGGER cited_passage BEFORE UPDATE ON passage
+  FOR EACH ROW EXECUTE FUNCTION protect_passage();
+
+CREATE FUNCTION stale_evidence()
+RETURNS TABLE (evidence_id bigint, doc_id text, quote text) LANGUAGE sql STABLE AS $$
+  SELECT v.id, e.doc_id, v.quote
+    FROM kg.evidence v
+    JOIN kg.passage p ON p.node_id = v.passage_id
+    JOIN kg.edition e ON e.node_id = p.edition_id
+   WHERE v.quote IS DISTINCT FROM kg.passage_text(p.node_id)
+$$;
 
 -- Gate 4: at COMMIT, every edge has at least one quotation.
 CREATE FUNCTION require_evidence() RETURNS trigger LANGUAGE plpgsql SET search_path = kg AS $$
@@ -163,19 +171,14 @@ CREATE CONSTRAINT TRIGGER edge_has_evidence AFTER INSERT ON edge
 CREATE CONSTRAINT TRIGGER evidence_not_orphaned AFTER DELETE OR UPDATE ON evidence
   DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION require_evidence();
 
--- Structure is read from text_span itself, so it needs no quotations.
-CREATE VIEW structural_edge AS
-  SELECT coalesce(parent_id, edition_id) AS src_id, node_id AS dst_id, 'contains'::text AS type, seq
-    FROM text_span;
-
 CREATE VIEW public_evidence AS
   SELECT e.id AS edge_id, s.key AS source, e.type, d.key AS target, e.provenance, m.name AS method,
-         m.version, e.confidence, v.quote, ed.tcp_id, ed.year, t.page_ref, t.xml_path
+         m.version, e.confidence, v.quote, ed.tcp_id, ed.year, ed.doc_id, p.first_idx, p.last_idx
     FROM edge e
     JOIN node s ON s.id = e.src_id  JOIN node d ON d.id = e.dst_id
     JOIN method m ON m.id = e.method_id
     JOIN evidence v ON v.edge_id = e.id
-    JOIN text_span t ON t.node_id = v.span_id
-    JOIN edition ed ON ed.node_id = t.edition_id
+    JOIN passage p ON p.node_id = v.passage_id
+    JOIN edition ed ON ed.node_id = p.edition_id
    WHERE e.status = 'accepted';
 COMMIT;
