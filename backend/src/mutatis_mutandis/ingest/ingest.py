@@ -1267,7 +1267,7 @@ def _worker_ingest(
                         ["corpus", "doc_id", "token_idx", "token"],
                         token_rows,
                     )
-                except UniqueViolation:
+                except psycopg.errors.UniqueViolation:
                     logger.warning(
                         "Skipping duplicate doc_id %s (filepath=%s)",
                         doc_row[1],
