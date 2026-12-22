@@ -168,7 +168,7 @@ def init_db(conn: Connection, drop_existing: bool = True) -> None:
                     token_count INTEGER,
                     lang CHAR(3) NOT NULL DEFAULT 'eng',
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    updated_at TIMESTAMP GENERATED ALWAYS AS (CURRENT_TIMESTAMP) STORED, -- from v12
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     PRIMARY KEY (doc_id)
                 );
 
@@ -184,6 +184,19 @@ def init_db(conn: Connection, drop_existing: bool = True) -> None:
                     PRIMARY KEY ( doc_id, token_idx),
                     FOREIGN KEY (doc_id) REFERENCES documents(doc_id) ON DELETE CASCADE
                 );
+            """)
+
+            cur.execute("""
+                CREATE OR REPLACE FUNCTION set_updated_at() RETURNS trigger
+                LANGUAGE plpgsql AS $$
+                BEGIN
+                    NEW.updated_at := CURRENT_TIMESTAMP;
+                    RETURN NEW;
+                END $$;
+
+                CREATE OR REPLACE TRIGGER documents_set_updated_at
+                    BEFORE UPDATE ON documents
+                    FOR EACH ROW EXECUTE FUNCTION set_updated_at();
             """)
 
     logger.info("Database schema initiated")
