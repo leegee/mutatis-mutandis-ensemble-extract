@@ -115,7 +115,11 @@ def write_input_inventory(input_dir: Path) -> Path:
     return destination
 
 
-def verify_input_inventory(input_dir: Path, required: bool = False) -> dict[str, Any] | None:
+def verify_input_inventory(
+    input_dir: Path,
+    required: bool = False,
+    required_paths: set[str] | None = None,
+) -> dict[str, Any] | None:
     inventory_path = input_dir / INVENTORY_NAME
     if not inventory_path.is_file():
         message = (
@@ -141,10 +145,19 @@ def verify_input_inventory(input_dir: Path, required: bool = False) -> dict[str,
     }
     expected_names = set(expected_files)
     actual_names = set(actual_paths)
-    missing = sorted(expected_names - actual_names)
-    unexpected = sorted(actual_names - expected_names)
+    names_to_verify = expected_names if required_paths is None else set(required_paths)
+    unknown = sorted(names_to_verify - expected_names)
+    if unknown:
+        raise RuntimeError(
+            "Requested files are absent from the published input inventory: "
+            + ", ".join(unknown[:10])
+        )
+    missing = sorted(names_to_verify - actual_names)
+    # A manifest-driven download is intentionally a subset of the inventory;
+    # only a full download should reject additional local files.
+    unexpected = sorted(actual_names - expected_names) if required_paths is None else []
     mismatched = sorted(
-        name for name in expected_names & actual_names
+        name for name in names_to_verify & actual_names
         if sha256_file(actual_paths[name]) != expected_files[name]
     )
     if missing or unexpected or mismatched:
@@ -158,7 +171,8 @@ def verify_input_inventory(input_dir: Path, required: bool = False) -> dict[str,
         raise RuntimeError("Input integrity verification failed: " + "; ".join(details))
 
     print(
-        f"Input integrity verified: {len(expected_files):,} files; "
+        f"Input integrity verified: {len(names_to_verify):,} downloaded files "
+        f"against the {len(expected_files):,}-file inventory; "
         f"inventory created {expected.get('created_at', 'date unknown')}."
     )
     return expected
@@ -326,6 +340,56 @@ def upload_inputs(repo_id: str, token: str, api) -> None:
     print(f"Input upload completed. Inventory: {inventory_path}")
 
 
+def manifest_document_paths(manifest_path: Path) -> set[str]:
+    """Return safe, corpus-relative document paths named by a JSONL manifest."""
+    paths: set[str] = set()
+    with manifest_path.open("r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    f"Invalid JSON in {manifest_path}, line {line_number}: {exc}"
+                ) from exc
+            if not isinstance(record, dict):
+                raise ValueError(
+                    f"Expected an object in {manifest_path}, line {line_number}"
+                )
+            relative_path = str(record.get("relative_path", "")).strip()
+            if not relative_path:
+                raise ValueError(
+                    f"Manifest record in {manifest_path}, line {line_number} "
+                    "has no relative_path"
+                )
+            portable = relative_path.replace("\\", "/")
+            candidate = Path(portable)
+            if candidate.is_absolute() or ".." in candidate.parts:
+                raise ValueError(
+                    f"Unsafe corpus path in {manifest_path}, line {line_number}: "
+                    f"{relative_path}"
+                )
+            paths.add(candidate.as_posix())
+    if not paths:
+        raise ValueError(f"Manifest contains no document paths: {manifest_path}")
+    return paths
+
+
+def move_tree_contents(source: Path, target: Path) -> None:
+    """Merge a directory by moving files, avoiding a second physical copy."""
+    target.mkdir(parents=True, exist_ok=True)
+    for item in source.iterdir():
+        destination = target / item.name
+        if item.is_dir() and not item.is_symlink():
+            move_tree_contents(item, destination)
+            item.rmdir()
+        else:
+            os.replace(item, destination)
+    source.rmdir()
+
+
 def download_inputs(
     root: Path,
     repo_id: str,
@@ -333,13 +397,39 @@ def download_inputs(
     snapshot_download,
     conditions: list[str],
     refresh: bool,
-) -> None:
-    patterns = [f"{REMOTE_PREFIX}/input/**"]
-    patterns.extend(
-        f"{REMOTE_PREFIX}/runs/{condition}/**" for condition in conditions
-    )
-    print(f"Downloading MLM inputs and selected run state from {repo_id} ...")
+    resume: bool = False,
+) -> set[str]:
+    """Download only manifests, selected model(s), referenced corpus files,
+    and (when resuming) selected run state. Return inventory-relative paths
+    whose hashes should be checked.
+    """
     snapshot_root = root / "_hf_snapshot"
+    remote_input = f"{REMOTE_PREFIX}/input"
+    manifest_names = ("training_manifest.jsonl", "validation_manifest.jsonl")
+
+    # Clear previous staging/working inputs first. In particular, this removes
+    # leftovers from the old whole-corpus downloader before starting a new one.
+    if snapshot_root.exists():
+        shutil.rmtree(snapshot_root)
+    target_input = root / "input"
+    if target_input.exists():
+        shutil.rmtree(target_input)
+
+    # Stage 1: the two manifests, inventory, and only the requested model(s).
+    patterns = [
+        f"{remote_input}/{INVENTORY_NAME}",
+        *(f"{remote_input}/{name}" for name in manifest_names),
+        *(f"{remote_input}/models/{condition}/**" for condition in conditions),
+    ]
+    if resume:
+        patterns.extend(
+            f"{REMOTE_PREFIX}/runs/{condition}/**" for condition in conditions
+        )
+
+    print(
+        f"Downloading manifests and model(s) for {', '.join(conditions)} "
+        f"from {repo_id} ..."
+    )
     snapshot_download(
         repo_id=repo_id,
         repo_type="dataset",
@@ -348,30 +438,74 @@ def download_inputs(
         allow_patterns=patterns,
         force_download=refresh,
     )
+
     remote_root = snapshot_root / REMOTE_PREFIX
     downloaded_input = remote_root / "input"
-    if not downloaded_input.is_dir():
-        raise FileNotFoundError(
-            f"Repository snapshot did not contain {REMOTE_PREFIX}/input"
-        )
+    for name in manifest_names:
+        path = downloaded_input / name
+        if not path.is_file():
+            raise FileNotFoundError(f"Required manifest was not downloaded: {path}")
+    inventory_path = downloaded_input / INVENTORY_NAME
+    inventory_data = (
+        json.loads(inventory_path.read_text(encoding="utf-8"))
+        if inventory_path.is_file()
+        else None
+    )
 
-    # snapshot_download preserves repository-relative paths beneath local_dir.
-    # Copy the dedicated namespace into the shorter working layout expected by
-    # the trainer; never point the trainer at the repository-prefix directory.
-    target_input = root / "input"
-    if target_input.exists():
-        shutil.rmtree(target_input)
-    shutil.copytree(downloaded_input, target_input)
+    # Read the manifests before downloading any corpus data. The union avoids
+    # downloading a document twice if it occurs in both splits.
+    corpus_paths: set[str] = set()
+    for name in manifest_names:
+        corpus_paths.update(manifest_document_paths(downloaded_input / name))
 
-    for condition in conditions:
-        downloaded_run = remote_root / "runs" / condition
-        if downloaded_run.is_dir():
-            target_run = root / "runs" / condition
-            target_run.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(downloaded_run, target_run, dirs_exist_ok=True)
+    # Stage 2: fetch exactly the documents referenced by either manifest.
+    corpus_patterns = [
+        f"{remote_input}/corpus/texts/{relative_path}"
+        for relative_path in sorted(corpus_paths)
+    ]
+    print(
+        f"Downloading {len(corpus_paths):,} manifest-referenced corpus documents "
+        f"and no other corpus files ..."
+    )
+    snapshot_download(
+        repo_id=repo_id,
+        repo_type="dataset",
+        token=token,
+        local_dir=str(snapshot_root),
+        allow_patterns=corpus_patterns,
+        force_download=refresh,
+    )
 
+    # Build the exact set of inventory entries to verify. Model files are
+    # selected by their inventory prefix; unselected models are not fetched.
+    required_inventory_paths = {
+        f"{name}" for name in manifest_names
+    }
+    required_inventory_paths.update(
+        f"corpus/texts/{relative_path}" for relative_path in corpus_paths
+    )
+    if inventory_data is not None:
+        for condition in conditions:
+            prefix = f"models/{condition}/"
+            required_inventory_paths.update(
+                name for name in inventory_data.get("files", {})
+                if name.startswith(prefix)
+            )
+
+    # Move the selected input subset into the trainer's working layout. This
+    # avoids duplicating large model/document files on Colab's local disk.
+    shutil.move(str(downloaded_input), str(target_input))
+
+    if resume:
+        for condition in conditions:
+            downloaded_run = remote_root / "runs" / condition
+            if downloaded_run.is_dir():
+                target_run = root / "runs" / condition
+                move_tree_contents(downloaded_run, target_run)
+
+    shutil.rmtree(snapshot_root, ignore_errors=True)
     print(f"Download completed into {root}.")
-
+    return required_inventory_paths
 
 
 def download_results(
@@ -640,11 +774,15 @@ def main() -> None:
         return
 
     root.mkdir(parents=True, exist_ok=True)
-    download_inputs(
+    required_inventory_paths = download_inputs(
         root, args.repo_id, token, snapshot_download,
-        args.conditions, args.refresh_inputs,
+        args.conditions, args.refresh_inputs, resume=args.resume,
     )
-    verify_input_inventory(input_dir, required=args.require_input_inventory)
+    verify_input_inventory(
+        input_dir,
+        required=args.require_input_inventory,
+        required_paths=required_inventory_paths,
+    )
     validate_input_layout(input_dir, args.conditions)
 
     trainer = Path(__file__).with_name("macberth_mlm_train.py").resolve()
