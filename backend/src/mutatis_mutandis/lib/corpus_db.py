@@ -194,7 +194,7 @@ def drop_token_indexes(conn: Connection) -> None:
     logger.info("Dropping token indexes")
     with conn.transaction():
         with conn.cursor() as cur:
-            cur.executemany("""
+            cur.execute("""
             DROP INDEX IF EXISTS idx_tokens_token            ;
             DROP INDEX IF EXISTS idx_doc_id                  ;
             DROP INDEX IF EXISTS idx_tokens_doc              ;
