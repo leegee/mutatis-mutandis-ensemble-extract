@@ -26,6 +26,9 @@ python macberth_mlm_train.py \
   --output-dir /content/work/macberth-mlm/runs/A \
   --epochs 10 --precision fp16
 
+Prepare/downloadable token caches without training by adding:
+  --prepare-cache-only
+
 Resume by adding:
   --resume-from latest
 
@@ -343,8 +346,26 @@ def prepare_token_cache(
                 final_dir / "special_tokens_mask.npy",
             ]
             if all(path.is_file() for path in required):
-                print(f"Using existing {split_name} token cache: {final_dir}")
-                return metadata
+                # A completed Hub transfer should contain all three arrays. Check
+                # their headers/shapes as well as their presence before trusting
+                # the cache; an incomplete or damaged cache is rebuilt below.
+                try:
+                    expected_shape = (
+                        int(metadata["sequence_count"]), int(max_length)
+                    )
+                    expected_dtypes = (np.dtype(np.int32), np.dtype(np.uint8), np.dtype(np.uint8))
+                    for path, expected_dtype in zip(required, expected_dtypes):
+                        cached = np.load(path, mmap_mode="r")
+                        if cached.shape != expected_shape or cached.dtype != expected_dtype:
+                            raise ValueError(f"Invalid token cache array: {path}")
+                    print(f"Using existing {split_name} token cache: {final_dir}")
+                    metadata["cache_reused"] = True  # transient; not written into the cache metadata
+                    return metadata
+                except Exception as exc:
+                    print(
+                        f"Existing {split_name} token cache is incomplete or invalid; "
+                        f"rebuilding it ({exc})."
+                    )
 
     cache_dir.mkdir(parents=True, exist_ok=True)
     temp_dir = cache_dir / f"{cache_key}.building"
@@ -425,6 +446,7 @@ def prepare_token_cache(
         f"Cached {total_sequences:,} {split_name} sequences "
         f"({metadata['wordpiece_count']:,} WordPieces)"
     )
+    metadata["cache_reused"] = False  # transient; not written into the cache metadata
     return metadata
 
 
@@ -811,6 +833,30 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     train_arrays = load_cache_arrays(train_cache_dir)
     validation_arrays = load_cache_arrays(validation_cache_dir)
 
+    # This small index lets the storage-aware orchestrator publish only the two
+    # active cache keys, without uploading old/stale cache directories.
+    cache_index = {
+        "format": "macberth-token-cache-index-v1",
+        "condition": args.condition,
+        "max_length": args.max_length,
+        "tokenizer_fingerprint": tokenizer_fingerprint(tokenizer),
+        "training": {
+            "cache_key": train_cache_meta["cache_key"],
+            "manifest_sha256": train_manifest_hash,
+            "sequence_count": train_cache_meta["sequence_count"],
+            "wordpiece_count": train_cache_meta["wordpiece_count"],
+            "cache_reused": bool(train_cache_meta.get("cache_reused", False)),
+        },
+        "validation": {
+            "cache_key": validation_cache_meta["cache_key"],
+            "manifest_sha256": validation_manifest_hash,
+            "sequence_count": validation_cache_meta["sequence_count"],
+            "wordpiece_count": validation_cache_meta["wordpiece_count"],
+            "cache_reused": bool(validation_cache_meta.get("cache_reused", False)),
+        },
+    }
+    save_json_atomic(cache_root / "cache_index.json", cache_index)
+
     # Attach the cached sequence ranges to the manifest-order document records.
     train_ranges = train_cache_meta["documents"]
     validation_ranges = validation_cache_meta["documents"]
@@ -829,6 +875,21 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
             "sequence_start": source["sequence_start"],
             "sequence_end": source["sequence_end"],
         })
+
+    if args.prepare_cache_only:
+        result = {
+            "cache_prepared_only": True,
+            "condition": args.condition,
+            "cache_index": str(cache_root / "cache_index.json"),
+            "training_cache_key": train_cache_meta["cache_key"],
+            "validation_cache_key": validation_cache_meta["cache_key"],
+            "training_sequences": train_cache_meta["sequence_count"],
+            "validation_sequences": validation_cache_meta["sequence_count"],
+            "training_wordpieces": train_cache_meta["wordpiece_count"],
+            "validation_wordpieces": validation_cache_meta["wordpiece_count"],
+        }
+        print("Token cache preparation completed; training was not started.")
+        return result
 
     total_train_batches = math.ceil(
         train_cache_meta["sequence_count"] / args.batch_size
@@ -1236,6 +1297,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--checkpoint-every-steps", type=int, default=500)
     parser.add_argument("--precision", choices=["no", "fp16", "bf16"], default="fp16")
     parser.add_argument("--resume-from", default=None, help="Checkpoint path or 'latest'.")
+    parser.add_argument(
+        "--prepare-cache-only", action="store_true",
+        help="Prepare/validate token caches and exit without starting MLM training.",
+    )
     args = parser.parse_args()
 
     if args.epochs < 1 or args.max_length < 4:

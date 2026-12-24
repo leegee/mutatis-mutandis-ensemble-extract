@@ -4,7 +4,8 @@
 This script is deliberately separate from macberth_mlm_train.py. It manages
 input publication/download, SHA-256 inventory verification, sequential
 Control/A/C runs, and periodic upload of resumable run state. The trainer owns
-all tokenisation, optimisation, validation and checkpoint creation.
+all tokenisation, optimisation, validation and checkpoint creation. Token caches
+are published once per active cache key under a separate Hub namespace.
 
 Expected local/Colab root layout:
 
@@ -25,6 +26,7 @@ Expected local/Colab root layout:
 Hugging Face dataset repository layout:
 
   macberth-mlm/input/**
+  macberth-mlm/cache/{control,A,C}/tokenized_cache/**
   macberth-mlm/runs/{control,A,C}/**
 
 Examples
@@ -383,8 +385,8 @@ def move_tree_contents(source: Path, target: Path) -> None:
     for item in source.iterdir():
         destination = target / item.name
         if item.is_dir() and not item.is_symlink():
+            # The recursive call removes item after moving its contents.
             move_tree_contents(item, destination)
-            item.rmdir()
         else:
             os.replace(item, destination)
     source.rmdir()
@@ -420,6 +422,10 @@ def download_inputs(
         f"{remote_input}/{INVENTORY_NAME}",
         *(f"{remote_input}/{name}" for name in manifest_names),
         *(f"{remote_input}/models/{condition}/**" for condition in conditions),
+        *(
+            f"{REMOTE_PREFIX}/cache/{condition}/tokenized_cache/**"
+            for condition in conditions
+        ),
     ]
     if resume:
         patterns.extend(
@@ -503,6 +509,17 @@ def download_inputs(
                 target_run = root / "runs" / condition
                 move_tree_contents(downloaded_run, target_run)
 
+    # Token caches live outside the run-state namespace on the Hub. Download
+    # them for fresh runs as well as resumes, then place them where the trainer
+    # already expects them. A cache miss is harmless: the trainer rebuilds it.
+    for condition in conditions:
+        downloaded_cache = (
+            remote_root / "cache" / condition / "tokenized_cache"
+        )
+        if downloaded_cache.is_dir():
+            target_cache = root / "runs" / condition / "tokenized_cache"
+            move_tree_contents(downloaded_cache, target_cache)
+
     shutil.rmtree(snapshot_root, ignore_errors=True)
     print(f"Download completed into {root}.")
     return required_inventory_paths
@@ -541,6 +558,77 @@ def download_results(
         )
     print(f"Downloaded run artefacts for {copied} condition(s) into {root / 'runs'}.")
 
+def sync_token_cache(
+    api, repo_id: str, token: str, run_dir: Path, condition: str
+) -> None:
+    """Publish the active training/validation token caches once per cache key."""
+    cache_root = run_dir / "tokenized_cache"
+    index_path = cache_root / "cache_index.json"
+    if not index_path.is_file():
+        raise FileNotFoundError(
+            f"Trainer did not produce the token-cache index: {index_path}"
+        )
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    if (
+        index.get("format") != "macberth-token-cache-index-v1"
+        or index.get("condition") != condition
+    ):
+        raise RuntimeError(
+            f"Token-cache index is invalid or belongs to another condition: {index_path}"
+        )
+
+    remote_root = f"{REMOTE_PREFIX}/cache/{condition}/tokenized_cache"
+    try:
+        remote_files = set(
+            api.list_repo_files(repo_id=repo_id, repo_type="dataset", token=token)
+        )
+    except Exception as exc:
+        # Upload attempts below remain authoritative; an unavailable listing
+        # merely means we may re-upload an existing cache rather than skip it.
+        print(f"WARNING: Could not list remote token caches ({exc}); checking by upload.")
+        remote_files = set()
+
+    required_names = (
+        "input_ids.npy",
+        "attention_mask.npy",
+        "special_tokens_mask.npy",
+        "cache_metadata.json",
+    )
+    for split_name in ("training", "validation"):
+        cache_key = str(index.get(split_name, {}).get("cache_key", ""))
+        if not cache_key or "/" in cache_key or "\\" in cache_key:
+            raise RuntimeError(f"Invalid {split_name} cache key in {index_path}")
+        local_cache = cache_root / cache_key
+        if not local_cache.is_dir():
+            raise FileNotFoundError(f"Active {split_name} cache is missing: {local_cache}")
+        remote_dir = f"{remote_root}/{cache_key}"
+        expected_remote_files = {f"{remote_dir}/{name}" for name in required_names}
+        cache_was_reused = bool(index.get(split_name, {}).get("cache_reused", False))
+        if cache_was_reused and expected_remote_files.issubset(remote_files):
+            print(f"[{condition}] Hub already has the {split_name} token cache {cache_key}.")
+            continue
+        print(f"[{condition}] Uploading {split_name} token cache {cache_key} ...")
+        api.upload_folder(
+            repo_id=repo_id,
+            repo_type="dataset",
+            folder_path=str(local_cache),
+            path_in_repo=remote_dir,
+            token=token,
+            commit_message=f"Upload MacBERTh MLM {condition} {split_name} token cache",
+        )
+
+    # The small index is refreshed so it always identifies the active cache keys.
+    api.upload_file(
+        repo_id=repo_id,
+        repo_type="dataset",
+        path_or_fileobj=str(index_path),
+        path_in_repo=f"{remote_root}/cache_index.json",
+        token=token,
+        commit_message=f"Update MacBERTh MLM {condition} token-cache index",
+    )
+    print(f"[{condition}] Active token caches are available on the Hub.")
+
+
 def sync_run(api, repo_id: str, token: str, run_dir: Path, condition: str) -> None:
     if not run_dir.is_dir() or not any(run_dir.iterdir()):
         return
@@ -569,6 +657,7 @@ def trainer_command(
     run_dir: Path,
     condition: str,
     args: argparse.Namespace,
+    prepare_cache_only: bool = False,
 ) -> list[str]:
     command = [
         sys.executable,
@@ -594,6 +683,8 @@ def trainer_command(
     ]
     if args.resume:
         command.extend(["--resume-from", "latest"])
+    if prepare_cache_only:
+        command.append("--prepare-cache-only")
     return command
 
 
@@ -617,12 +708,33 @@ def run_condition(
                 f"Cannot resume {condition}: downloaded run_config.json and "
                 "latest_checkpoint.json are both required."
             )
-    elif config_path.exists() or any(run_dir.iterdir()):
-        raise FileExistsError(
-            f"Run directory is not empty: {run_dir}. Use --resume to continue "
-            "an existing run, or choose a clean root. Existing results will "
-            "not be overwritten."
-        )
+    else:
+        unexpected_entries = [
+            path for path in run_dir.iterdir() if path.name != "tokenized_cache"
+        ]
+        cache_path = run_dir / "tokenized_cache"
+        if cache_path.exists() and not cache_path.is_dir():
+            unexpected_entries.append(cache_path)
+        if config_path.exists() or unexpected_entries:
+            raise FileExistsError(
+                f"Run directory contains existing run state: {run_dir}. "
+                "Use --resume to continue an existing run, or choose a clean root. "
+                "Only a tokenized_cache directory is allowed before a fresh run; "
+                "existing results will not be overwritten."
+            )
+
+    # Prepare the caches in a separate trainer invocation. This ensures they
+    # are complete and on the Hub before a long training run can be interrupted.
+    prepare_command = trainer_command(
+        trainer, input_dir, run_dir, condition, args, prepare_cache_only=True
+    )
+    print("\n" + "=" * 78)
+    print(f"Preparing token caches for condition: {condition}")
+    print("Command:")
+    print(" ".join(f'"{part}"' if " " in part else part for part in prepare_command))
+    print("=" * 78, flush=True)
+    subprocess.run(prepare_command, check=True)
+    sync_token_cache(api, args.repo_id, token, run_dir, condition)
 
     command = trainer_command(trainer, input_dir, run_dir, condition, args)
     print("\n" + "=" * 78)
