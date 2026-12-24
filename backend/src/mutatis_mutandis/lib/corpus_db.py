@@ -140,7 +140,7 @@ def init_db(conn: Connection, drop_existing: bool = True) -> None:
                 cur.execute("""
                     -- DROP MATERIALIZED VIEW IF EXISTS document_search CASCADE;
                     -- DROP MATERIALIZED VIEW IF EXISTS pamphlet_tokens CASCADE;
-                    DROP MATERIALIZED VIEW IF EXISTS pamphlet_corpus CASCADE;
+                    -- DROP MATERIALIZED VIEW IF EXISTS pamphlet_corpus CASCADE;
 
                     DROP TABLE IF EXISTS tokens CASCADE;
                     DROP TABLE IF EXISTS documents CASCADE;
@@ -277,7 +277,7 @@ def create_views(conn: Connection) -> None:
 
             # Index for fast joins (non-concurrent)
             # cur.execute("CREATE INDEX IF NOT EXISTS idx_pamphlet_corpus_docid ON pamphlet_corpus(corpus, doc_id);")
-            cur.execute("CREATE INDEX IF NOT EXISTS idx_pamphlet_corpus_docid ON pamphlet_corpus(doc_id);")
+            # cur.execute("CREATE INDEX IF NOT EXISTS idx_pamphlet_corpus_docid ON pamphlet_corpus(doc_id);")
 
             # Materialized view for pamphlet_tokens
             logger.info("Creating materialised view pamphlet_tokens")
@@ -312,16 +312,15 @@ def create_tokens_fk(conn: Connection) -> None:
     logger.info("NOT creating tokens.doc_id foreign key as v slow and immutable data  makes it irrelevant")
 
 
-def refresh_views(conn: Connection) -> None:
-    logger.info("Refreshing materialized views")
-
-    with conn.transaction():
-        with conn.cursor() as cur:
-            logger.info(f"Refreshing pamphlet_corpus")
-            cur.execute("REFRESH MATERIALIZED VIEW pamphlet_corpus")
+# def refresh_views(conn: Connection) -> None:
+    # logger.info("Refreshing materialized views")
+    # with conn.transaction():
+        # with conn.cursor() as cur:
+            # logger.info(f"Refreshing pamphlet_corpus")
+            # cur.execute("REFRESH MATERIALIZED VIEW pamphlet_corpus")
             # logger.info(f"Refreshing pamphlet_tokens")
             # cur.execute("REFRESH MATERIALIZED VIEW pamphlet_tokens")
-    logger.info("All views refreshed and committed")
+    # logger.info("All views refreshed and committed")
 
 
 def delete_document(

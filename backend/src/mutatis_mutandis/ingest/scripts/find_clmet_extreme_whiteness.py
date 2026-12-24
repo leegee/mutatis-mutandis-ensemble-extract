@@ -1143,7 +1143,7 @@ def process(
                 f"and {total_tokens_inserted:,} tokens"
             )
 
-            corpus_db.refresh_views(conn)
+            # corpus_db.refresh_views(conn)
 
     print()
     print("=" * 72)
