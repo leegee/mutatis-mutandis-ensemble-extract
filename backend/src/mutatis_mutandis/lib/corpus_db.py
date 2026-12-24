@@ -66,6 +66,7 @@ def get_connection(
                 cur.execute("SET work_mem = '128MB';")
                 cur.execute("SET maintenance_work_mem = '1GB';")
                 cur.execute("SET temp_buffers = '32MB';")
+            conn.commit()
 
             return conn
 
@@ -81,7 +82,7 @@ def get_connection(
 def get_autocommit_connection(
     *,
     connect_timeout: int = 5,
-    application_name: str = "borpus",
+    application_name: str = "corpus",
 ) -> Connection:
     """
     Get a fresh PostgreSQL connection in autocommit mode.
